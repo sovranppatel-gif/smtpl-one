@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 import logo from "../../assets/logo.png";
 import landingbg from "../../assets/images/landing-bg.jpg";
 import CommunityJoinForm from "./CommunityJoinForm.jsx";
@@ -90,6 +91,15 @@ export default function CommunityJoinFormPage() {
           <p className="mx-auto mt-5 max-w-md text-sm sm:text-[15px] font-light leading-relaxed text-slate-300/95">
             A curated application for creators, builders, and collaborators joining our digital community.
           </p>
+          <div className="mt-5 inline-flex flex-wrap items-center justify-center gap-2 rounded-full border border-[#48f0e7]/30 bg-white/10 px-4 py-2 text-xs text-slate-100 backdrop-blur">
+            <span>Want a full verified account?</span>
+            <Link
+              to="/register/freelancer"
+              className="font-semibold text-[#48f0e7] underline hover:text-[#e9bc8b]"
+            >
+              Freelancer Registration →
+            </Link>
+          </div>
         </motion.div>
 
         <motion.div

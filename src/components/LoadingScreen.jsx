@@ -1,37 +1,55 @@
-import React, { useState, useEffect } from "react";
-import logo from "../assets/logo.png";
+import React, { useEffect, useState } from "react";
+import logo from "../assets/icons-opt/logo.webp";
 
 export default function LoadingScreen() {
   const [dots, setDots] = useState("");
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      setDots((prev) => {
-        if (prev.length >= 3) {
-          return "";
-        }
-        return prev + ".";
-      });
-    }, 400); // Change dots every 400ms
-
-    return () => clearInterval(interval);
+    const interval = window.setInterval(() => {
+      setDots((prev) => (prev.length >= 3 ? "" : `${prev}.`));
+    }, 400);
+    return () => window.clearInterval(interval);
   }, []);
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-slate-900">
-      <div className="flex flex-col items-center gap-3">
-        <div className="relative">
-          <div className="absolute inset-0 rounded-xl bg-[#48f0e7]/40 blur-md opacity-70" />
-          <div className="relative bg-gradient-to-br from-[#091e27] via-[#1e5a68] to-[#48f0e7] p-1.5 rounded-xl shadow-[0_10px_40px_rgba(72,240,231,0.45)]">
-            <img
-              src={logo}
-              alt="Scholars Mediatech"
-              className="w-10 h-10 sm:w-12 sm:h-12 object-contain"
-            />
-          </div>
+    <div
+      role="status"
+      aria-live="polite"
+      aria-label="Loading Scholars Mediatech"
+      className="flex min-h-[60vh] min-h-screen w-full items-center justify-center bg-[linear-gradient(125deg,#fff8e9_0%,#fffdf8_58%,#f6ead0_100%)] px-4 text-[#111d36]"
+    >
+      <div className="flex w-full max-w-xs flex-col items-center rounded-[22px] border border-[#e2d2ae] border-t-4 border-t-[#c28b22] bg-[#fffdf8] px-7 py-8 text-center shadow-[0_16px_38px_rgba(9,39,84,0.09)]">
+        <div className="relative flex h-20 w-20 items-center justify-center rounded-2xl border border-[#ede1c6] bg-[#fff8e9] p-2.5 shadow-sm">
+          <span
+            aria-hidden="true"
+            className="absolute inset-0 rounded-2xl border-2 border-transparent border-t-[#c28b22] border-r-[#092754]/40 animate-spin motion-reduce:animate-none"
+          />
+          <img
+            src={logo}
+            alt="Scholars Mediatech"
+            width={56}
+            height={48}
+            className="relative h-12 w-14 object-contain"
+          />
         </div>
-        <p className="text-white text-sm sm:text-base font-medium tracking-wide">
-          Loading<span className="inline-block w-8 text-left">{dots}</span>
+
+        <p
+          className="mt-4 text-lg font-extrabold tracking-tight text-[#092754]"
+          style={{ fontFamily: 'Georgia, "Times New Roman", serif' }}
+        >
+          Scholars <span className="text-[#8c5e0f]">Mediatech</span>
+        </p>
+
+        <p className="mt-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[#455168]">
+          Please wait
+        </p>
+
+        <div className="mt-4 h-1.5 w-36 overflow-hidden rounded-full bg-[#f5e6c4]">
+          <div className="h-full w-1/2 rounded-full bg-gradient-to-r from-[#092754] via-[#10376e] to-[#c28b22] animate-pulse motion-reduce:animate-none" />
+        </div>
+
+        <p className="mt-3 text-sm font-semibold text-[#092754]">
+          Loading<span className="inline-block w-5 text-left">{dots}</span>
         </p>
       </div>
     </div>

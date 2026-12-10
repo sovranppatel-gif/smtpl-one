@@ -16,6 +16,7 @@ function adminHeaders() {
 export async function submitServiceEnquiry(payload) {
   const response = await fetch(baseUrl(), {
     method: "POST",
+    credentials: "include",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(payload),
   });
@@ -38,6 +39,7 @@ export async function getServiceEnquiries({
   q = "",
   status = "",
   serviceSlug = "",
+  origin = "",
   unreadOnly = false,
 } = {}) {
   const params = new URLSearchParams();
@@ -46,6 +48,7 @@ export async function getServiceEnquiries({
   if (q.trim()) params.set("q", q.trim());
   if (status) params.set("status", status);
   if (serviceSlug) params.set("serviceSlug", serviceSlug);
+  if (origin) params.set("origin", origin);
   if (unreadOnly) params.set("unreadOnly", "true");
 
   const response = await fetch(`${baseUrl()}?${params.toString()}`, {

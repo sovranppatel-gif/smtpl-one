@@ -18,6 +18,7 @@ import {
   ENQUIRY_STATUSES,
   SERVICES_CATALOG,
 } from '../../../data/servicesCatalog.js'
+import { usePublicServicesCatalog } from '../../../hooks/usePublicServicesCatalog.js'
 import {
   getServiceEnquiries,
   getServiceEnquiryAssignees,
@@ -49,9 +50,15 @@ function formatDateTime(iso) {
 }
 
 export default function ServiceEnquiriesPage({ onUnreadCountChange }) {
+  const { categories: liveServices } = usePublicServicesCatalog({
+    visibility: 'all',
+    includeSubcategories: false,
+  })
   const [rows, setRows] = useState([])
   const [summary, setSummary] = useState({
     totalAll: 0,
+    realTotal: 0,
+    demoTotal: 0,
     unreadCount: 0,
     statusCounts: {},
   })
@@ -67,6 +74,7 @@ export default function ServiceEnquiriesPage({ onUnreadCountChange }) {
   const [searchQuery, setSearchQuery] = useState('')
   const [statusFilter, setStatusFilter] = useState('')
   const [serviceFilter, setServiceFilter] = useState('')
+  const [originFilter, setOriginFilter] = useState('')
   const [unreadOnly, setUnreadOnly] = useState(false)
   const [page, setPage] = useState(1)
 
@@ -93,6 +101,7 @@ export default function ServiceEnquiriesPage({ onUnreadCountChange }) {
         q: searchQuery,
         status: statusFilter,
         serviceSlug: serviceFilter,
+        origin: originFilter,
         unreadOnly,
       })
       setRows(Array.isArray(data.rows) ? data.rows : [])
@@ -106,7 +115,7 @@ export default function ServiceEnquiriesPage({ onUnreadCountChange }) {
     } finally {
       setLoading(false)
     }
-  }, [page, searchQuery, statusFilter, serviceFilter, unreadOnly, onUnreadCountChange])
+  }, [page, searchQuery, statusFilter, serviceFilter, originFilter, unreadOnly, onUnreadCountChange])
 
   useEffect(() => {
     loadList()
@@ -269,12 +278,28 @@ export default function ServiceEnquiriesPage({ onUnreadCountChange }) {
           aria-label="Filter by service"
           className="rounded-xl border border-[#d5c5a3] bg-white px-3 py-2 text-sm text-[#111d36] outline-none focus:border-[#092754]"
         >
-          <option value="">All 15 Services</option>
-          {SERVICES_CATALOG.map((service) => (
+          <option value="">All Services</option>
+          {(liveServices.length > 0 ? liveServices : SERVICES_CATALOG).map((service) => (
             <option key={service.slug} value={service.slug}>
               {service.name}
             </option>
           ))}
+        </select>
+
+        <select
+          value={originFilter}
+          onChange={(e) => {
+            setOriginFilter(e.target.value)
+            setPage(1)
+          }}
+          aria-label="Filter by origin"
+          className="rounded-xl border border-[#d5c5a3] bg-white px-3 py-2 text-sm text-[#111d36] outline-none focus:border-[#092754]"
+        >
+          <option value="">
+            All Origins ({(summary.realTotal || 0) + (summary.demoTotal || 0)})
+          </option>
+          <option value="real">Real ({summary.realTotal || 0})</option>
+          <option value="demo">Demo ({summary.demoTotal || 0})</option>
         </select>
 
         <select
@@ -374,7 +399,14 @@ export default function ServiceEnquiriesPage({ onUnreadCountChange }) {
                       {row.serviceName}
                     </td>
                     <td className="px-4 py-3 align-top">
-                      <p className="font-semibold text-slate-900">{row.fullName}</p>
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <p className="font-semibold text-slate-900">{row.fullName}</p>
+                        {row.isDemo ? (
+                          <span className="rounded-full border border-amber-300 bg-amber-50 px-2 py-0.5 text-[10px] font-bold text-amber-800">
+                            Demo
+                          </span>
+                        ) : null}
+                      </div>
                       {row.businessName ? (
                         <p className="text-xs text-slate-500">{row.businessName}</p>
                       ) : null}

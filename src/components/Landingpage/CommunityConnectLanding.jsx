@@ -1,5 +1,5 @@
 import React, { useEffect, useId, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import logo from "../../assets/icons-opt/logo.webp";
 import heroEditorScene from "../../assets/hero/home-editor-scene.webp";
 import maleFreelancerImage from "../../assets/icons/28.webp";
@@ -10,10 +10,7 @@ import processReviewIcon from "../../assets/icons-opt/27.webp";
 import freelancerIcon from "../../assets/icons-opt/2.webp";
 import clientIcon from "../../assets/icons-opt/3.webp";
 import secureIcon from "../../assets/icons-opt/4.webp";
-import {
-  SERVICES_CATALOG,
-  findServiceBySlugOrName,
-} from "../../data/servicesCatalog.js";
+import { usePublicServicesCatalog } from "../../hooks/usePublicServicesCatalog.js";
 import {
   ServiceDetailModal,
   ServiceEnquiryModal,
@@ -170,35 +167,52 @@ function splitCompanyBrand(rawName) {
   return { clean, match };
 }
 
-function Header({ settings, onSelectService }) {
+export function PublicSiteHeader({
+  settings = defaultLandingSettings,
+  onSelectService,
+  navigationCategories = [],
+  categoriesLoading = false,
+  homeLinkPrefix = "",
+}) {
+  const navigate = useNavigate();
   const [menuOpen, setMenuOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
+  const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
+  const [loginOpen, setLoginOpen] = useState(false);
   const dropdownRef = useRef(null);
+  const loginDropdownRef = useRef(null);
   const mobileDrawerId = useId();
   const { clean: companyName, match: companyNameParts } = splitCompanyBrand(
     settings.companyName,
   );
 
   const navItems = [
-    { label: "Home", href: "#home" },
-    { label: "Services", href: "#services" },
-    { label: "Reviews", href: "#community" },
-    { label: "Join Us", href: "#become-creator" },
-    { label: "About", href: "#about" },
-    { label: "Contact", href: "#contact" },
+    { label: "Home", href: `${homeLinkPrefix}#home` },
+    { label: "Services", href: `${homeLinkPrefix}#services` },
+    { label: "Reviews", href: `${homeLinkPrefix}#community` },
+    { label: "Join Us", href: `${homeLinkPrefix}#become-creator` },
+    { label: "About", href: `${homeLinkPrefix}#about` },
+    { label: "Contact", href: `${homeLinkPrefix}#contact` },
   ];
 
   useEffect(() => {
-    if (!servicesOpen && !menuOpen) return;
+    if (!servicesOpen && !menuOpen && !loginOpen) return;
     const handleKeyDown = (event) => {
       if (event.key === "Escape") {
         setServicesOpen(false);
+        setLoginOpen(false);
         setMenuOpen(false);
       }
     };
     const handlePointerDown = (event) => {
       if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
         setServicesOpen(false);
+      }
+      if (
+        loginDropdownRef.current &&
+        !loginDropdownRef.current.contains(event.target)
+      ) {
+        setLoginOpen(false);
       }
     };
     window.addEventListener("keydown", handleKeyDown);
@@ -207,12 +221,17 @@ function Header({ settings, onSelectService }) {
       window.removeEventListener("keydown", handleKeyDown);
       document.removeEventListener("mousedown", handlePointerDown);
     };
-  }, [servicesOpen, menuOpen]);
+  }, [servicesOpen, menuOpen, loginOpen]);
 
-  const handleCategoryPick = (serviceName) => {
+  const handleCategoryPick = (service) => {
     setServicesOpen(false);
+    setMobileServicesOpen(false);
     setMenuOpen(false);
-    onSelectService(serviceName, { scrollTargetId: "services" });
+    if (service?.slug) {
+      navigate(`/services/${service.slug}`);
+      return;
+    }
+    onSelectService?.(service, { scrollTargetId: "services" });
   };
 
   return (
@@ -269,25 +288,35 @@ function Header({ settings, onSelectService }) {
                       aria-label="Service categories"
                       className="cc-services-menu"
                     >
-                      {SERVICES_CATALOG.map((service) => (
-                        <button
-                          key={service.slug}
-                          type="button"
-                          role="menuitem"
-                          onClick={() => handleCategoryPick(service)}
-                          className="cc-services-menu-item"
-                        >
-                          <img
-                            src={service.image}
-                            alt=""
-                            aria-hidden="true"
-                            width={28}
-                            height={28}
-                            loading="lazy"
-                          />
-                          <span>{service.name}</span>
-                        </button>
-                      ))}
+                      {categoriesLoading && navigationCategories.length === 0 ? (
+                        <p className="cc-services-menu-empty">
+                          Loading service categories...
+                        </p>
+                      ) : navigationCategories.length === 0 ? (
+                        <p className="cc-services-menu-empty">
+                          No navigation services currently published.
+                        </p>
+                      ) : (
+                        navigationCategories.map((service) => (
+                          <button
+                            key={service.slug}
+                            type="button"
+                            role="menuitem"
+                            onClick={() => handleCategoryPick(service)}
+                            className="cc-services-menu-item"
+                          >
+                            <img
+                              src={service.image}
+                              alt=""
+                              aria-hidden="true"
+                              width={28}
+                              height={28}
+                              loading="lazy"
+                            />
+                            <span>{service.name}</span>
+                          </button>
+                        ))
+                      )}
                     </div>
                   )}
                 </div>
@@ -302,10 +331,55 @@ function Header({ settings, onSelectService }) {
         </nav>
 
         <div className="cc-header-actions">
-          <Link to="/master-admin" className="cc-btn cc-btn-outline">
-            Login
-          </Link>
-          <a href="#become-creator" className="cc-btn cc-btn-navy">
+          <div ref={loginDropdownRef} className="cc-nav-dropdown">
+            <button
+              type="button"
+              aria-expanded={loginOpen}
+              aria-haspopup="menu"
+              onClick={() => setLoginOpen((prev) => !prev)}
+              className="cc-btn cc-btn-outline"
+            >
+              Login
+              <ChevronDown
+                size={15}
+                aria-hidden="true"
+                className={`cc-chevron ${loginOpen ? "is-open" : ""}`}
+              />
+            </button>
+            {loginOpen && (
+              <div
+                role="menu"
+                aria-label="Account login options"
+                className="cc-login-menu"
+              >
+                <Link
+                  to="/freelancer/login"
+                  role="menuitem"
+                  onClick={() => setLoginOpen(false)}
+                  className="cc-login-menu-item"
+                >
+                  Freelancer Login
+                </Link>
+                <Link
+                  to="/client/login"
+                  role="menuitem"
+                  onClick={() => setLoginOpen(false)}
+                  className="cc-login-menu-item"
+                >
+                  Client Login
+                </Link>
+                <Link
+                  to="/master-admin"
+                  role="menuitem"
+                  onClick={() => setLoginOpen(false)}
+                  className="cc-login-menu-item cc-login-menu-admin"
+                >
+                  Master Admin
+                </Link>
+              </div>
+            )}
+          </div>
+          <a href={`${homeLinkPrefix}#become-creator`} className="cc-btn cc-btn-navy">
             Get Started <ArrowRight size={16} aria-hidden="true" />
           </a>
         </div>
@@ -325,24 +399,77 @@ function Header({ settings, onSelectService }) {
       {menuOpen && (
         <div id={mobileDrawerId} className="cc-mobile-drawer">
           <nav aria-label="Mobile navigation" className="cc-mobile-nav">
-            {navItems.map((item) => (
-              <a
-                key={item.label}
-                href={item.href}
-                onClick={() => setMenuOpen(false)}
-                className="cc-mobile-nav-link"
-              >
-                {item.label}
-              </a>
-            ))}
+            {navItems.map((item) =>
+              item.label === "Services" ? (
+                <div key={item.label} className="cc-mobile-services-group">
+                  <button
+                    type="button"
+                    aria-expanded={mobileServicesOpen}
+                    onClick={() => setMobileServicesOpen((p) => !p)}
+                    className="cc-mobile-nav-link cc-mobile-services-toggle"
+                  >
+                    <span>Services</span>
+                    <ChevronDown
+                      size={16}
+                      aria-hidden="true"
+                      className={`cc-chevron ${mobileServicesOpen ? "is-open" : ""}`}
+                    />
+                  </button>
+                  {mobileServicesOpen ? (
+                    <div className="cc-mobile-services-list">
+                      {navigationCategories.map((service) => (
+                        <button
+                          key={service.slug}
+                          type="button"
+                          onClick={() => handleCategoryPick(service)}
+                          className="cc-mobile-service-item"
+                        >
+                          <img
+                            src={service.image}
+                            alt=""
+                            aria-hidden="true"
+                            width={22}
+                            height={22}
+                          />
+                          <span>{service.name}</span>
+                        </button>
+                      ))}
+                    </div>
+                  ) : null}
+                </div>
+              ) : (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  onClick={() => setMenuOpen(false)}
+                  className="cc-mobile-nav-link"
+                >
+                  {item.label}
+                </a>
+              )
+            )}
           </nav>
           <div className="cc-mobile-actions">
+            <Link
+              to="/freelancer/login"
+              onClick={() => setMenuOpen(false)}
+              className="cc-btn cc-btn-outline cc-btn-full"
+            >
+              Freelancer Login
+            </Link>
+            <Link
+              to="/client/login"
+              onClick={() => setMenuOpen(false)}
+              className="cc-btn cc-btn-outline cc-btn-full"
+            >
+              Client Login
+            </Link>
             <Link
               to="/master-admin"
               onClick={() => setMenuOpen(false)}
               className="cc-btn cc-btn-outline cc-btn-full"
             >
-              Login
+              Master Admin Login
             </Link>
             <a
               href="#become-creator"
@@ -392,7 +519,7 @@ function HeroSection() {
               marketing, and technical solutions.
             </p>
             <div className="cc-hero-ctas">
-              <Link to="/CommunityJoinForm" className="cc-btn cc-btn-gold">
+              <Link to="/register/freelancer" className="cc-btn cc-btn-gold">
                 <img
                   src={processReviewIcon}
                   alt=""
@@ -443,9 +570,15 @@ function HeroSection() {
 }
 
 function ServicesSection({
+  categories = [],
+  loading = false,
+  error = "",
+  fromCache = false,
+  onRetry,
   selectedServiceSlug,
   onViewDetails,
   onGetQuote,
+  onCustomConsultation,
 }) {
   return (
     <section
@@ -467,48 +600,141 @@ function ServicesSection({
           </p>
         </div>
 
-        <div className="cc-services-grid">
-          {SERVICES_CATALOG.map((service) => {
-            const isSelected = selectedServiceSlug === service.slug;
-            return (
-              <article
-                key={service.slug}
-                className={`cc-service-card ${isSelected ? "is-selected" : ""}`}
+        {fromCache && error ? (
+          <div className="cc-services-cache-banner" role="status">
+            <span>
+              Showing previously loaded services while live catalog reconnects.
+            </span>
+            <button
+              type="button"
+              onClick={onRetry}
+              className="cc-service-btn-secondary"
+            >
+              Retry Live Sync
+            </button>
+          </div>
+        ) : null}
+
+        {loading && categories.length === 0 ? (
+          <div className="cc-services-grid" aria-busy="true" aria-label="Loading services">
+            {Array.from({ length: 10 }).map((_, idx) => (
+              <div key={idx} className="cc-service-card cc-services-skeleton-card">
+                <div className="cc-skeleton-box cc-skeleton-icon" />
+                <div className="cc-skeleton-box cc-skeleton-title" />
+                <div className="cc-skeleton-box cc-skeleton-line" />
+                <div className="cc-skeleton-box cc-skeleton-line short" />
+                <div className="cc-skeleton-actions" />
+              </div>
+            ))}
+          </div>
+        ) : error && categories.length === 0 ? (
+          <div className="cc-services-state-box" role="alert">
+            <h3>Unable to Load Live Services</h3>
+            <p>
+              We could not reach the marketplace service catalog right now. Please try again or submit a custom enquiry.
+            </p>
+            <div className="cc-services-state-actions">
+              <button
+                type="button"
+                onClick={onRetry}
+                className="cc-service-btn-primary"
               >
-                <div className="cc-service-icon-wrap">
-                  <img
-                    src={service.image}
-                    alt=""
-                    aria-hidden="true"
-                    width={48}
-                    height={48}
-                    loading="lazy"
-                  />
-                </div>
-                <div className="cc-service-body">
-                  <h3 className="cc-service-title">{service.name}</h3>
-                  <p className="cc-service-desc">{service.description}</p>
-                  <div className="cc-service-actions">
-                    <button
-                      type="button"
-                      onClick={() => onViewDetails(service, "service-card")}
-                      className="cc-service-btn-secondary"
+                Retry Loading Services
+              </button>
+              <button
+                type="button"
+                onClick={onCustomConsultation}
+                className="cc-service-btn-secondary"
+              >
+                Submit Custom Enquiry
+              </button>
+            </div>
+          </div>
+        ) : categories.length === 0 ? (
+          <div className="cc-services-state-box">
+            <h3>Service Catalog Coming Soon</h3>
+            <p>
+              No public service categories are currently published. Contact our team directly for tailored creative or technical support.
+            </p>
+            <div className="cc-services-state-actions">
+              <button
+                type="button"
+                onClick={onCustomConsultation}
+                className="cc-service-btn-primary"
+              >
+                Request Custom Consultation
+              </button>
+            </div>
+          </div>
+        ) : (
+          <div className="cc-services-grid">
+            {categories.map((service) => {
+              const isSelected = selectedServiceSlug === service.slug;
+              const categoryPath = `/services/${service.slug}`;
+              const hasCount =
+                typeof service.eligibleFreelancerCount === "number";
+              const countVal = service.eligibleFreelancerCount ?? 0;
+              return (
+                <article
+                  key={service.id || service.slug}
+                  className={`cc-service-card ${isSelected ? "is-selected" : ""}`}
+                >
+                  <Link
+                    to={categoryPath}
+                    className="cc-service-card-link"
+                    aria-label={`Explore ${service.name} freelancers`}
+                  >
+                    <div className="cc-service-card-top">
+                      <div className="cc-service-icon-wrap">
+                        <img
+                          src={service.image}
+                          alt=""
+                          aria-hidden="true"
+                          width={48}
+                          height={48}
+                          loading="lazy"
+                        />
+                      </div>
+                      {hasCount ? (
+                        <span className="cc-service-count-pill">
+                          {countVal} {countVal === 1 ? "Freelancer" : "Freelancers"}
+                        </span>
+                      ) : null}
+                    </div>
+                    <h3 className="cc-service-title">{service.name}</h3>
+                    <p className="cc-service-desc">{service.description}</p>
+                  </Link>
+
+                  <div className="cc-service-body">
+                    <Link
+                      to={categoryPath}
+                      className="cc-service-btn-primary cc-service-explore-cta"
                     >
-                      View Details
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => onGetQuote(service, "service-card")}
-                      className="cc-service-btn-primary"
-                    >
-                      Get Quote <ArrowRight size={14} aria-hidden="true" />
-                    </button>
+                      <span>Explore Freelancers</span>
+                      <ArrowRight size={14} aria-hidden="true" />
+                    </Link>
+                    <div className="cc-service-actions">
+                      <button
+                        type="button"
+                        onClick={() => onViewDetails(service, "service-card")}
+                        className="cc-service-btn-secondary"
+                      >
+                        View Scope
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => onGetQuote(service, "service-card")}
+                        className="cc-service-btn-secondary cc-service-btn-quote"
+                      >
+                        Get Quote
+                      </button>
+                    </div>
                   </div>
-                </div>
-              </article>
-            );
-          })}
-        </div>
+                </article>
+              );
+            })}
+          </div>
+        )}
       </div>
     </section>
   );
@@ -672,7 +898,7 @@ function BecomeCreatorSection({ onClientEnquiry }) {
                   Connect with project opportunities
                 </li>
               </ul>
-              <Link to="/CommunityJoinForm" className="cc-btn cc-btn-gold cc-role-cta">
+              <Link to="/register/freelancer" className="cc-btn cc-btn-gold cc-role-cta">
                 Join as Freelancer <ArrowRight size={16} aria-hidden="true" />
               </Link>
             </div>
@@ -699,13 +925,18 @@ function BecomeCreatorSection({ onClientEnquiry }) {
                   Coordinate directly with our team
                 </li>
               </ul>
-              <button
-                type="button"
-                onClick={onClientEnquiry}
-                className="cc-btn cc-btn-gold cc-role-cta"
-              >
-                Submit Client Enquiry <ArrowRight size={16} aria-hidden="true" />
-              </button>
+              <div className="cc-role-cta-group">
+                <Link to="/register/client" className="cc-btn cc-btn-gold">
+                  Join as Client <ArrowRight size={16} aria-hidden="true" />
+                </Link>
+                <button
+                  type="button"
+                  onClick={onClientEnquiry}
+                  className="cc-btn cc-btn-outline"
+                >
+                  Quick Enquiry
+                </button>
+              </div>
             </div>
             <div className="cc-role-media">
               <img
@@ -962,7 +1193,7 @@ function FaqSection() {
   );
 }
 
-function FooterSection({ settings }) {
+export function PublicSiteFooter({ settings = defaultLandingSettings }) {
   const contactPhone =
     settings.contactPhone?.trim() || defaultLandingSettings.contactPhone;
   const contactEmail =
@@ -1230,6 +1461,19 @@ function FooterSection({ settings }) {
 
 export default function LandingPage() {
   const [settings, setSettings] = useState(defaultLandingSettings);
+  const {
+    categories,
+    landingCategories,
+    navigationCategories,
+    loading: categoriesLoading,
+    error: categoriesError,
+    fromCache: categoriesFromCache,
+    reload: reloadCategories,
+  } = usePublicServicesCatalog({
+    visibility: "all",
+    includeSubcategories: true,
+    useNetworkFallbackCache: true,
+  });
   const [selectedServiceSlug, setSelectedServiceSlug] = useState("");
   const [detailService, setDetailService] = useState(null);
   const [enquiryModalState, setEnquiryModalState] = useState({
@@ -1252,10 +1496,22 @@ export default function LandingPage() {
     };
   }, []);
 
+  const findCatalogService = (slugOrName) => {
+    const query = String(slugOrName || "").trim().toLowerCase();
+    if (!query) return null;
+    return (
+      categories.find(
+        (item) =>
+          item.slug?.toLowerCase() === query ||
+          item.name?.toLowerCase() === query
+      ) || null
+    );
+  };
+
   const handleSelectService = (serviceOrName) => {
     const resolved =
       typeof serviceOrName === "string"
-        ? findServiceBySlugOrName(serviceOrName)
+        ? findCatalogService(serviceOrName)
         : serviceOrName;
     if (!resolved) return;
     setSelectedServiceSlug(resolved.slug);
@@ -1269,8 +1525,10 @@ export default function LandingPage() {
   };
 
   const handleGetQuote = (service, source = "service-card") => {
-    const resolved = service || SERVICES_CATALOG[0];
-    setSelectedServiceSlug(resolved.slug);
+    const resolved = service || categories[0] || null;
+    if (resolved?.slug) {
+      setSelectedServiceSlug(resolved.slug);
+    }
     setDetailService(null);
     setEnquiryModalState({
       isOpen: true,
@@ -1280,9 +1538,11 @@ export default function LandingPage() {
   };
 
   const handleClientEnquiry = () => {
+    const fallback =
+      findCatalogService("more-services") || categories[0] || null;
     setEnquiryModalState({
       isOpen: true,
-      service: findServiceBySlugOrName("more-services") || SERVICES_CATALOG[0],
+      service: fallback,
       source: "client-section",
     });
   };
@@ -1292,20 +1552,31 @@ export default function LandingPage() {
       <a href="#main-content" className="cc-skip-link">
         Skip to main content
       </a>
-      <Header settings={settings} onSelectService={handleSelectService} />
+      <PublicSiteHeader
+        settings={settings}
+        onSelectService={handleSelectService}
+        navigationCategories={navigationCategories}
+        categoriesLoading={categoriesLoading}
+      />
       <main id="main-content">
         <HeroSection />
         <ServicesSection
+          categories={landingCategories}
+          loading={categoriesLoading}
+          error={categoriesError}
+          fromCache={categoriesFromCache}
+          onRetry={reloadCategories}
           selectedServiceSlug={selectedServiceSlug}
           onViewDetails={handleViewDetails}
           onGetQuote={handleGetQuote}
+          onCustomConsultation={handleClientEnquiry}
         />
         <CommunityReviewsSection />
         <BecomeCreatorSection onClientEnquiry={handleClientEnquiry} />
         <AboutSection settings={settings} />
         <FaqSection />
       </main>
-      <FooterSection settings={settings} />
+      <PublicSiteFooter settings={settings} />
 
       <ServiceDetailModal
         service={detailService}
@@ -1316,6 +1587,7 @@ export default function LandingPage() {
       <ServiceEnquiryModal
         isOpen={enquiryModalState.isOpen}
         initialService={enquiryModalState.service}
+        categories={categories}
         source={enquiryModalState.source}
         onClose={() =>
           setEnquiryModalState((prev) => ({ ...prev, isOpen: false }))

@@ -105,14 +105,14 @@ export default function MasterAdminLogin() {
 
             <p className="max-w-lg text-[15px] leading-relaxed text-[#25334a]">
               Sign in with your administrator credentials to manage incoming
-              client service enquiries, community applications, and landing page
-              settings.
+              client service enquiries, freelancer &amp; client accounts, and
+              site settings.
             </p>
 
             <ul className="grid gap-2.5 pt-1 text-sm font-medium text-[#111d36]">
               {[
                 "Review and update client service enquiry statuses",
-                "Manage community join submissions and export records",
+                "Manage registered freelancer and client portal accounts",
                 "Configure contact details, social links, and site settings",
               ].map((item) => (
                 <li key={item} className="flex items-center gap-2.5">

@@ -1,0 +1,585 @@
+import { API_URL } from "./api.js";
+import { getMasterAdminToken } from "./masterAdminAuth.js";
+import { getStoredFcmToken, setStoredFcmToken } from "./firebaseClient.js";
+
+function authUrl(path) {
+  return `${API_URL}/api/auth${path}`;
+}
+
+function profileUrl(path) {
+  return `${API_URL}/api/profile${path}`;
+}
+
+function adminAccountsUrl(path = "") {
+  return `${API_URL}/api/master-admin/accounts${path}`;
+}
+
+async function portalFetch(url, options = {}) {
+  const headers = {
+    "Content-Type": "application/json",
+    "X-Requested-With": "XMLHttpRequest",
+    ...(options.headers || {}),
+  };
+
+  const response = await fetch(url, {
+    credentials: "include",
+    ...options,
+    headers,
+  });
+
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok || !data.success) {
+    const err = new Error(data.message || "Request failed.");
+    err.status = response.status;
+    err.code = data.code || "";
+    err.errors = Array.isArray(data.errors) ? data.errors : [];
+    throw err;
+  }
+  return data;
+}
+
+export async function getEmailProviderStatus() {
+  return portalFetch(authUrl("/provider-status"), { method: "GET" });
+}
+
+export async function registerFreelancer(payload) {
+  return portalFetch(authUrl("/register/freelancer"), {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+}
+
+export async function registerClient(payload) {
+  return portalFetch(authUrl("/register/client"), {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+}
+
+export async function verifyEmailToken(token) {
+  return portalFetch(authUrl("/verify-email"), {
+    method: "POST",
+    body: JSON.stringify({ token }),
+  });
+}
+
+export async function verifyFirebaseEmail(payload) {
+  return portalFetch(authUrl("/verify-firebase-email"), {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+}
+
+export async function resendVerificationEmail(email) {
+  return portalFetch(authUrl("/resend-verification-otp"), {
+    method: "POST",
+    body: JSON.stringify({ email }),
+  });
+}
+
+export async function sendVerificationOtp(email) {
+  return portalFetch(authUrl("/send-verification-otp"), {
+    method: "POST",
+    body: JSON.stringify({ email }),
+  });
+}
+
+export async function verifyEmailOtp({ email, otp, challengeId = "" }) {
+  return portalFetch(authUrl("/verify-email-otp"), {
+    method: "POST",
+    body: JSON.stringify({ email, otp, challengeId }),
+  });
+}
+
+export async function resendVerificationOtp(email) {
+  return portalFetch(authUrl("/resend-verification-otp"), {
+    method: "POST",
+    body: JSON.stringify({ email }),
+  });
+}
+
+export async function verifyResetOtp({ email, otp, challengeId = "" }) {
+  return portalFetch(authUrl("/verify-reset-otp"), {
+    method: "POST",
+    body: JSON.stringify({ email, otp, challengeId }),
+  });
+}
+
+export async function loginPortalAccount(payload) {
+  return portalFetch(authUrl("/login"), {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+}
+
+export async function logoutPortalAccount() {
+  const deviceToken = getStoredFcmToken();
+  try {
+    return await portalFetch(authUrl("/logout"), {
+      method: "POST",
+      body: JSON.stringify(deviceToken ? { deviceToken } : {}),
+    });
+  } finally {
+    setStoredFcmToken("");
+  }
+}
+
+export async function getPortalMe() {
+  return portalFetch(authUrl("/me"), { method: "GET" });
+}
+
+export async function requestPasswordReset(email) {
+  return portalFetch(authUrl("/forgot-password"), {
+    method: "POST",
+    body: JSON.stringify({ email }),
+  });
+}
+
+export async function resetPortalPassword(payload) {
+  return portalFetch(authUrl("/reset-password"), {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+}
+
+export async function getFreelancerProfile() {
+  return portalFetch(profileUrl("/freelancer"), { method: "GET" });
+}
+
+export async function updateFreelancerProfile(payload) {
+  return portalFetch(profileUrl("/freelancer"), {
+    method: "PUT",
+    body: JSON.stringify(payload),
+  });
+}
+
+export async function getClientProfile() {
+  return portalFetch(profileUrl("/client"), { method: "GET" });
+}
+
+export async function updateClientProfile(payload) {
+  return portalFetch(profileUrl("/client"), {
+    method: "PUT",
+    body: JSON.stringify(payload),
+  });
+}
+
+function masterAdminHeaders() {
+  const token = getMasterAdminToken();
+  return {
+    "Content-Type": "application/json",
+    ...(token ? { Authorization: `Bearer ${token}` } : {}),
+  };
+}
+
+export async function getMasterAdminAccounts({
+  role = "",
+  status = "",
+  origin = "",
+  serviceSlug = "",
+  q = "",
+  page = 1,
+  limit = 10,
+} = {}) {
+  const params = new URLSearchParams();
+  params.set("page", String(page));
+  params.set("limit", String(limit));
+  if (role) params.set("role", role);
+  if (status) params.set("status", status);
+  if (origin) params.set("origin", origin);
+  if (serviceSlug) params.set("serviceSlug", serviceSlug);
+  if (q.trim()) params.set("q", q.trim());
+
+  const response = await fetch(`${adminAccountsUrl()}?${params.toString()}`, {
+    method: "GET",
+    headers: masterAdminHeaders(),
+  });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok || !data.success) {
+    throw new Error(data.message || "Unable to load accounts.");
+  }
+  return data;
+}
+
+export async function updateMasterAdminAccountStatus(id, payload) {
+  const response = await fetch(
+    adminAccountsUrl(`/${encodeURIComponent(id)}/status`),
+    {
+      method: "PATCH",
+      headers: masterAdminHeaders(),
+      body: JSON.stringify(payload),
+    }
+  );
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok || !data.success) {
+    throw new Error(data.message || "Unable to update account status.");
+  }
+  return data;
+}
+
+export async function getMasterAdminAccountDetail(id) {
+  const response = await fetch(
+    adminAccountsUrl(`/${encodeURIComponent(id)}`),
+    {
+      method: "GET",
+      headers: masterAdminHeaders(),
+    }
+  );
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok || !data.success) {
+    throw new Error(data.message || "Unable to load account detail.");
+  }
+  return data.account;
+}
+
+/* ---------- Phase 3B: Freelancer Workspace APIs ---------- */
+
+function freelancerUrl(path = "") {
+  return `${API_URL}/api/freelancer${path}`;
+}
+
+export async function getFreelancerDashboard() {
+  return portalFetch(freelancerUrl("/dashboard"), { method: "GET" });
+}
+
+export async function updateFreelancerAvailability(availability) {
+  return portalFetch(freelancerUrl("/availability"), {
+    method: "PATCH",
+    body: JSON.stringify({ availability }),
+  });
+}
+
+export async function getFreelancerServices({
+  q = "",
+  isActive = "",
+  page = 1,
+  limit = 20,
+} = {}) {
+  const params = new URLSearchParams();
+  params.set("page", String(page));
+  params.set("limit", String(limit));
+  if (q.trim()) params.set("q", q.trim());
+  if (isActive !== "") params.set("isActive", String(isActive));
+  return portalFetch(freelancerUrl(`/services?${params.toString()}`), {
+    method: "GET",
+  });
+}
+
+export async function createFreelancerService(payload) {
+  return portalFetch(freelancerUrl("/services"), {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+}
+
+export async function updateFreelancerService(id, payload) {
+  return portalFetch(freelancerUrl(`/services/${encodeURIComponent(id)}`), {
+    method: "PATCH",
+    body: JSON.stringify(payload),
+  });
+}
+
+export async function setPrimaryFreelancerService(id) {
+  return portalFetch(freelancerUrl(`/services/${encodeURIComponent(id)}/primary`), {
+    method: "PATCH",
+  });
+}
+
+export async function deleteFreelancerService(id) {
+  return portalFetch(freelancerUrl(`/services/${encodeURIComponent(id)}`), {
+    method: "DELETE",
+  });
+}
+
+export async function getFreelancerPortfolio({
+  q = "",
+  serviceSlug = "",
+  page = 1,
+  limit = 20,
+} = {}) {
+  const params = new URLSearchParams();
+  params.set("page", String(page));
+  params.set("limit", String(limit));
+  if (q.trim()) params.set("q", q.trim());
+  if (serviceSlug) params.set("serviceSlug", serviceSlug);
+  return portalFetch(freelancerUrl(`/portfolio?${params.toString()}`), {
+    method: "GET",
+  });
+}
+
+export async function createFreelancerPortfolio(payload) {
+  return portalFetch(freelancerUrl("/portfolio"), {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+}
+
+export async function updateFreelancerPortfolio(id, payload) {
+  return portalFetch(freelancerUrl(`/portfolio/${encodeURIComponent(id)}`), {
+    method: "PATCH",
+    body: JSON.stringify(payload),
+  });
+}
+
+export async function deleteFreelancerPortfolio(id) {
+  return portalFetch(freelancerUrl(`/portfolio/${encodeURIComponent(id)}`), {
+    method: "DELETE",
+  });
+}
+
+/* ---------- Phase 3B: Client Workspace APIs ---------- */
+
+function clientUrl(path = "") {
+  return `${API_URL}/api/client${path}`;
+}
+
+export async function getClientDashboard() {
+  return portalFetch(clientUrl("/dashboard"), { method: "GET" });
+}
+
+export async function getClientEnquiries({
+  page = 1,
+  limit = 10,
+  q = "",
+  status = "",
+  serviceSlug = "",
+} = {}) {
+  const params = new URLSearchParams();
+  params.set("page", String(page));
+  params.set("limit", String(limit));
+  if (q.trim()) params.set("q", q.trim());
+  if (status) params.set("status", status);
+  if (serviceSlug) params.set("serviceSlug", serviceSlug);
+  return portalFetch(clientUrl(`/enquiries?${params.toString()}`), {
+    method: "GET",
+  });
+}
+
+export async function getClientEnquiryById(id) {
+  return portalFetch(clientUrl(`/enquiries/${encodeURIComponent(id)}`), {
+    method: "GET",
+  });
+}
+
+/* ---------- Phase 3B: Shared Notifications & Password Settings ---------- */
+
+function portalApiUrl(path = "") {
+  return `${API_URL}/api/portal${path}`;
+}
+
+export async function getPortalNotifications({
+  page = 1,
+  limit = 10,
+  unreadOnly = false,
+} = {}) {
+  const params = new URLSearchParams();
+  params.set("page", String(page));
+  params.set("limit", String(limit));
+  if (unreadOnly) params.set("unreadOnly", "true");
+  return portalFetch(portalApiUrl(`/notifications?${params.toString()}`), {
+    method: "GET",
+  });
+}
+
+export async function markPortalNotificationRead(id) {
+  return portalFetch(
+    portalApiUrl(`/notifications/${encodeURIComponent(id)}/read`),
+    { method: "PATCH", body: JSON.stringify({}) }
+  );
+}
+
+export async function markAllPortalNotificationsRead() {
+  return portalFetch(portalApiUrl("/notifications/read-all"), {
+    method: "PATCH",
+    body: JSON.stringify({}),
+  });
+}
+
+export async function changePortalPassword(payload) {
+  return portalFetch(portalApiUrl("/change-password"), {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+}
+
+/* ---------- Step 01: Notifications, Devices & Preferences ---------- */
+
+function notificationsUrl(path = "") {
+  return `${API_URL}/api/notifications${path}`;
+}
+
+function authModeFetch(url, options = {}, { useMasterAdmin = false } = {}) {
+  if (useMasterAdmin) {
+    return portalFetch(url, {
+      ...options,
+      headers: {
+        ...masterAdminHeaders(),
+        ...(options.headers || {}),
+      },
+    });
+  }
+  return portalFetch(url, options);
+}
+
+export async function registerNotificationDevice(payload, opts = {}) {
+  return authModeFetch(
+    notificationsUrl("/devices/register"),
+    {
+      method: "POST",
+      body: JSON.stringify(payload),
+    },
+    opts
+  );
+}
+
+export async function unregisterCurrentNotificationDevice(payload = {}, opts = {}) {
+  return authModeFetch(
+    notificationsUrl("/devices/current"),
+    {
+      method: "DELETE",
+      body: JSON.stringify(payload),
+    },
+    opts
+  );
+}
+
+export async function getNotifications(
+  { page = 1, limit = 10, unreadOnly = false, type = "" } = {},
+  opts = {}
+) {
+  const params = new URLSearchParams();
+  params.set("page", String(page));
+  params.set("limit", String(limit));
+  if (unreadOnly) params.set("unreadOnly", "true");
+  if (type) params.set("type", type);
+  return authModeFetch(
+    notificationsUrl(`/?${params.toString()}`),
+    { method: "GET" },
+    opts
+  );
+}
+
+export async function getNotificationsUnreadCount(opts = {}) {
+  return authModeFetch(
+    notificationsUrl("/unread-count"),
+    { method: "GET" },
+    opts
+  );
+}
+
+export async function markNotificationRead(id, opts = {}) {
+  return authModeFetch(
+    notificationsUrl(`/${encodeURIComponent(id)}/read`),
+    { method: "PATCH", body: JSON.stringify({}) },
+    opts
+  );
+}
+
+export async function markAllNotificationsRead(opts = {}) {
+  return authModeFetch(
+    notificationsUrl("/read-all"),
+    { method: "PATCH", body: JSON.stringify({}) },
+    opts
+  );
+}
+
+export async function getNotificationPreferences(opts = {}) {
+  return authModeFetch(
+    notificationsUrl("/preferences"),
+    { method: "GET" },
+    opts
+  );
+}
+
+export async function updateNotificationPreferences(preferences, opts = {}) {
+  return authModeFetch(
+    notificationsUrl("/preferences"),
+    { method: "PATCH", body: JSON.stringify(preferences) },
+    opts
+  );
+}
+
+/* ---------- Step 01: Master Admin Integrations & Logs ---------- */
+
+function adminIntegrationsUrl(path = "") {
+  return `${API_URL}/api/master-admin${path}`;
+}
+
+async function adminFetch(path, options = {}) {
+  const response = await fetch(adminIntegrationsUrl(path), {
+    ...options,
+    headers: {
+      ...masterAdminHeaders(),
+      ...(options.headers || {}),
+    },
+  });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok || !data.success) {
+    const err = new Error(data.message || "Admin request failed.");
+    err.status = response.status;
+    err.errorReason = data.errorReason || "";
+    throw err;
+  }
+  return data;
+}
+
+export async function getMasterAdminIntegrationsStatus() {
+  return adminFetch("/integrations/status", { method: "GET" });
+}
+
+export async function verifyMasterAdminSmtp() {
+  return adminFetch("/integrations/verify-smtp", {
+    method: "POST",
+    body: JSON.stringify({}),
+  });
+}
+
+export async function sendMasterAdminTestEmail(payload) {
+  return adminFetch("/integrations/test-email", {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+}
+
+export async function getMasterAdminNotificationRecipients({
+  role = "",
+  q = "",
+} = {}) {
+  const params = new URLSearchParams();
+  if (role) params.set("role", role);
+  if (q.trim()) params.set("q", q.trim());
+  return adminFetch(`/integrations/recipients?${params.toString()}`, {
+    method: "GET",
+  });
+}
+
+export async function sendMasterAdminTestNotification(payload) {
+  return adminFetch("/integrations/test-notification", {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+}
+
+export async function getMasterAdminDeliveryLogs({
+  page = 1,
+  limit = 15,
+  channel = "",
+  status = "",
+  type = "",
+  q = "",
+} = {}) {
+  const params = new URLSearchParams();
+  params.set("page", String(page));
+  params.set("limit", String(limit));
+  if (channel) params.set("channel", channel);
+  if (status) params.set("status", status);
+  if (type) params.set("type", type);
+  if (q.trim()) params.set("q", q.trim());
+  return adminFetch(`/notifications/delivery-logs?${params.toString()}`, {
+    method: "GET",
+  });
+}
+
+export async function getMasterAdminDeviceStats() {
+  return adminFetch("/notifications/device-stats", { method: "GET" });
+}

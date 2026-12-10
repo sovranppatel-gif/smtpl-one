@@ -3,38 +3,39 @@ import {
   ClipboardList,
   LayoutDashboard,
   LogOut,
-  MonitorCog,
   Search,
   Settings,
   BadgeIndianRupee,
   Activity,
   Menu,
   ChevronLeft,
-  ChevronDown,
   MessageSquare,
-  CalendarDays,
   Layers,
   ArrowRight,
   RefreshCw,
   Sparkles,
+  Users,
+  ShieldCheck,
+  Tag,
+  Award,
 } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useLocation, useNavigate } from 'react-router-dom'
 import logo from '../../assets/icons-opt/logo.webp'
 import LoadingScreen from '../LoadingScreen.jsx'
-import CommunityJoinEntries from './landing/CommunityJoinEntries.jsx'
 import ServiceEnquiriesPage from './landing/ServiceEnquiriesPage.jsx'
-import { getCommunityJoinSubmissions } from '../../utils/communityJoinStorage.js'
+import AccountsManagementPage from './landing/AccountsManagementPage.jsx'
+import SystemIntegrationsPage from './integrations/SystemIntegrationsPage.jsx'
+import CatalogManagementPage from './catalog/CatalogManagementPage.jsx'
 import { getServiceEnquiries } from '../../utils/serviceEnquiryStorage.js'
+import {
+  getMasterAdminAccounts,
+  unregisterCurrentNotificationDevice,
+} from '../../utils/portalAuthApi.js'
+import { revokeLocalFcmToken } from '../../utils/firebaseClient.js'
 import PaymentsPage from './payments/PaymentsPage'
 import ReportsPage from './reports/ReportsPage'
 import SettingsPage from './settings/SettingsPage'
-import AboutCmsPage from '../../pages/admin/about/AboutCmsPage.jsx'
-import ExpertiseCmsPage from '../../pages/admin/expertise/ExpertiseCmsPage.jsx'
-import ProcessCmsPage from '../../pages/admin/process/ProcessCmsPage.jsx'
-import ServicesCmsPage from '../../pages/admin/services/ServicesCmsPage.jsx'
-import CaseStudyCmsPage from '../../pages/admin/caseStudy/CaseStudyCmsPage.jsx'
-import FaqCmsPage from '../../pages/admin/faq/FaqCmsPage.jsx'
-import HeroLeftCmsPage from '../../pages/admin/heroLeft/HeroLeftCmsPage.jsx'
 import { clearMasterAdminSession } from '../../utils/masterAdminAuth.js'
 
 const sideMenu = [
@@ -42,51 +43,31 @@ const sideMenu = [
     group: 'MAIN MENU',
     items: [
       'Dashboard',
-      {
-        label: 'Manage Landing Page',
-        children: [
-          'Hero left CMS',
-          'About CMS',
-          'Expertise CMS',
-          'Process CMS',
-          'Services CMS',
-          'Case study CMS',
-          'FAQ CMS',
-        ],
-      },
-      'Community applications',
       'Service enquiries',
+      'Freelancer accounts',
+      'Client accounts',
     ],
   },
+  {
+    group: 'MARKETPLACE MANAGEMENT',
+    items: ['Services & Categories', 'Subcategories', 'Skills Management'],
+  },
   { group: 'COMPLIANCE', items: ['Payments', 'Reports', 'Settings'] },
-]
-
-/** CMS sections under “Manage Landing Page” — keep submenu open when one is active */
-const LANDING_CMS_SECTIONS = [
-  'Hero left CMS',
-  'About CMS',
-  'Expertise CMS',
-  'Process CMS',
-  'Services CMS',
-  'Case study CMS',
-  'FAQ CMS',
+  { group: 'SYSTEM SETTINGS', items: ['System Integrations'] },
 ]
 
 const itemIcon = {
   Dashboard: LayoutDashboard,
-  'Manage Landing Page': MonitorCog,
-  'Hero left CMS': ClipboardList,
-  'About CMS': ClipboardList,
-  'Expertise CMS': ClipboardList,
-  'Process CMS': ClipboardList,
-  'Services CMS': ClipboardList,
-  'Case study CMS': ClipboardList,
-  'FAQ CMS': ClipboardList,
-  'Community applications': ClipboardList,
   'Service enquiries': MessageSquare,
+  'Freelancer accounts': Users,
+  'Client accounts': ClipboardList,
+  'Services & Categories': Layers,
+  Subcategories: Tag,
+  'Skills Management': Award,
   Payments: BadgeIndianRupee,
   Reports: Activity,
   Settings: Settings,
+  'System Integrations': ShieldCheck,
 }
 
 function formatShortWhen(iso) {
@@ -101,17 +82,17 @@ function formatShortWhen(iso) {
   }
 }
 
-function submissionTimestamp(row) {
-  const raw = row?.submittedAt || row?.createdAt
-  if (!raw) return NaN
-  const t = new Date(raw).getTime()
-  return Number.isFinite(t) ? t : NaN
-}
-
 const DASHBOARD_POLL_MS = 10_000
 
 function DashboardHome({ onNavigate }) {
-  const [rows, setRows] = useState([])
+  const [recentEnquiries, setRecentEnquiries] = useState([])
+  const [counts, setCounts] = useState({
+    totalEnquiries: 0,
+    unreadEnquiries: 0,
+    newEnquiries: 0,
+    freelancers: 0,
+    clients: 0,
+  })
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [statsUpdatedAt, setStatsUpdatedAt] = useState('')
@@ -119,11 +100,23 @@ function DashboardHome({ onNavigate }) {
   const reload = useCallback(async () => {
     try {
       setError('')
-      const data = await getCommunityJoinSubmissions()
-      setRows(Array.isArray(data) ? data : [])
+      const [enquiryData, accountsData] = await Promise.all([
+        getServiceEnquiries({ page: 1, limit: 5 }),
+        getMasterAdminAccounts({ page: 1, limit: 1 }).catch(() => null),
+      ])
+
+      const rows = Array.isArray(enquiryData?.rows) ? enquiryData.rows : []
+      setRecentEnquiries(rows)
+      setCounts({
+        totalEnquiries: enquiryData?.summary?.totalAll || 0,
+        unreadEnquiries: enquiryData?.summary?.unreadCount || 0,
+        newEnquiries: enquiryData?.summary?.statusCounts?.NEW || 0,
+        freelancers: accountsData?.summary?.freelancerCount || 0,
+        clients: accountsData?.summary?.clientCount || 0,
+      })
       setStatsUpdatedAt(new Date().toISOString())
     } catch (err) {
-      setError(err?.message || 'Unable to load enquiries')
+      setError(err?.message || 'Unable to load dashboard summary')
     } finally {
       setLoading(false)
     }
@@ -144,57 +137,23 @@ function DashboardHome({ onNavigate }) {
     }
   }, [reload])
 
-  const stats = useMemo(() => {
-    const startToday = new Date()
-    startToday.setHours(0, 0, 0, 0)
-    const todayStart = startToday.getTime()
-    const monthMs = 30 * 24 * 60 * 60 * 1000
-    const monthCut = Date.now() - monthMs
-
-    let today = 0
-    let last30 = 0
-    let fromHome = 0
-    let fromBuilding = 0
-
-    for (const row of rows) {
-      const t = submissionTimestamp(row)
-      if (!Number.isFinite(t)) continue
-      if (t >= todayStart) today++
-      if (t >= monthCut) last30++
-      if (row.source === 'building-creativity') fromBuilding++
-      else fromHome++
-    }
-
-    const sorted = [...rows].sort((a, b) => submissionTimestamp(b) - submissionTimestamp(a))
-    const latest = sorted[0] || null
-
-    return {
-      today,
-      last30Days: last30,
-      total: rows.length,
-      fromHome,
-      fromBuilding,
-      latest,
-    }
-  }, [rows])
-
   const highlights = useMemo(() => {
     const items = []
-    if (stats.today > 0) {
-      items.push(`${stats.today} new ${stats.today === 1 ? 'enquiry' : 'enquiries'} today — review in Community applications.`)
+    if (counts.unreadEnquiries > 0) {
+      items.push(
+        `${counts.unreadEnquiries} unread service ${counts.unreadEnquiries === 1 ? 'enquiry' : 'enquiries'} awaiting review.`
+      )
     } else {
-      items.push('No new enquiries yet today. Hero and Building Creativity forms feed this inbox.')
+      items.push('All service enquiries are currently reviewed. New requests appear automatically.')
     }
     items.push(
-      `Last 30 days: ${stats.last30Days} total — home hero vs dedicated landing tracked separately.`,
+      `Pipeline snapshot: ${counts.newEnquiries} New · ${counts.totalEnquiries} Total service enquiries recorded.`
     )
-    if (stats.latest && Number.isFinite(submissionTimestamp(stats.latest))) {
-      items.push(`Latest lead: ${stats.latest.fullName || '—'} · ${formatShortWhen(stats.latest.submittedAt || stats.latest.createdAt)}`)
-    } else {
-      items.push('Share the site link to start collecting community join applications.')
-    }
+    items.push(
+      `Registered portal accounts: ${counts.freelancers} Freelancers and ${counts.clients} Clients.`
+    )
     return items
-  }, [stats])
+  }, [counts])
 
   return (
     <section className="space-y-4">
@@ -205,11 +164,9 @@ function DashboardHome({ onNavigate }) {
               <Sparkles size={20} className="text-[#f3cf6d]" />
             </span>
             <div className="min-w-0">
-              <p className="text-sm font-semibold leading-snug">Scholars Mediatech · Lead overview</p>
+              <p className="text-sm font-semibold leading-snug">Scholars Mediatech · Operations overview</p>
               <p className="mt-1 text-xs leading-relaxed text-white/80">
-                Same community join forms as the public site: home hero (&quot;Join community&quot;) and{' '}
-                <span className="font-medium text-[#f3cf6d]">/building-creativity</span>. Counts use each submission&apos;s
-                date.
+                Live summary of client service enquiries, freelancer accounts, and client accounts.
               </p>
               {statsUpdatedAt ? (
                 <p className="mt-2 text-[11px] text-white/55">Updated {formatShortWhen(statsUpdatedAt)}</p>
@@ -238,52 +195,45 @@ function DashboardHome({ onNavigate }) {
         <article className="rounded-2xl border border-[#e2d2ae] bg-[#fffdf8] p-4">
           <div className="flex items-center gap-2 text-sm font-semibold text-[#092754]">
             <MessageSquare size={16} className="text-[#8c5e0f]" />
-            Today&apos;s enquiries
+            Total Enquiries
           </div>
           <p className="mt-3 text-3xl font-semibold tabular-nums text-[#092754]">
-            {loading ? '—' : stats.today}
+            {loading ? '—' : counts.totalEnquiries}
           </p>
-          <p className="mt-1 text-sm text-[#455168]">Calendar day (your local time)</p>
+          <p className="mt-1 text-sm text-[#455168]">Client service requests</p>
         </article>
 
         <article className="rounded-2xl border border-[#e2d2ae] bg-[#fffdf8] p-4">
           <div className="flex items-center gap-2 text-sm font-semibold text-[#092754]">
-            <CalendarDays size={16} className="text-[#8c5e0f]" />
-            Last 30 days
+            <Bell size={16} className="text-[#8c5e0f]" />
+            Unread Inbox
           </div>
           <p className="mt-3 text-3xl font-semibold tabular-nums text-[#092754]">
-            {loading ? '—' : stats.last30Days}
+            {loading ? '—' : counts.unreadEnquiries}
           </p>
-          <p className="mt-1 text-sm text-[#455168]">Rolling month of submissions</p>
+          <p className="mt-1 text-sm text-[#455168]">New enquiries to review</p>
+        </article>
+
+        <article className="rounded-2xl border border-[#e2d2ae] bg-[#fffdf8] p-4">
+          <div className="flex items-center gap-2 text-sm font-semibold text-[#092754]">
+            <Users size={16} className="text-[#8c5e0f]" />
+            Freelancer Accounts
+          </div>
+          <p className="mt-3 text-3xl font-semibold tabular-nums text-[#092754]">
+            {loading ? '—' : counts.freelancers}
+          </p>
+          <p className="mt-1 text-sm text-[#455168]">Registered freelancers</p>
         </article>
 
         <article className="rounded-2xl border border-[#e2d2ae] bg-[#fffdf8] p-4">
           <div className="flex items-center gap-2 text-sm font-semibold text-[#092754]">
             <Layers size={16} className="text-[#8c5e0f]" />
-            All-time total
+            Client Accounts
           </div>
           <p className="mt-3 text-3xl font-semibold tabular-nums text-[#092754]">
-            {loading ? '—' : stats.total}
+            {loading ? '—' : counts.clients}
           </p>
-          <p className="mt-1 text-sm text-[#455168]">Every stored application</p>
-        </article>
-
-        <article className="rounded-2xl border border-[#e2d2ae] bg-[#fffdf8] p-4">
-          <p className="text-sm font-semibold text-[#092754]">By source</p>
-          <div className="mt-3 grid grid-cols-2 gap-3 text-sm">
-            <div className="rounded-xl bg-[#fff8e9] px-3 py-2 border border-[#ede1c6]">
-              <p className="text-[11px] font-semibold uppercase tracking-wide text-[#455168]">Home hero</p>
-              <p className="mt-1 text-xl font-semibold tabular-nums text-[#092754]">
-                {loading ? '—' : stats.fromHome}
-              </p>
-            </div>
-            <div className="rounded-xl bg-[#fff8e9] px-3 py-2 border border-[#ede1c6]">
-              <p className="text-[11px] font-semibold uppercase tracking-wide text-[#455168]">Building Creativity</p>
-              <p className="mt-1 text-xl font-semibold tabular-nums text-[#092754]">
-                {loading ? '—' : stats.fromBuilding}
-              </p>
-            </div>
-          </div>
+          <p className="mt-1 text-sm text-[#455168]">Registered clients</p>
         </article>
       </div>
 
@@ -308,17 +258,17 @@ function DashboardHome({ onNavigate }) {
             </button>
             <button
               type="button"
-              onClick={() => onNavigate?.('Community applications')}
+              onClick={() => onNavigate?.('Freelancer accounts')}
               className="inline-flex items-center gap-2 rounded-full border border-[#e2d2ae] bg-white px-4 py-2 text-sm font-medium text-[#092754] hover:bg-[#fff8e9]"
             >
-              Community applications
+              Freelancer accounts
             </button>
             <button
               type="button"
-              onClick={() => onNavigate?.('Hero left CMS')}
+              onClick={() => onNavigate?.('Client accounts')}
               className="inline-flex items-center gap-2 rounded-full border border-[#e2d2ae] bg-white px-4 py-2 text-sm font-medium text-[#092754] hover:bg-[#fff8e9]"
             >
-              Hero left CMS
+              Client accounts
             </button>
           </div>
         </article>
@@ -326,10 +276,10 @@ function DashboardHome({ onNavigate }) {
         <article className="rounded-2xl border border-[#e2d2ae] bg-[#fffdf8] p-4 sm:p-5">
           <div className="flex items-center justify-between gap-2">
             <h2 className="text-lg font-semibold text-[#092754]" style={{ fontFamily: 'Georgia, "Times New Roman", serif' }}>Recent enquiries</h2>
-            {!loading && rows.length > 0 ? (
+            {!loading && recentEnquiries.length > 0 ? (
               <button
                 type="button"
-                onClick={() => onNavigate?.('Community applications')}
+                onClick={() => onNavigate?.('Service enquiries')}
                 className="text-xs font-semibold text-[#8c5e0f] hover:underline"
               >
                 View all
@@ -338,24 +288,24 @@ function DashboardHome({ onNavigate }) {
           </div>
           {loading ? (
             <p className="mt-4 text-sm text-slate-500">Loading…</p>
-          ) : rows.length === 0 ? (
+          ) : recentEnquiries.length === 0 ? (
             <p className="mt-4 text-sm text-slate-600">
-              No submissions yet. When visitors use the join form on the landing page, they appear here.
+              No service enquiries yet. Incoming client quote requests appear here.
             </p>
           ) : (
             <ul className="mt-4 space-y-3">
-              {rows.slice(0, 5).map((row) => (
+              {recentEnquiries.slice(0, 5).map((row) => (
                 <li
-                  key={row.id || row._id || `${row.workEmail}-${row.submittedAt}`}
+                  key={row._id || row.referenceCode}
                   className="rounded-xl border border-[#ede1c6] bg-[#fff8e9]/70 px-3 py-2.5 text-sm"
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
                       <p className="truncate font-semibold text-[#092754]">{row.fullName || '—'}</p>
-                      <p className="truncate text-xs text-[#8c5e0f]">{row.workEmail || '—'}</p>
+                      <p className="truncate text-xs text-[#8c5e0f]">{row.serviceName || '—'}</p>
                     </div>
                     <span className="shrink-0 rounded-full bg-white px-2 py-0.5 text-[10px] font-medium text-[#455168] ring-1 ring-[#e2d2ae]">
-                      {row.source === 'building-creativity' ? 'Landing' : 'Home'}
+                      {row.status || 'NEW'}
                     </span>
                   </div>
                   <p className="mt-1 text-[11px] text-[#455168]">{formatShortWhen(row.submittedAt || row.createdAt)}</p>
@@ -369,13 +319,71 @@ function DashboardHome({ onNavigate }) {
   )
 }
 
-export default function MasterDashboard() {
-  const [activeSection, setActiveSection] = useState('Dashboard')
+const SECTION_ROUTES = {
+  Dashboard: '/master-admin/dashboard',
+  'Service enquiries': '/master-admin/dashboard?section=Service+enquiries',
+  'Freelancer accounts': '/master-admin/dashboard?section=Freelancer+accounts',
+  'Client accounts': '/master-admin/dashboard?section=Client+accounts',
+  'Services & Categories': '/master-admin/services',
+  Subcategories: '/master-admin/subcategories',
+  'Skills Management': '/master-admin/skills',
+  Payments: '/master-admin/dashboard?section=Payments',
+  Reports: '/master-admin/dashboard?section=Reports',
+  Settings: '/master-admin/dashboard?section=Settings',
+  'System Integrations': '/master-admin/integrations',
+}
+
+export default function MasterDashboard({ initialSection = 'Dashboard' }) {
+  const navigate = useNavigate()
+  const location = useLocation()
+  const searchParams = useMemo(() => new URLSearchParams(location.search), [location.search])
+
+  const resolvedSection = useMemo(() => {
+    if (location.pathname === '/master-admin/services') return 'Services & Categories'
+    if (location.pathname === '/master-admin/subcategories') return 'Subcategories'
+    if (location.pathname === '/master-admin/skills') return 'Skills Management'
+    if (location.pathname === '/master-admin/integrations') return 'System Integrations'
+    const qsSection = searchParams.get('section')
+    if (qsSection && SECTION_ROUTES[qsSection]) return qsSection
+    return initialSection
+  }, [location.pathname, searchParams, initialSection])
+
+  const [activeSection, setActiveSection] = useState(resolvedSection)
   const [sectionLoading, setSectionLoading] = useState(true)
   const [adminEmail, setAdminEmail] = useState('')
   const [sidebarOpen, setSidebarOpen] = useState(false)
-  const [landingMenuOpen, setLandingMenuOpen] = useState(false)
   const [unreadEnquiries, setUnreadEnquiries] = useState(0)
+
+  useEffect(() => {
+    setActiveSection(resolvedSection)
+  }, [resolvedSection])
+
+  const navigateSection = useCallback(
+    (sectionName) => {
+      setActiveSection(sectionName)
+      const target = SECTION_ROUTES[sectionName]
+      if (target && `${location.pathname}${location.search}` !== target) {
+        navigate(target)
+      }
+    },
+    [location.pathname, location.search, navigate]
+  )
+
+  const handleCatalogTabChange = useCallback(
+    (tabId) => {
+      if (tabId === 'subcategories') {
+        navigateSection('Subcategories')
+      } else if (tabId === 'skills') {
+        navigateSection('Skills Management')
+      } else if (tabId === 'order') {
+        setActiveSection('Services & Categories')
+        navigate('/master-admin/services?tab=order')
+      } else {
+        navigateSection('Services & Categories')
+      }
+    },
+    [navigate, navigateSection]
+  )
 
   const refreshUnreadEnquiries = useCallback(async () => {
     try {
@@ -416,67 +424,78 @@ export default function MasterDashboard() {
     setSidebarOpen(false)
   }, [activeSection])
 
-  useEffect(() => {
-    if (LANDING_CMS_SECTIONS.includes(activeSection)) {
-      setLandingMenuOpen(true)
+  const handleSignOut = async () => {
+    try {
+      await unregisterCurrentNotificationDevice({ useMasterAdmin: true })
+    } catch {
+      // ignore cleanup errors on sign out
     }
-  }, [activeSection])
-
-  const handleSignOut = () => {
+    try {
+      await revokeLocalFcmToken()
+    } catch {
+      // ignore browser token cleanup errors
+    }
     clearMasterAdminSession()
     window.location.href = '/master-admin'
   }
 
   const sectionHeading = useMemo(() => {
     if (activeSection === 'Dashboard') {
-      return 'Enquiry pulse from your public site: today’s count, last 30 days, and quick links to CMS and applications.'
-    }
-    if (activeSection === 'Community applications') {
-      return 'Review community join form submissions from public forms.'
+      return 'Operations pulse: live counts for client service enquiries, freelancer accounts, and client accounts.'
     }
     if (activeSection === 'Service enquiries') {
       return 'Manage incoming client service enquiries, status pipeline, assignments and internal notes.'
     }
-    if (activeSection === 'Hero left CMS') {
-      return 'Control landing hero headline, body copy, bullets and CTAs on the left column.'
+    if (activeSection === 'Freelancer accounts') {
+      return 'View registered freelancer accounts, verification states, and enforce suspension controls if needed.'
     }
-    if (activeSection === 'About CMS') {
-      return 'Control About section content, status and visibility from one place.'
+    if (activeSection === 'Client accounts') {
+      return 'View registered client accounts, verification states, and enforce suspension controls if needed.'
     }
-    if (activeSection === 'Expertise CMS') {
-      return 'Control Expertise section cards, heading, status and visibility.'
+    if (
+      activeSection === 'Services & Categories' ||
+      activeSection === 'Subcategories' ||
+      activeSection === 'Skills Management'
+    ) {
+      return 'Manage database-driven service categories, subcategories, skills, visibility flags, and public display ordering.'
     }
-    if (activeSection === 'Process CMS') {
-      return 'Control Process section steps, heading, status and visibility.'
+    if (activeSection === 'System Integrations') {
+      return 'Verify Firebase, Email OTP & SMTP status, send test alerts, and inspect delivery logs.'
     }
-    if (activeSection === 'Services CMS') {
-      return 'Control Services section cards, headings, status and visibility.'
-    }
-    if (activeSection === 'Case study CMS') {
-      return 'Control case study highlight strip, metrics and visibility.'
-    }
-    if (activeSection === 'FAQ CMS') {
-      return 'Control FAQ questions, answers and visibility.'
-    }
-    return `${activeSection} management with realistic demo data for ready frontend presentation.`
+    return `${activeSection} management.`
   }, [activeSection])
 
+  const catalogServiceTab = searchParams.get('tab') === 'order' ? 'order' : 'services'
+
   const sectionComponentMap = {
-    Dashboard: <DashboardHome onNavigate={setActiveSection} />,
-    'Hero left CMS': <HeroLeftCmsPage />,
-    'About CMS': <AboutCmsPage />,
-    'Expertise CMS': <ExpertiseCmsPage />,
-    'Process CMS': <ProcessCmsPage />,
-    'Services CMS': <ServicesCmsPage />,
-    'Case study CMS': <CaseStudyCmsPage />,
-    'FAQ CMS': <FaqCmsPage />,
-    'Community applications': <CommunityJoinEntries />,
+    Dashboard: <DashboardHome onNavigate={navigateSection} />,
     'Service enquiries': (
       <ServiceEnquiriesPage onUnreadCountChange={setUnreadEnquiries} />
+    ),
+    'Freelancer accounts': <AccountsManagementPage role="freelancer" />,
+    'Client accounts': <AccountsManagementPage role="client" />,
+    'Services & Categories': (
+      <CatalogManagementPage
+        initialTab={catalogServiceTab}
+        onTabChange={handleCatalogTabChange}
+      />
+    ),
+    Subcategories: (
+      <CatalogManagementPage
+        initialTab="subcategories"
+        onTabChange={handleCatalogTabChange}
+      />
+    ),
+    'Skills Management': (
+      <CatalogManagementPage
+        initialTab="skills"
+        onTabChange={handleCatalogTabChange}
+      />
     ),
     Payments: <PaymentsPage />,
     Reports: <ReportsPage />,
     Settings: <SettingsPage />,
+    'System Integrations': <SystemIntegrationsPage />,
   }
 
   return (
@@ -528,72 +547,25 @@ export default function MasterDashboard() {
                 </p>
                 <div className="space-y-1.5">
                   {menu.items.map((item) => {
-                    if (typeof item === 'string') {
-                      const Icon = itemIcon[item]
-                      const active = item === activeSection
-                      return (
-                        <button
-                          key={item}
-                          type="button"
-                          onClick={() => setActiveSection(item)}
-                          className={`flex w-full min-w-0 items-center gap-2 rounded-xl px-3 py-2.5 text-left text-sm font-semibold transition ${
-                            active ? 'bg-[#092754] text-white shadow-sm' : 'text-[#111d36] hover:bg-[#fff8e9]'
-                          }`}
-                        >
-                          <Icon size={16} className="shrink-0" />
-                          <span className="min-w-0 flex-1 truncate">{item}</span>
-                          {item === 'Service enquiries' && unreadEnquiries > 0 ? (
-                            <span className="shrink-0 rounded-full bg-[#c28b22] px-1.5 py-0.5 text-[10px] font-bold text-[#092754]">
-                              {unreadEnquiries}
-                            </span>
-                          ) : null}
-                        </button>
-                      )
-                    }
-
-                    const parentActive = item.children.includes(activeSection)
+                    const Icon = itemIcon[item]
+                    const active = item === activeSection
                     return (
-                      <div key={item.label}>
-                        <button
-                          type="button"
-                          onClick={() => setLandingMenuOpen((prev) => !prev)}
-                          className={`flex w-full min-w-0 items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-left text-sm font-semibold transition ${
-                            parentActive ? 'bg-[#092754] text-white' : 'text-[#111d36] hover:bg-[#fff8e9]'
-                          }`}
-                        >
-                          <span className="flex min-w-0 items-center gap-2">
-                            <MonitorCog size={16} className="shrink-0" />
-                            <span className="min-w-0 truncate">{item.label}</span>
+                      <button
+                        key={item}
+                        type="button"
+                        onClick={() => navigateSection(item)}
+                        className={`flex w-full min-w-0 items-center gap-2 rounded-xl px-3 py-2.5 text-left text-sm font-semibold transition ${
+                          active ? 'bg-[#092754] text-white shadow-sm' : 'text-[#111d36] hover:bg-[#fff8e9]'
+                        }`}
+                      >
+                        <Icon size={16} className="shrink-0" />
+                        <span className="min-w-0 flex-1 truncate">{item}</span>
+                        {item === 'Service enquiries' && unreadEnquiries > 0 ? (
+                          <span className="shrink-0 rounded-full bg-[#c28b22] px-1.5 py-0.5 text-[10px] font-bold text-[#092754]">
+                            {unreadEnquiries}
                           </span>
-                          <ChevronDown
-                            size={14}
-                            className={`shrink-0 opacity-90 transition-transform ${landingMenuOpen ? 'rotate-180' : ''}`}
-                          />
-                        </button>
-
-                        {landingMenuOpen ? (
-                          <div className="mt-1 ml-3 space-y-1">
-                            {item.children.map((child) => {
-                              const childActive = child === activeSection
-                              return (
-                                <button
-                                  key={child}
-                                  type="button"
-                                  onClick={() => setActiveSection(child)}
-                                  className={`flex w-full min-w-0 items-center gap-2 rounded-lg px-3 py-2 text-left text-xs font-semibold transition ${
-                                    childActive
-                                      ? 'border border-[#e2d2ae] bg-[#fff8e9] text-[#8c5e0f]'
-                                      : 'text-[#455168] hover:bg-[#fff8e9]'
-                                  }`}
-                                >
-                                  <ClipboardList size={14} className="shrink-0" />
-                                  <span className="min-w-0 truncate">{child}</span>
-                                </button>
-                              )
-                            })}
-                          </div>
                         ) : null}
-                      </div>
+                      </button>
                     )
                   })}
                 </div>
@@ -620,7 +592,7 @@ export default function MasterDashboard() {
             <button
               type="button"
               aria-label={`Service enquiry notifications (${unreadEnquiries} unread)`}
-              onClick={() => setActiveSection('Service enquiries')}
+              onClick={() => navigateSection('Service enquiries')}
               className="relative inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#e2d2ae] bg-white text-[#092754]"
             >
               <Bell size={16} />
@@ -644,13 +616,13 @@ export default function MasterDashboard() {
           <div className="mb-4 hidden items-center justify-between gap-3 lg:flex">
             <div className="flex min-w-0 max-w-md flex-1 items-center gap-3 rounded-full border border-[#e2d2ae] bg-[#fffdf8] px-3.5 py-2 text-sm text-[#455168]">
               <Search size={16} className="shrink-0 text-[#8c5e0f]" />
-              <span className="truncate">Search CMS sections, applications, enquiries…</span>
+              <span className="truncate">Search service enquiries, accounts, settings…</span>
             </div>
             <div className="flex shrink-0 items-center gap-2">
               <button
                 type="button"
                 aria-label={`Service enquiry notifications (${unreadEnquiries} unread)`}
-                onClick={() => setActiveSection('Service enquiries')}
+                onClick={() => navigateSection('Service enquiries')}
                 className="relative inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#e2d2ae] bg-[#fffdf8] text-[#092754] hover:bg-[#fff8e9]"
               >
                 <Bell size={16} />
@@ -680,7 +652,7 @@ export default function MasterDashboard() {
           {/* Mobile / tablet search */}
           <div className="mb-4 flex items-center gap-2.5 rounded-xl border border-[#e2d2ae] bg-[#fffdf8] px-3 py-2.5 text-sm text-[#455168] lg:hidden">
             <Search size={16} className="shrink-0 text-[#8c5e0f]" />
-            <span className="min-w-0 truncate">Search CMS sections, applications, enquiries…</span>
+            <span className="min-w-0 truncate">Search service enquiries, accounts, settings…</span>
           </div>
 
           <div className="mb-4">

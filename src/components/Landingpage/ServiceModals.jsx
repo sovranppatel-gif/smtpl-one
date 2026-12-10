@@ -13,6 +13,12 @@ import {
   SERVICES_CATALOG,
   findServiceBySlugOrName,
 } from "../../data/servicesCatalog.js";
+import { resolveServiceIcon } from "../../data/serviceIcons.js";
+import { API_URL } from "../../utils/api.js";
+import {
+  fetchPublicCategories,
+  fetchPublicCategoryBySlug,
+} from "../../utils/marketplaceApi.js";
 import { submitServiceEnquiry } from "../../utils/serviceEnquiryStorage.js";
 
 function useAccessibleDialog(isOpen, onClose) {
@@ -75,8 +81,43 @@ function useAccessibleDialog(isOpen, onClose) {
 export function ServiceDetailModal({ service, onClose, onRequestQuote }) {
   const titleId = useId();
   const dialogRef = useAccessibleDialog(Boolean(service), onClose);
+  const [detailedService, setDetailedService] = useState(service);
 
-  if (!service) return null;
+  useEffect(() => {
+    setDetailedService(service || null);
+    if (!service?.slug) return;
+    let active = true;
+    fetchPublicCategoryBySlug(service.slug)
+      .then((res) => {
+        if (active && res?.category) {
+          setDetailedService((prev) =>
+            prev && prev.slug === service.slug ? res.category : prev
+          );
+        }
+      })
+      .catch(() => {
+        // Retain passed category snapshot if detail endpoint is unavailable.
+      });
+    return () => {
+      active = false;
+    };
+  }, [service]);
+
+  const activeDetail = detailedService || service;
+  if (!activeDetail) return null;
+
+  const iconSrc = activeDetail.image || resolveServiceIcon(activeDetail, API_URL);
+  const deliverablesList = Array.isArray(activeDetail.deliverables)
+    ? activeDetail.deliverables
+    : [];
+  const requirementsList = Array.isArray(activeDetail.clientRequirements)
+    ? activeDetail.clientRequirements
+    : Array.isArray(activeDetail.scopeOfWork)
+      ? activeDetail.scopeOfWork
+      : [];
+  const subcategoriesList = Array.isArray(activeDetail.subcategories)
+    ? activeDetail.subcategories
+    : [];
 
   return (
     <div
@@ -98,7 +139,7 @@ export function ServiceDetailModal({ service, onClose, onRequestQuote }) {
           <div className="cc-modal-title-group">
             <span className="cc-modal-service-icon">
               <img
-                src={service.image}
+                src={iconSrc}
                 alt=""
                 aria-hidden="true"
                 width={38}
@@ -108,14 +149,14 @@ export function ServiceDetailModal({ service, onClose, onRequestQuote }) {
             <div>
               <span className="cc-section-kicker">Service Details</span>
               <h2 id={titleId} className="cc-modal-title">
-                {service.name}
+                {activeDetail.name}
               </h2>
             </div>
           </div>
           <button
             type="button"
             onClick={onClose}
-            aria-label={`Close ${service.name} details`}
+            aria-label={`Close ${activeDetail.name} details`}
             className="cc-modal-close"
           >
             <X size={20} aria-hidden="true" />
@@ -125,8 +166,26 @@ export function ServiceDetailModal({ service, onClose, onRequestQuote }) {
         <div className="cc-modal-body">
           <div className="cc-detail-overview">
             <h3>Service Overview</h3>
-            <p>{service.overview}</p>
+            <p>
+              {activeDetail.overview ||
+                activeDetail.fullDescription ||
+                activeDetail.shortDescription ||
+                activeDetail.description}
+            </p>
           </div>
+
+          {subcategoriesList.length > 0 ? (
+            <div className="cc-detail-subcategories">
+              <h4>Specializations & Subcategories</h4>
+              <div className="cc-detail-chips">
+                {subcategoriesList.map((sub) => (
+                  <span key={sub.id || sub.slug} className="cc-detail-chip">
+                    {sub.name}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ) : null}
 
           <div className="cc-detail-columns">
             <section className="cc-detail-box" aria-label="Example deliverables">
@@ -134,14 +193,20 @@ export function ServiceDetailModal({ service, onClose, onRequestQuote }) {
                 <ClipboardCheck size={17} aria-hidden="true" />
                 Example Deliverables
               </h4>
-              <ul>
-                {service.deliverables.map((item) => (
-                  <li key={item}>
-                    <CheckCircle2 size={15} aria-hidden="true" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
+              {deliverablesList.length > 0 ? (
+                <ul>
+                  {deliverablesList.map((item) => (
+                    <li key={item}>
+                      <CheckCircle2 size={15} aria-hidden="true" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="cc-detail-empty">
+                  Tailored deliverables aligned during project scoping.
+                </p>
+              )}
             </section>
 
             <section className="cc-detail-box" aria-label="Information needed from client">
@@ -149,14 +214,20 @@ export function ServiceDetailModal({ service, onClose, onRequestQuote }) {
                 <FileText size={17} aria-hidden="true" />
                 What Helps Us Scope Your Project
               </h4>
-              <ul>
-                {service.clientRequirements.map((item) => (
-                  <li key={item}>
-                    <CheckCircle2 size={15} aria-hidden="true" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
+              {requirementsList.length > 0 ? (
+                <ul>
+                  {requirementsList.map((item) => (
+                    <li key={item}>
+                      <CheckCircle2 size={15} aria-hidden="true" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="cc-detail-empty">
+                  Share your project goals, timeline, and target audience.
+                </p>
+              )}
             </section>
           </div>
 
@@ -172,7 +243,7 @@ export function ServiceDetailModal({ service, onClose, onRequestQuote }) {
           </button>
           <button
             type="button"
-            onClick={() => onRequestQuote(service)}
+            onClick={() => onRequestQuote(activeDetail)}
             className="cc-btn cc-btn-gold"
           >
             Request Quote <ArrowRight size={16} aria-hidden="true" />
@@ -183,8 +254,8 @@ export function ServiceDetailModal({ service, onClose, onRequestQuote }) {
   );
 }
 
-const initialFormState = (service) => ({
-  serviceSlug: service?.slug || SERVICES_CATALOG[0].slug,
+const initialFormState = (service, fallbackSlug = "") => ({
+  serviceSlug: service?.slug || fallbackSlug || "",
   fullName: "",
   businessName: "",
   email: "",
@@ -203,12 +274,27 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 export function ServiceEnquiryModal({
   isOpen,
   initialService,
+  categories: providedCategories = null,
   source = "service-card",
   onClose,
 }) {
   const titleId = useId();
   const dialogRef = useAccessibleDialog(isOpen, onClose);
-  const [form, setForm] = useState(() => initialFormState(initialService));
+  const [fetchedCategories, setFetchedCategories] = useState([]);
+  const [loadingCategories, setLoadingCategories] = useState(false);
+
+  const availableCategories =
+    Array.isArray(providedCategories) && providedCategories.length > 0
+      ? providedCategories
+      : fetchedCategories.length > 0
+        ? fetchedCategories
+        : initialService
+          ? [initialService]
+          : [];
+
+  const [form, setForm] = useState(() =>
+    initialFormState(initialService, availableCategories[0]?.slug || "")
+  );
   const [fieldErrors, setFieldErrors] = useState({});
   const [submitError, setSubmitError] = useState("");
   const [submitting, setSubmitting] = useState(false);
@@ -217,7 +303,38 @@ export function ServiceEnquiryModal({
 
   useEffect(() => {
     if (!isOpen) return;
-    setForm(initialFormState(initialService));
+    if (Array.isArray(providedCategories) && providedCategories.length > 0) {
+      return;
+    }
+    let active = true;
+    setLoadingCategories(true);
+    fetchPublicCategories({ visibility: "all", useNetworkFallbackCache: true })
+      .then((res) => {
+        if (active) {
+          setFetchedCategories(res.categories || []);
+        }
+      })
+      .catch(() => {
+        if (active && fetchedCategories.length === 0) {
+          setFetchedCategories(SERVICES_CATALOG);
+        }
+      })
+      .finally(() => {
+        if (active) setLoadingCategories(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [isOpen, providedCategories]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    setForm(
+      initialFormState(
+        initialService,
+        availableCategories[0]?.slug || initialService?.slug || ""
+      )
+    );
     setFieldErrors({});
     setSubmitError("");
     setSubmittedRecord(null);
@@ -225,10 +342,24 @@ export function ServiceEnquiryModal({
     submitLockRef.current = false;
   }, [isOpen, initialService]);
 
+  useEffect(() => {
+    if (!isOpen) return;
+    setForm((prev) => {
+      if (prev.serviceSlug) return prev;
+      if (availableCategories[0]?.slug) {
+        return { ...prev, serviceSlug: availableCategories[0].slug };
+      }
+      return prev;
+    });
+  }, [isOpen, availableCategories]);
+
   if (!isOpen) return null;
 
   const activeService =
-    findServiceBySlugOrName(form.serviceSlug) || SERVICES_CATALOG[0];
+    availableCategories.find((c) => c.slug === form.serviceSlug) ||
+    findServiceBySlugOrName(form.serviceSlug) ||
+    availableCategories[0] ||
+    null;
 
   const handleField = (name) => (event) => {
     const value =
@@ -291,6 +422,7 @@ export function ServiceEnquiryModal({
 
     try {
       const saved = await submitServiceEnquiry({
+        categoryId: activeService.id || activeService._id || undefined,
         serviceSlug: activeService.slug,
         serviceName: activeService.name,
         source,
@@ -432,13 +564,22 @@ export function ServiceEnquiryModal({
                     name="serviceSlug"
                     value={form.serviceSlug}
                     onChange={handleField("serviceSlug")}
+                    disabled={loadingCategories && availableCategories.length === 0}
                     aria-invalid={Boolean(fieldErrors.serviceSlug)}
                   >
-                    {SERVICES_CATALOG.map((item) => (
-                      <option key={item.slug} value={item.slug}>
-                        {item.name}
+                    {availableCategories.length === 0 ? (
+                      <option value="">
+                        {loadingCategories
+                          ? "Loading active services..."
+                          : "No active services available"}
                       </option>
-                    ))}
+                    ) : (
+                      availableCategories.map((item) => (
+                        <option key={item.slug} value={item.slug}>
+                          {item.name}
+                        </option>
+                      ))
+                    )}
                   </select>
                   {fieldErrors.serviceSlug && (
                     <span className="cc-field-error">{fieldErrors.serviceSlug}</span>
