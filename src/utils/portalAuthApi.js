@@ -175,6 +175,7 @@ function masterAdminHeaders() {
 export async function getMasterAdminAccounts({
   role = "",
   status = "",
+  approval = "",
   origin = "",
   serviceSlug = "",
   q = "",
@@ -186,6 +187,7 @@ export async function getMasterAdminAccounts({
   params.set("limit", String(limit));
   if (role) params.set("role", role);
   if (status) params.set("status", status);
+  if (approval) params.set("approval", approval);
   if (origin) params.set("origin", origin);
   if (serviceSlug) params.set("serviceSlug", serviceSlug);
   if (q.trim()) params.set("q", q.trim());
@@ -217,6 +219,22 @@ export async function updateMasterAdminAccountStatus(id, payload) {
   return data;
 }
 
+export async function reviewMasterAdminFreelancerApproval(id, payload) {
+  const response = await fetch(
+    adminAccountsUrl(`/${encodeURIComponent(id)}/approval`),
+    {
+      method: "POST",
+      headers: masterAdminHeaders(),
+      body: JSON.stringify(payload),
+    }
+  );
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok || !data.success) {
+    throw new Error(data.message || "Unable to update approval status.");
+  }
+  return data;
+}
+
 export async function getMasterAdminAccountDetail(id) {
   const response = await fetch(
     adminAccountsUrl(`/${encodeURIComponent(id)}`),
@@ -240,6 +258,10 @@ function freelancerUrl(path = "") {
 
 export async function getFreelancerDashboard() {
   return portalFetch(freelancerUrl("/dashboard"), { method: "GET" });
+}
+
+export async function resubmitFreelancerApproval() {
+  return portalFetch(freelancerUrl("/resubmit-approval"), { method: "POST" });
 }
 
 export async function updateFreelancerAvailability(availability) {

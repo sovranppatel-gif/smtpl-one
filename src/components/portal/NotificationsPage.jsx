@@ -139,7 +139,7 @@ export default function NotificationsPage({ role = "freelancer" }) {
       onLogout={logout}
     >
       <section className="mx-auto max-w-[960px] space-y-5">
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#e2d2ae] bg-[#fffdf8] p-4 sm:p-5">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-[#e2d2ae] bg-[#fffdf8] p-3 sm:p-3">
           <div>
             <h1
               className="text-2xl font-extrabold text-[#092754]"
@@ -154,7 +154,7 @@ export default function NotificationsPage({ role = "freelancer" }) {
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            <label className="inline-flex min-h-[40px] cursor-pointer items-center gap-2 rounded-xl border border-[#e2d2ae] bg-[#fff8e9] px-3 py-1.5 text-xs font-bold text-[#092754]">
+            <label className="inline-flex min-h-[40px] cursor-pointer items-center gap-2 rounded-md border border-[#e2d2ae] bg-[#fff8e9] px-3 py-1.5 text-xs font-bold text-[#092754]">
               <input
                 type="checkbox"
                 checked={unreadOnly}
@@ -169,7 +169,7 @@ export default function NotificationsPage({ role = "freelancer" }) {
             <button
               type="button"
               onClick={loadNotifications}
-              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[#e2d2ae] bg-white px-3 py-1.5 text-xs font-bold text-[#092754] hover:bg-[#fff8e9]"
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-md border border-[#e2d2ae] bg-white px-3 py-1.5 text-xs font-bold text-[#092754] hover:bg-[#fff8e9]"
             >
               <RefreshCw size={14} /> Refresh
             </button>
@@ -178,7 +178,7 @@ export default function NotificationsPage({ role = "freelancer" }) {
                 type="button"
                 disabled={busyId === "all"}
                 onClick={handleMarkAll}
-                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-[#092754] px-3.5 py-1.5 text-xs font-bold text-white hover:bg-[#10376e] disabled:opacity-60"
+                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-md bg-[#092754] px-3.5 py-1.5 text-xs font-bold text-white hover:bg-[#10376e] disabled:opacity-60"
               >
                 <CheckCheck size={14} /> Mark all read
               </button>
@@ -188,7 +188,7 @@ export default function NotificationsPage({ role = "freelancer" }) {
 
         {/* Browser Push & Preferences Panel */}
         <div className="grid gap-4 lg:grid-cols-2">
-          <article className="rounded-2xl border border-[#e2d2ae] bg-[#fffdf8] p-4 sm:p-5">
+          <article className="rounded-md border border-[#e2d2ae] bg-[#fffdf8] p-3 sm:p-3">
             <div className="flex items-start justify-between gap-3">
               <div>
                 <h2 className="flex items-center gap-2 text-sm font-extrabold text-[#092754]">
@@ -201,7 +201,7 @@ export default function NotificationsPage({ role = "freelancer" }) {
                 </p>
               </div>
               <span
-                className={`rounded-full border px-2.5 py-0.5 text-[10px] font-bold ${
+                className={`rounded-md border px-2.5 py-0.5 text-[10px] font-bold ${
                   currentDeviceTokenPresent && permission === "granted"
                     ? "border-emerald-200 bg-emerald-50 text-emerald-800"
                     : "border-[#e2d2ae] bg-[#fff8e9] text-[#8c5e0f]"
@@ -214,12 +214,12 @@ export default function NotificationsPage({ role = "freelancer" }) {
             </div>
 
             {!support.supported || !support.fcmWebReady ? (
-              <div className="mt-3 rounded-xl border border-[#ede1c6] bg-[#fff8e9] p-3 text-xs text-[#455168]">
+              <div className="mt-3 rounded-md border border-[#ede1c6] bg-[#fff8e9] p-3 text-xs text-[#455168]">
                 {support.reason ||
                   "Web Push is currently unavailable; in-app notifications continue via MongoDB."}
               </div>
             ) : permission === "denied" ? (
-              <div className="mt-3 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs leading-relaxed text-amber-950">
+              <div className="mt-3 rounded-md border border-amber-200 bg-amber-50 p-3 text-xs leading-relaxed text-amber-950">
                 <p className="flex items-center gap-1.5 font-bold">
                   <ShieldAlert size={14} /> Notifications are blocked in your browser
                 </p>
@@ -237,12 +237,12 @@ export default function NotificationsPage({ role = "freelancer" }) {
             )}
 
             {pushError && (
-              <p className="mt-3 rounded-xl border border-[#f0b4b4] bg-[#fef2f2] p-2.5 text-xs text-[#991b1b]">
+              <p className="mt-3 rounded-md border border-[#f0b4b4] bg-[#fef2f2] p-2.5 text-xs text-[#991b1b]">
                 {pushError}
               </p>
             )}
             {pushNotice && (
-              <p className="mt-3 rounded-xl border border-emerald-200 bg-emerald-50 p-2.5 text-xs text-emerald-900">
+              <p className="mt-3 rounded-md border border-emerald-200 bg-emerald-50 p-2.5 text-xs text-emerald-900">
                 {pushNotice}
               </p>
             )}
@@ -257,7 +257,7 @@ export default function NotificationsPage({ role = "freelancer" }) {
                   permission === "denied"
                 }
                 onClick={enablePush}
-                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-[#092754] px-4 py-2 text-xs font-bold text-white hover:bg-[#10376e] disabled:opacity-50"
+                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-md bg-[#092754] px-3 py-2 text-xs font-bold text-white hover:bg-[#10376e] disabled:opacity-50"
               >
                 <Bell size={14} />
                 {currentDeviceTokenPresent && permission === "granted"
@@ -269,7 +269,7 @@ export default function NotificationsPage({ role = "freelancer" }) {
                   type="button"
                   disabled={pushBusy}
                   onClick={disablePush}
-                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[#e2d2ae] bg-white px-3.5 py-2 text-xs font-bold text-[#092754] hover:bg-[#fff8e9] disabled:opacity-50"
+                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-md border border-[#e2d2ae] bg-white px-3.5 py-2 text-xs font-bold text-[#092754] hover:bg-[#fff8e9] disabled:opacity-50"
                 >
                   <BellOff size={14} /> Disable Push Notifications
                 </button>
@@ -277,7 +277,7 @@ export default function NotificationsPage({ role = "freelancer" }) {
             </div>
           </article>
 
-          <article className="rounded-2xl border border-[#e2d2ae] bg-[#fffdf8] p-4 sm:p-5">
+          <article className="rounded-md border border-[#e2d2ae] bg-[#fffdf8] p-3 sm:p-3">
             <h2 className="flex items-center gap-2 text-sm font-extrabold text-[#092754]">
               <SlidersHorizontal size={16} className="text-[#8c5e0f]" />
               Notification Preferences
@@ -307,7 +307,7 @@ export default function NotificationsPage({ role = "freelancer" }) {
               ].map((pref) => (
                 <label
                   key={pref.key}
-                  className="flex cursor-pointer items-center justify-between rounded-xl border border-[#ede1c6] bg-[#fff8e9]/60 px-3 py-2.5 font-semibold text-[#092754]"
+                  className="flex cursor-pointer items-center justify-between rounded-md border border-[#ede1c6] bg-[#fff8e9]/60 px-3 py-2.5 font-semibold text-[#092754]"
                 >
                   <span>{pref.label}</span>
                   <input
@@ -328,16 +328,16 @@ export default function NotificationsPage({ role = "freelancer" }) {
         {error && (
           <div
             role="alert"
-            className="flex items-start gap-2 rounded-xl border border-[#f0b4b4] bg-[#fef2f2] p-3 text-xs text-[#991b1b]"
+            className="flex items-start gap-2 rounded-md border border-[#f0b4b4] bg-[#fef2f2] p-3 text-xs text-[#991b1b]"
           >
             <AlertCircle size={16} className="mt-0.5 shrink-0" />
             <span>{error}</span>
           </div>
         )}
 
-        <div className="overflow-hidden rounded-2xl border border-[#e2d2ae] bg-[#fffdf8]">
+        <div className="overflow-hidden rounded-md border border-[#e2d2ae] bg-[#fffdf8]">
           {loading ? (
-            <p className="p-8 text-center text-sm text-[#455168]">
+            <p className="p-5 text-center text-sm text-[#455168]">
               Loading notifications…
             </p>
           ) : rows.length === 0 ? (
@@ -362,7 +362,7 @@ export default function NotificationsPage({ role = "freelancer" }) {
                 return (
                   <li
                     key={item._id}
-                    className={`flex flex-wrap items-start justify-between gap-3 p-4 sm:p-5 ${
+                    className={`flex flex-wrap items-start justify-between gap-3 p-3 sm:p-3 ${
                       isUnread ? "bg-[#fff8e9]/75" : "bg-[#fffdf8]"
                     }`}
                   >
@@ -379,7 +379,7 @@ export default function NotificationsPage({ role = "freelancer" }) {
                         <p className="text-sm font-extrabold text-[#092754]">
                           {item.title}
                         </p>
-                        <span className="rounded-full border border-[#e2d2ae] bg-white px-2 py-0.5 text-[10px] font-bold text-[#8c5e0f]">
+                        <span className="rounded-md border border-[#e2d2ae] bg-white px-2 py-0.5 text-[10px] font-bold text-[#8c5e0f]">
                           {item.type}
                         </span>
                       </div>
@@ -400,7 +400,7 @@ export default function NotificationsPage({ role = "freelancer" }) {
                       {isSafeActionPath(targetUrl) && (
                         <Link
                           to={targetUrl}
-                          className="inline-flex min-h-[36px] items-center rounded-lg border border-[#e2d2ae] bg-white px-3 text-xs font-bold text-[#092754] hover:bg-[#fff8e9]"
+                          className="inline-flex min-h-[36px] items-center rounded-md border border-[#e2d2ae] bg-white px-3 text-xs font-bold text-[#092754] hover:bg-[#fff8e9]"
                         >
                           Open
                         </Link>
@@ -410,7 +410,7 @@ export default function NotificationsPage({ role = "freelancer" }) {
                           type="button"
                           disabled={busyId === item._id}
                           onClick={() => handleMarkRead(item._id)}
-                          className="inline-flex min-h-[36px] items-center rounded-lg bg-[#092754] px-3 text-xs font-bold text-white hover:bg-[#10376e] disabled:opacity-50"
+                          className="inline-flex min-h-[36px] items-center rounded-md bg-[#092754] px-3 text-xs font-bold text-white hover:bg-[#10376e] disabled:opacity-50"
                         >
                           Mark read
                         </button>
@@ -422,7 +422,7 @@ export default function NotificationsPage({ role = "freelancer" }) {
             </ul>
           )}
 
-          <div className="flex items-center justify-between border-t border-[#ede1c6] bg-[#fff8e9] px-4 py-3 text-xs text-[#455168]">
+          <div className="flex items-center justify-between border-t border-[#ede1c6] bg-[#fff8e9] px-3 py-3 text-xs text-[#455168]">
             <span>
               Page {pagination.page} of {pagination.totalPages} (
               {pagination.total} total)
@@ -432,7 +432,7 @@ export default function NotificationsPage({ role = "freelancer" }) {
                 type="button"
                 disabled={pagination.page <= 1}
                 onClick={() => setPage((p) => Math.max(1, p - 1))}
-                className="inline-flex items-center gap-1 rounded-lg border border-[#e2d2ae] bg-white px-2.5 py-1.5 font-semibold disabled:opacity-45"
+                className="inline-flex items-center gap-1 rounded-md border border-[#e2d2ae] bg-white px-2.5 py-1.5 font-semibold disabled:opacity-45"
               >
                 <ChevronLeft size={14} /> Prev
               </button>
@@ -442,7 +442,7 @@ export default function NotificationsPage({ role = "freelancer" }) {
                 onClick={() =>
                   setPage((p) => Math.min(pagination.totalPages, p + 1))
                 }
-                className="inline-flex items-center gap-1 rounded-lg border border-[#e2d2ae] bg-white px-2.5 py-1.5 font-semibold disabled:opacity-45"
+                className="inline-flex items-center gap-1 rounded-md border border-[#e2d2ae] bg-white px-2.5 py-1.5 font-semibold disabled:opacity-45"
               >
                 Next <ChevronRight size={14} />
               </button>

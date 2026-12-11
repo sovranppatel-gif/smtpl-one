@@ -24,6 +24,7 @@ import {
   getFreelancerDashboard,
   getFreelancerProfile,
   getFreelancerServices,
+  resubmitFreelancerApproval,
   updateFreelancerAvailability,
   updateFreelancerProfile,
 } from "../../utils/portalAuthApi.js";
@@ -42,6 +43,80 @@ const AVAILABILITY_DISPLAY = {
   PART_TIME: "Available (Part-time)",
   PROJECT_BASED: "Available (Project-based)",
 };
+
+function ApprovalStatusBanner({ account, onResubmitted, onError }) {
+  const [busy, setBusy] = useState(false);
+  const accountStatus = account?.accountStatus;
+  const approval = account?.approvalStatus || "PENDING_APPROVAL";
+
+  let tone = "border-[#f2d98a] bg-[#fff8e1] text-[#7a5a00]";
+  let title = "Pending Approval";
+  let body =
+    "Your profile has been submitted successfully and is awaiting Master Admin approval.";
+
+  if (accountStatus === "SUSPENDED" || accountStatus === "DISABLED") {
+    tone = "border-[#f0b4b4] bg-[#fef2f2] text-[#991b1b]";
+    title = accountStatus === "SUSPENDED" ? "Suspended" : "Disabled";
+    body = account?.suspendedReason
+      ? `Your account is hidden from public listings. Reason: ${account.suspendedReason}`
+      : "Your account is hidden from public listings. Please contact support.";
+  } else if (approval === "REJECTED") {
+    tone = "border-[#f0b4b4] bg-[#fef2f2] text-[#991b1b]";
+    title = "Rejected";
+    body = `Your profile was not approved. Reason: ${account?.rejectionReason || "No reason provided."} Update your profile, services and portfolio, then resubmit for approval.`;
+  } else if (approval === "APPROVED") {
+    tone = "border-[#b7e4c7] bg-[#ecfdf3] text-[#14532d]";
+    title = "Approved";
+    body =
+      "Your profile is approved and eligible to appear in public marketplace listings.";
+  }
+
+  const handleResubmit = async () => {
+    if (busy) return;
+    setBusy(true);
+    try {
+      await resubmitFreelancerApproval();
+      await onResubmitted();
+    } catch (err) {
+      onError(err?.message || "Unable to resubmit profile.");
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <div
+      role="status"
+      data-testid="approval-status-banner"
+      className={`flex flex-wrap items-center justify-between gap-3 rounded-md border p-3 text-sm ${tone}`}
+    >
+      <div className="min-w-0">
+        <p className="text-xs font-extrabold uppercase tracking-wide">
+          Approval status: {title}
+        </p>
+        <p className="mt-1">{body}</p>
+      </div>
+      {approval === "REJECTED" && accountStatus === "ACTIVE" ? (
+        <div className="flex flex-wrap gap-2">
+          <Link
+            to="/freelancer/profile"
+            className="rounded-md border border-current px-3 py-1.5 text-xs font-bold"
+          >
+            Edit Profile
+          </Link>
+          <button
+            type="button"
+            onClick={handleResubmit}
+            disabled={busy}
+            className="rounded-md bg-[#991b1b] px-3 py-1.5 text-xs font-bold text-white disabled:opacity-60"
+          >
+            {busy ? "Submitting…" : "Resubmit for Approval"}
+          </button>
+        </div>
+      ) : null}
+    </div>
+  );
+}
 
 export function FreelancerDashboardPage() {
   const { user, logout, refreshSession } = usePortalAuth();
@@ -126,7 +201,7 @@ export function FreelancerDashboardPage() {
         {error && (
           <div
             role="alert"
-            className="flex items-start gap-2 rounded-xl border border-[#f0b4b4] bg-[#fef2f2] p-3 text-xs text-[#991b1b]"
+            className="flex items-start gap-2 rounded-md border border-[#f0b4b4] bg-[#fef2f2] p-3 text-xs text-[#991b1b]"
           >
             <AlertCircle size={16} className="mt-0.5 shrink-0" />
             <span>{error}</span>
@@ -134,7 +209,12 @@ export function FreelancerDashboardPage() {
         )}
 
         {/* Welcome Banner */}
-        <div className="rounded-2xl border border-[#e2d2ae] bg-gradient-to-br from-[#092754] via-[#10376e] to-[#061c3d] p-5 text-white shadow-sm sm:p-6">
+        <ApprovalStatusBanner
+          account={account}
+          onResubmitted={loadDash}
+          onError={setError}
+        />
+        <div className="rounded-md border border-[#e2d2ae] bg-gradient-to-br from-[#092754] via-[#10376e] to-[#061c3d] p-3 text-white shadow-sm sm:p-4">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div className="min-w-0">
               <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#f3cf6d]">
@@ -152,7 +232,7 @@ export function FreelancerDashboardPage() {
               </p>
             </div>
 
-            <div className="rounded-2xl border border-white/20 bg-white/10 p-3 backdrop-blur">
+            <div className="rounded-md border border-white/20 bg-white/10 p-3 backdrop-blur">
               <label
                 htmlFor="dash-avail-select"
                 className="block text-[10px] font-bold uppercase tracking-wider text-[#f3cf6d]"
@@ -170,7 +250,7 @@ export function FreelancerDashboardPage() {
                     : "AVAILABLE"
                 }
                 onChange={(e) => handleAvailabilityChange(e.target.value)}
-                className="mt-1.5 min-h-[38px] rounded-lg border border-white/25 bg-[#061c3d] px-3 text-xs font-bold text-white outline-none"
+                className="mt-1.5 min-h-[38px] rounded-md border border-white/25 bg-[#061c3d] px-3 text-xs font-bold text-white outline-none"
               >
                 {AVAILABILITY_CHOICES.map((c) => (
                   <option key={c.value} value={c.value}>
@@ -184,25 +264,25 @@ export function FreelancerDashboardPage() {
           <div className="mt-4 flex flex-wrap gap-2.5">
             <Link
               to="/freelancer/profile"
-              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-gradient-to-r from-[#f6d56b] to-[#c28b22] px-4 py-2 text-xs font-extrabold text-[#092754]"
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-md bg-gradient-to-r from-[#f6d56b] to-[#c28b22] px-3 py-2 text-xs font-extrabold text-[#092754]"
             >
               Edit Profile <ArrowRight size={14} />
             </Link>
             <Link
               to="/freelancer/services"
-              className="inline-flex min-h-[40px] items-center rounded-full border border-white/30 bg-white/10 px-4 py-2 text-xs font-bold text-white hover:bg-white/20"
+              className="inline-flex min-h-[40px] items-center rounded-md border border-white/30 bg-white/10 px-3 py-2 text-xs font-bold text-white hover:bg-white/20"
             >
               Manage Services
             </Link>
             <Link
               to="/freelancer/portfolio"
-              className="inline-flex min-h-[40px] items-center rounded-full border border-white/30 bg-white/10 px-4 py-2 text-xs font-bold text-white hover:bg-white/20"
+              className="inline-flex min-h-[40px] items-center rounded-md border border-white/30 bg-white/10 px-3 py-2 text-xs font-bold text-white hover:bg-white/20"
             >
               Add Portfolio Item
             </Link>
             <Link
               to="/freelancer/settings"
-              className="inline-flex min-h-[40px] items-center rounded-full border border-white/30 bg-white/10 px-4 py-2 text-xs font-bold text-white hover:bg-white/20"
+              className="inline-flex min-h-[40px] items-center rounded-md border border-white/30 bg-white/10 px-3 py-2 text-xs font-bold text-white hover:bg-white/20"
             >
               Account Settings
             </Link>
@@ -211,7 +291,7 @@ export function FreelancerDashboardPage() {
 
         {/* Real Metrics Grid */}
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
-          <article className="rounded-2xl border border-[#e2d2ae] bg-[#fffdf8] p-4">
+          <article className="rounded-md border border-[#e2d2ae] bg-[#fffdf8] p-3">
             <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-[#8c5e0f]">
               <UserRound size={14} /> Completion
             </p>
@@ -226,7 +306,7 @@ export function FreelancerDashboardPage() {
             </div>
           </article>
 
-          <article className="rounded-2xl border border-[#e2d2ae] bg-[#fffdf8] p-4">
+          <article className="rounded-md border border-[#e2d2ae] bg-[#fffdf8] p-3">
             <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-[#8c5e0f]">
               <Briefcase size={14} /> Primary Service
             </p>
@@ -238,7 +318,7 @@ export function FreelancerDashboardPage() {
             </p>
           </article>
 
-          <article className="rounded-2xl border border-[#e2d2ae] bg-[#fffdf8] p-4">
+          <article className="rounded-md border border-[#e2d2ae] bg-[#fffdf8] p-3">
             <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-[#8c5e0f]">
               <Sparkles size={14} /> Skills
             </p>
@@ -248,7 +328,7 @@ export function FreelancerDashboardPage() {
             <p className="mt-0.5 text-[11px] text-[#455168]">Listed skills</p>
           </article>
 
-          <article className="rounded-2xl border border-[#e2d2ae] bg-[#fffdf8] p-4">
+          <article className="rounded-md border border-[#e2d2ae] bg-[#fffdf8] p-3">
             <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-[#8c5e0f]">
               <FolderKanban size={14} /> Portfolio
             </p>
@@ -260,7 +340,7 @@ export function FreelancerDashboardPage() {
             </p>
           </article>
 
-          <article className="rounded-2xl border border-[#e2d2ae] bg-[#fffdf8] p-4">
+          <article className="rounded-md border border-[#e2d2ae] bg-[#fffdf8] p-3">
             <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-[#8c5e0f]">
               <BadgeCheck size={14} /> Verification
             </p>
@@ -272,7 +352,7 @@ export function FreelancerDashboardPage() {
             </p>
           </article>
 
-          <article className="rounded-2xl border border-[#e2d2ae] bg-[#fffdf8] p-4">
+          <article className="rounded-md border border-[#e2d2ae] bg-[#fffdf8] p-3">
             <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-[#8c5e0f]">
               <ShieldCheck size={14} /> Visibility
             </p>
@@ -289,7 +369,7 @@ export function FreelancerDashboardPage() {
 
         {/* Checklist & Recent Activity */}
         <div className="grid gap-4 lg:grid-cols-2">
-          <article className="rounded-2xl border border-[#e2d2ae] bg-[#fffdf8] p-5">
+          <article className="rounded-md border border-[#e2d2ae] bg-[#fffdf8] p-3">
             <h2
               className="text-lg font-extrabold text-[#092754]"
               style={{ fontFamily: 'Georgia, "Times New Roman", serif' }}
@@ -300,7 +380,7 @@ export function FreelancerDashboardPage() {
               {checklist.map((item) => (
                 <li
                   key={item.label}
-                  className="flex items-center gap-2.5 rounded-xl border border-[#ede1c6] bg-white px-3.5 py-2.5 text-sm"
+                  className="flex items-center gap-2.5 rounded-md border border-[#ede1c6] bg-white px-3.5 py-2.5 text-sm"
                 >
                   <CheckCircle2
                     size={17}
@@ -322,7 +402,7 @@ export function FreelancerDashboardPage() {
             </ul>
           </article>
 
-          <article className="rounded-2xl border border-[#e2d2ae] bg-[#fffdf8] p-5">
+          <article className="rounded-md border border-[#e2d2ae] bg-[#fffdf8] p-3">
             <div className="flex items-center justify-between gap-2">
               <h2
                 className="text-lg font-extrabold text-[#092754]"
@@ -348,7 +428,7 @@ export function FreelancerDashboardPage() {
                 {dash.recentNotifications.map((n) => (
                   <li
                     key={n._id}
-                    className="rounded-xl border border-[#ede1c6] bg-white p-3 text-xs"
+                    className="rounded-md border border-[#ede1c6] bg-white p-3 text-xs"
                   >
                     <p className="font-bold text-[#092754]">{n.title}</p>
                     <p className="mt-0.5 text-[#455168]">{n.message}</p>
@@ -474,7 +554,7 @@ export function FreelancerProfilePage() {
   };
 
   const inputClass =
-    "min-h-[44px] w-full rounded-xl border border-[#d5c5a3] bg-white px-3.5 py-2 text-sm text-[#111d36] outline-none focus:border-[#092754]";
+    "min-h-[44px] w-full rounded-md border border-[#d5c5a3] bg-white px-3.5 py-2 text-sm text-[#111d36] outline-none focus:border-[#092754]";
   const labelClass = "mb-1.5 block text-xs font-bold text-[#092754]";
 
   return (
@@ -485,8 +565,8 @@ export function FreelancerProfilePage() {
       onLogout={logout}
     >
       <div className="mx-auto max-w-[920px] space-y-5">
-        <div className="rounded-2xl border border-[#e2d2ae] bg-[#fffdf8] p-5 sm:p-7">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#ede1c6] pb-4">
+        <div className="rounded-md border border-[#e2d2ae] bg-[#fffdf8] p-3 sm:p-5">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#ede1c6] pb-3">
             <div>
               <h1
                 className="text-2xl font-extrabold text-[#092754]"
@@ -501,20 +581,20 @@ export function FreelancerProfilePage() {
             </div>
             <Link
               to="/freelancer/services"
-              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[#e2d2ae] bg-[#fff8e9] px-3.5 text-xs font-bold text-[#092754]"
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-md border border-[#e2d2ae] bg-[#fff8e9] px-3.5 text-xs font-bold text-[#092754]"
             >
               Manage Offered Services ({offeredServices.length})
             </Link>
           </div>
 
           {loading ? (
-            <p className="py-8 text-sm text-[#455168]">Loading profile…</p>
+            <p className="py-5 text-sm text-[#455168]">Loading profile…</p>
           ) : (
             <form onSubmit={handleSave} className="mt-5 space-y-5">
               {error && (
                 <div
                   role="alert"
-                  className="flex items-start gap-2 rounded-xl border border-[#f0b4b4] bg-[#fef2f2] p-3 text-xs text-[#991b1b]"
+                  className="flex items-start gap-2 rounded-md border border-[#f0b4b4] bg-[#fef2f2] p-3 text-xs text-[#991b1b]"
                 >
                   <AlertCircle size={16} className="mt-0.5 shrink-0" />
                   <span>{error}</span>
@@ -524,7 +604,7 @@ export function FreelancerProfilePage() {
                 <div
                   role="status"
                   aria-live="polite"
-                  className="flex items-start gap-2 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-xs text-emerald-900"
+                  className="flex items-start gap-2 rounded-md border border-emerald-200 bg-emerald-50 p-3 text-xs text-emerald-900"
                 >
                   <CheckCircle2 size={16} className="mt-0.5 shrink-0" />
                   <span>{notice}</span>
@@ -776,11 +856,11 @@ export function FreelancerProfilePage() {
                 </div>
               </div>
 
-              <div className="flex justify-end border-t border-[#ede1c6] pt-4">
+              <div className="flex justify-end border-t border-[#ede1c6] pt-3">
                 <button
                   type="submit"
                   disabled={saving}
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#092754] px-6 py-2.5 text-sm font-bold text-white hover:bg-[#10376e] disabled:opacity-60"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-md bg-[#092754] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#10376e] disabled:opacity-60"
                 >
                   {saving ? (
                     <>

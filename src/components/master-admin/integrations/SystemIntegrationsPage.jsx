@@ -305,14 +305,14 @@ export default function SystemIntegrationsPage() {
 
   return (
     <section className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#e2d2ae] bg-[#fffdf8] p-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-[#e2d2ae] bg-[#fffdf8] p-3">
         <div className="flex flex-wrap gap-2">
           {TABS.map((tab) => (
             <button
               key={tab.key}
               type="button"
               onClick={() => setActiveTab(tab.key)}
-              className={`rounded-xl px-3.5 py-2 text-xs font-bold transition ${
+              className={`rounded-md px-3.5 py-2 text-xs font-bold transition ${
                 activeTab === tab.key
                   ? "bg-[#092754] text-white shadow-sm"
                   : "border border-[#e2d2ae] bg-white text-[#092754] hover:bg-[#fff8e9]"
@@ -328,14 +328,14 @@ export default function SystemIntegrationsPage() {
             loadOverview();
             if (activeTab === "logs") loadLogs();
           }}
-          className="inline-flex items-center gap-1.5 rounded-xl border border-[#e2d2ae] bg-white px-3 py-2 text-xs font-bold text-[#092754] hover:bg-[#fff8e9]"
+          className="inline-flex items-center gap-1.5 rounded-md border border-[#e2d2ae] bg-white px-3 py-2 text-xs font-bold text-[#092754] hover:bg-[#fff8e9]"
         >
           <RefreshCw size={14} /> Refresh Status
         </button>
       </div>
 
       {error && (
-        <div className="flex items-center gap-2 rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs text-rose-800">
+        <div className="flex items-center gap-2 rounded-md border border-rose-200 bg-rose-50 px-3 py-3 text-xs text-rose-800">
           <AlertCircle size={16} />
           <span>{error}</span>
         </div>
@@ -347,7 +347,7 @@ export default function SystemIntegrationsPage() {
             {cards.map(({ title, status, detail, Icon }) => (
               <article
                 key={title}
-                className="rounded-2xl border border-[#e2d2ae] bg-[#fffdf8] p-4"
+                className="rounded-md border border-[#e2d2ae] bg-[#fffdf8] p-3"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div className="flex items-center gap-2 text-sm font-bold text-[#092754]">
@@ -355,7 +355,7 @@ export default function SystemIntegrationsPage() {
                     <span>{title}</span>
                   </div>
                   <span
-                    className={`shrink-0 rounded-full border px-2.5 py-0.5 text-[10px] font-bold ${
+                    className={`shrink-0 rounded-md border px-2.5 py-0.5 text-[10px] font-bold ${
                       STATUS_BADGE[status] || STATUS_BADGE["Not Configured"]
                     }`}
                   >
@@ -369,7 +369,7 @@ export default function SystemIntegrationsPage() {
             ))}
           </div>
 
-          <article className="rounded-2xl border border-[#e2d2ae] bg-[#fffdf8] p-4 sm:p-5">
+          <article className="rounded-md border border-[#e2d2ae] bg-[#fffdf8] p-3 sm:p-3">
             <h2
               className="text-base font-bold text-[#092754]"
               style={{ fontFamily: 'Georgia, "Times New Roman", serif' }}
@@ -387,7 +387,7 @@ export default function SystemIntegrationsPage() {
               ].map(([label, val]) => (
                 <div
                   key={label}
-                  className="rounded-xl border border-[#ede1c6] bg-[#fff8e9] p-3"
+                  className="rounded-md border border-[#ede1c6] bg-[#fff8e9] p-3"
                 >
                   <p className="text-[11px] font-semibold text-[#455168]">
                     {label}
@@ -404,7 +404,7 @@ export default function SystemIntegrationsPage() {
 
       {activeTab === "email" && (
         <div className="grid gap-4 lg:grid-cols-2">
-          <article className="rounded-2xl border border-[#e2d2ae] bg-[#fffdf8] p-4 sm:p-5">
+          <article className="rounded-md border border-[#e2d2ae] bg-[#fffdf8] p-3 sm:p-3">
             <div className="flex items-center justify-between gap-2">
               <h2
                 className="text-base font-bold text-[#092754]"
@@ -416,7 +416,7 @@ export default function SystemIntegrationsPage() {
                 type="button"
                 disabled={verifyingSmtp}
                 onClick={handleVerifySmtp}
-                className="rounded-xl border border-[#092754] bg-white px-3 py-1.5 text-xs font-bold text-[#092754] hover:bg-[#fff8e9] disabled:opacity-50"
+                className="rounded-md border border-[#092754] bg-white px-3 py-1.5 text-xs font-bold text-[#092754] hover:bg-[#fff8e9] disabled:opacity-50"
               >
                 {verifyingSmtp ? "Verifying…" : "Verify SMTP Handshake"}
               </button>
@@ -447,7 +447,7 @@ export default function SystemIntegrationsPage() {
             </dl>
           </article>
 
-          <article className="rounded-2xl border border-[#e2d2ae] bg-[#fffdf8] p-4 sm:p-5">
+          <article className="rounded-md border border-[#e2d2ae] bg-[#fffdf8] p-3 sm:p-3">
             <h2
               className="text-base font-bold text-[#092754]"
               style={{ fontFamily: 'Georgia, "Times New Roman", serif' }}
@@ -468,7 +468,7 @@ export default function SystemIntegrationsPage() {
                   value={testEmailAddress}
                   onChange={(e) => setTestEmailAddress(e.target.value)}
                   placeholder="qa-tester@example.com"
-                  className="mt-1 min-h-[42px] w-full rounded-xl border border-[#d5c5a3] bg-white px-3 text-sm font-normal text-[#111d36]"
+                  className="mt-1 min-h-[42px] w-full rounded-md border border-[#d5c5a3] bg-white px-3 text-sm font-normal text-[#111d36]"
                 />
               </label>
 
@@ -477,7 +477,7 @@ export default function SystemIntegrationsPage() {
                 <select
                   value={testTemplateType}
                   onChange={(e) => setTestTemplateType(e.target.value)}
-                  className="mt-1 min-h-[42px] w-full rounded-xl border border-[#d5c5a3] bg-white px-3 text-sm font-normal text-[#111d36]"
+                  className="mt-1 min-h-[42px] w-full rounded-md border border-[#d5c5a3] bg-white px-3 text-sm font-normal text-[#111d36]"
                 >
                   <option value="GENERAL_TEST">General Test Email</option>
                   <option value="VERIFICATION_TEMPLATE">
@@ -493,7 +493,7 @@ export default function SystemIntegrationsPage() {
               {emailFeedback && (
                 <div
                   role="status"
-                  className={`rounded-xl border p-3 text-xs ${
+                  className={`rounded-md border p-3 text-xs ${
                     emailFeedback.ok
                       ? "border-emerald-200 bg-emerald-50 text-emerald-900"
                       : "border-rose-200 bg-rose-50 text-rose-800"
@@ -506,7 +506,7 @@ export default function SystemIntegrationsPage() {
               <button
                 type="submit"
                 disabled={testingEmail}
-                className="inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-xl bg-[#092754] px-4 py-2 text-xs font-bold text-white hover:bg-[#10376e] disabled:opacity-60"
+                className="inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-md bg-[#092754] px-3 py-2 text-xs font-bold text-white hover:bg-[#10376e] disabled:opacity-60"
               >
                 <Send size={14} />
                 {testingEmail ? "Sending Test Email…" : "Send Test Email"}
@@ -518,7 +518,7 @@ export default function SystemIntegrationsPage() {
 
       {activeTab === "push" && (
         <div className="grid gap-4 lg:grid-cols-2">
-          <article className="rounded-2xl border border-[#e2d2ae] bg-[#fffdf8] p-4 sm:p-5">
+          <article className="rounded-md border border-[#e2d2ae] bg-[#fffdf8] p-3 sm:p-3">
             <h2
               className="text-base font-bold text-[#092754]"
               style={{ fontFamily: 'Georgia, "Times New Roman", serif' }}
@@ -536,7 +536,7 @@ export default function SystemIntegrationsPage() {
                 <select
                   value={recipientRoleFilter}
                   onChange={(e) => setRecipientRoleFilter(e.target.value)}
-                  className="mt-1 min-h-[42px] w-full rounded-xl border border-[#d5c5a3] bg-white px-3 text-sm font-normal text-[#111d36]"
+                  className="mt-1 min-h-[42px] w-full rounded-md border border-[#d5c5a3] bg-white px-3 text-sm font-normal text-[#111d36]"
                 >
                   <option value="">All Roles</option>
                   <option value="freelancer">Freelancer</option>
@@ -550,7 +550,7 @@ export default function SystemIntegrationsPage() {
                 <select
                   value={selectedRecipientId}
                   onChange={(e) => setSelectedRecipientId(e.target.value)}
-                  className="mt-1 min-h-[42px] w-full rounded-xl border border-[#d5c5a3] bg-white px-3 text-sm font-normal text-[#111d36]"
+                  className="mt-1 min-h-[42px] w-full rounded-md border border-[#d5c5a3] bg-white px-3 text-sm font-normal text-[#111d36]"
                 >
                   {recipients.length === 0 ? (
                     <option value="">No eligible recipients loaded</option>
@@ -572,7 +572,7 @@ export default function SystemIntegrationsPage() {
                   required
                   value={pushTitle}
                   onChange={(e) => setPushTitle(e.target.value)}
-                  className="mt-1 min-h-[42px] w-full rounded-xl border border-[#d5c5a3] bg-white px-3 text-sm font-normal text-[#111d36]"
+                  className="mt-1 min-h-[42px] w-full rounded-md border border-[#d5c5a3] bg-white px-3 text-sm font-normal text-[#111d36]"
                 />
               </label>
 
@@ -583,14 +583,14 @@ export default function SystemIntegrationsPage() {
                   required
                   value={pushMessage}
                   onChange={(e) => setPushMessage(e.target.value)}
-                  className="mt-1 w-full rounded-xl border border-[#d5c5a3] bg-white p-3 text-sm font-normal text-[#111d36]"
+                  className="mt-1 w-full rounded-md border border-[#d5c5a3] bg-white p-3 text-sm font-normal text-[#111d36]"
                 />
               </label>
 
               {pushFeedback && (
                 <div
                   role="status"
-                  className={`rounded-xl border p-3 text-xs ${
+                  className={`rounded-md border p-3 text-xs ${
                     pushFeedback.ok
                       ? "border-emerald-200 bg-emerald-50 text-emerald-900"
                       : "border-rose-200 bg-rose-50 text-rose-800"
@@ -606,7 +606,7 @@ export default function SystemIntegrationsPage() {
               <button
                 type="submit"
                 disabled={sendingPush || !selectedRecipientId}
-                className="inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-xl bg-[#092754] px-4 py-2 text-xs font-bold text-white hover:bg-[#10376e] disabled:opacity-60"
+                className="inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-md bg-[#092754] px-3 py-2 text-xs font-bold text-white hover:bg-[#10376e] disabled:opacity-60"
               >
                 <Bell size={14} />
                 {sendingPush ? "Sending Notification…" : "Send Test Notification"}
@@ -614,7 +614,7 @@ export default function SystemIntegrationsPage() {
             </form>
           </article>
 
-          <article className="space-y-4 rounded-2xl border border-[#e2d2ae] bg-[#fffdf8] p-4 sm:p-5">
+          <article className="space-y-4 rounded-md border border-[#e2d2ae] bg-[#fffdf8] p-3 sm:p-3">
             <h2
               className="flex items-center gap-2 text-base font-bold text-[#092754]"
               style={{ fontFamily: 'Georgia, "Times New Roman", serif' }}
@@ -630,18 +630,18 @@ export default function SystemIntegrationsPage() {
             </p>
 
             {(!adminPushSupport.supported || !adminPushSupport.fcmWebReady) && (
-              <div className="rounded-xl border border-[#ede1c6] bg-[#fff8e9] p-3 text-xs text-[#455168]">
+              <div className="rounded-md border border-[#ede1c6] bg-[#fff8e9] p-3 text-xs text-[#455168]">
                 {adminPushSupport.reason || "Firebase Web config missing."}
               </div>
             )}
 
             {adminPushErr && (
-              <div className="rounded-xl border border-rose-200 bg-rose-50 p-3 text-xs text-rose-800">
+              <div className="rounded-md border border-rose-200 bg-rose-50 p-3 text-xs text-rose-800">
                 {adminPushErr}
               </div>
             )}
             {adminPushNotice && (
-              <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-xs text-emerald-900">
+              <div className="rounded-md border border-emerald-200 bg-emerald-50 p-3 text-xs text-emerald-900">
                 {adminPushNotice}
               </div>
             )}
@@ -656,7 +656,7 @@ export default function SystemIntegrationsPage() {
                   adminPushPerm === "denied"
                 }
                 onClick={enableAdminPush}
-                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-[#092754] px-4 py-2 text-xs font-bold text-white hover:bg-[#10376e] disabled:opacity-50"
+                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-md bg-[#092754] px-3 py-2 text-xs font-bold text-white hover:bg-[#10376e] disabled:opacity-50"
               >
                 <BellRing size={14} /> Enable Push on Admin Device
               </button>
@@ -665,7 +665,7 @@ export default function SystemIntegrationsPage() {
                   type="button"
                   disabled={adminPushBusy}
                   onClick={disableAdminPush}
-                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[#e2d2ae] bg-white px-3.5 py-2 text-xs font-bold text-[#092754]"
+                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-md border border-[#e2d2ae] bg-white px-3.5 py-2 text-xs font-bold text-[#092754]"
                 >
                   <BellOff size={14} /> Unregister Device
                 </button>
@@ -677,7 +677,7 @@ export default function SystemIntegrationsPage() {
 
       {activeTab === "logs" && (
         <div className="space-y-3">
-          <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#e2d2ae] bg-[#fffdf8] p-4">
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-[#e2d2ae] bg-[#fffdf8] p-3">
             <div className="relative flex-1 min-w-[200px] max-w-sm">
               <Search
                 size={15}
@@ -691,7 +691,7 @@ export default function SystemIntegrationsPage() {
                   setLogsPage(1);
                 }}
                 placeholder="Search recipient, template, error..."
-                className="w-full rounded-xl border border-[#e2d2ae] bg-white py-2 pl-9 pr-3 text-xs text-[#092754]"
+                className="w-full rounded-md border border-[#e2d2ae] bg-white py-2 pl-9 pr-3 text-xs text-[#092754]"
               />
             </div>
 
@@ -702,7 +702,7 @@ export default function SystemIntegrationsPage() {
                   setLogChannel(e.target.value);
                   setLogsPage(1);
                 }}
-                className="rounded-xl border border-[#e2d2ae] bg-white px-3 py-2 text-xs font-semibold text-[#092754]"
+                className="rounded-md border border-[#e2d2ae] bg-white px-3 py-2 text-xs font-semibold text-[#092754]"
               >
                 <option value="">All Channels</option>
                 <option value="SMTP">SMTP</option>
@@ -716,7 +716,7 @@ export default function SystemIntegrationsPage() {
                   setLogStatus(e.target.value);
                   setLogsPage(1);
                 }}
-                className="rounded-xl border border-[#e2d2ae] bg-white px-3 py-2 text-xs font-semibold text-[#092754]"
+                className="rounded-md border border-[#e2d2ae] bg-white px-3 py-2 text-xs font-semibold text-[#092754]"
               >
                 <option value="">All Statuses</option>
                 <option value="SENT">SENT</option>
@@ -728,41 +728,41 @@ export default function SystemIntegrationsPage() {
             </div>
           </div>
 
-          <div className="overflow-x-auto rounded-2xl border border-[#e2d2ae] bg-[#fffdf8]">
+          <div className="overflow-x-auto rounded-md border border-[#e2d2ae] bg-[#fffdf8]">
             <table className="min-w-[780px] w-full text-left text-xs">
               <thead className="border-b border-[#ede1c6] bg-[#fff8e9] font-bold uppercase tracking-wider text-[#8c5e0f]">
                 <tr>
-                  <th className="px-4 py-3">Date &amp; Time</th>
-                  <th className="px-4 py-3">Type</th>
-                  <th className="px-4 py-3">Recipient</th>
-                  <th className="px-4 py-3">Channel</th>
-                  <th className="px-4 py-3">Status</th>
-                  <th className="px-4 py-3">Details / Error</th>
+                  <th className="px-3 py-3">Date &amp; Time</th>
+                  <th className="px-3 py-3">Type</th>
+                  <th className="px-3 py-3">Recipient</th>
+                  <th className="px-3 py-3">Channel</th>
+                  <th className="px-3 py-3">Status</th>
+                  <th className="px-3 py-3">Details / Error</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#ede1c6]">
                 {logsLoading ? (
                   <tr>
-                    <td colSpan={6} className="px-4 py-8 text-center text-[#455168]">
+                    <td colSpan={6} className="px-3 py-5 text-center text-[#455168]">
                       Loading delivery logs…
                     </td>
                   </tr>
                 ) : logs.length === 0 ? (
                   <tr>
-                    <td colSpan={6} className="px-4 py-8 text-center text-[#455168]">
+                    <td colSpan={6} className="px-3 py-5 text-center text-[#455168]">
                       No delivery or audit logs recorded yet.
                     </td>
                   </tr>
                 ) : (
                   logs.map((row) => (
                     <tr key={row._id}>
-                      <td className="px-4 py-3 text-[#455168]">
+                      <td className="px-3 py-3 text-[#455168]">
                         {formatDateTime(row.createdAt)}
                       </td>
-                      <td className="px-4 py-3 font-bold text-[#092754]">
+                      <td className="px-3 py-3 font-bold text-[#092754]">
                         {row.type}
                       </td>
-                      <td className="px-4 py-3 text-[#25334a]">
+                      <td className="px-3 py-3 text-[#25334a]">
                         {row.recipientLabel || row.actorEmail || "—"}
                         {row.recipientRole ? (
                           <span className="ml-1 text-[10px] text-[#8c5e0f]">
@@ -770,12 +770,12 @@ export default function SystemIntegrationsPage() {
                           </span>
                         ) : null}
                       </td>
-                      <td className="px-4 py-3 font-semibold text-[#092754]">
+                      <td className="px-3 py-3 font-semibold text-[#092754]">
                         {row.channel}
                       </td>
-                      <td className="px-4 py-3">
+                      <td className="px-3 py-3">
                         <span
-                          className={`inline-flex rounded-full px-2 py-0.5 text-[10px] font-bold ${
+                          className={`inline-flex rounded-md px-2 py-0.5 text-[10px] font-bold ${
                             row.status === "SENT" || row.status === "ACCEPTED" || row.status === "RECORDED"
                               ? "bg-emerald-50 text-emerald-800"
                               : row.status === "FAILED"
@@ -786,7 +786,7 @@ export default function SystemIntegrationsPage() {
                           {row.status}
                         </span>
                       </td>
-                      <td className="px-4 py-3 text-[#455168]">
+                      <td className="px-3 py-3 text-[#455168]">
                         {row.errorReason || row.templateOrCategory || "—"}
                       </td>
                     </tr>
@@ -795,7 +795,7 @@ export default function SystemIntegrationsPage() {
               </tbody>
             </table>
 
-            <div className="flex items-center justify-between border-t border-[#ede1c6] bg-[#fff8e9] px-4 py-3 text-xs text-[#455168]">
+            <div className="flex items-center justify-between border-t border-[#ede1c6] bg-[#fff8e9] px-3 py-3 text-xs text-[#455168]">
               <span>
                 Page {logsPagination.page} of {logsPagination.totalPages} (
                 {logsPagination.total} total)
@@ -805,7 +805,7 @@ export default function SystemIntegrationsPage() {
                   type="button"
                   disabled={logsPage <= 1}
                   onClick={() => setLogsPage((p) => Math.max(1, p - 1))}
-                  className="inline-flex items-center gap-1 rounded-lg border border-[#e2d2ae] bg-white px-2.5 py-1.5 font-semibold disabled:opacity-45"
+                  className="inline-flex items-center gap-1 rounded-md border border-[#e2d2ae] bg-white px-2.5 py-1.5 font-semibold disabled:opacity-45"
                 >
                   <ChevronLeft size={14} /> Prev
                 </button>
@@ -813,7 +813,7 @@ export default function SystemIntegrationsPage() {
                   type="button"
                   disabled={logsPage >= logsPagination.totalPages}
                   onClick={() => setLogsPage((p) => p + 1)}
-                  className="inline-flex items-center gap-1 rounded-lg border border-[#e2d2ae] bg-white px-2.5 py-1.5 font-semibold disabled:opacity-45"
+                  className="inline-flex items-center gap-1 rounded-md border border-[#e2d2ae] bg-white px-2.5 py-1.5 font-semibold disabled:opacity-45"
                 >
                   Next <ChevronRight size={14} />
                 </button>

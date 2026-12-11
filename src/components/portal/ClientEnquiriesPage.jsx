@@ -106,7 +106,7 @@ export function ClientEnquiriesListPage() {
       onLogout={logout}
     >
       <section className="space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#e2d2ae] bg-[#fffdf8] p-4 sm:p-5">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-[#e2d2ae] bg-[#fffdf8] p-3 sm:p-3">
           <div>
             <h1
               className="text-2xl font-extrabold text-[#092754]"
@@ -121,13 +121,13 @@ export function ClientEnquiriesListPage() {
           <button
             type="button"
             onClick={() => setEnquiryOpen(true)}
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#092754] px-4 py-2 text-sm font-bold text-white hover:bg-[#10376e]"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-md bg-[#092754] px-3 py-2 text-sm font-bold text-white hover:bg-[#10376e]"
           >
             <Plus size={16} /> New Service Enquiry
           </button>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-[#e2d2ae] bg-[#fffdf8] p-3.5">
+        <div className="flex flex-wrap items-center gap-3 rounded-md border border-[#e2d2ae] bg-[#fffdf8] p-3.5">
           <div className="relative min-w-[200px] flex-1">
             <Search
               size={16}
@@ -138,7 +138,7 @@ export function ClientEnquiriesListPage() {
               value={searchInput}
               onChange={(e) => setSearchInput(e.target.value)}
               placeholder="Search reference code, service, requirement…"
-              className="min-h-[42px] w-full rounded-xl border border-[#d5c5a3] bg-white py-2 pr-3 pl-9 text-sm"
+              className="min-h-[42px] w-full rounded-md border border-[#d5c5a3] bg-white py-2 pr-3 pl-9 text-sm"
             />
           </div>
           <select
@@ -148,7 +148,7 @@ export function ClientEnquiriesListPage() {
               setPage(1);
             }}
             aria-label="Filter by service"
-            className="min-h-[42px] rounded-xl border border-[#d5c5a3] bg-white px-3 text-sm"
+            className="min-h-[42px] rounded-md border border-[#d5c5a3] bg-white px-3 text-sm"
           >
             <option value="">All Services</option>
             {SERVICES_CATALOG.map((s) => (
@@ -164,7 +164,7 @@ export function ClientEnquiriesListPage() {
               setPage(1);
             }}
             aria-label="Filter by status"
-            className="min-h-[42px] rounded-xl border border-[#d5c5a3] bg-white px-3 text-sm"
+            className="min-h-[42px] rounded-md border border-[#d5c5a3] bg-white px-3 text-sm"
           >
             <option value="">All Statuses</option>
             {ENQUIRY_STATUSES.map((st) => (
@@ -176,7 +176,7 @@ export function ClientEnquiriesListPage() {
           <button
             type="button"
             onClick={loadList}
-            className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl border border-[#e2d2ae] bg-[#fff8e9] px-3 text-xs font-bold text-[#092754]"
+            className="inline-flex min-h-[42px] items-center gap-1.5 rounded-md border border-[#e2d2ae] bg-[#fff8e9] px-3 text-xs font-bold text-[#092754]"
           >
             <RefreshCw size={14} /> Refresh
           </button>
@@ -185,16 +185,16 @@ export function ClientEnquiriesListPage() {
         {error && (
           <div
             role="alert"
-            className="flex items-start gap-2 rounded-xl border border-[#f0b4b4] bg-[#fef2f2] p-3 text-xs text-[#991b1b]"
+            className="flex items-start gap-2 rounded-md border border-[#f0b4b4] bg-[#fef2f2] p-3 text-xs text-[#991b1b]"
           >
             <AlertCircle size={16} className="mt-0.5 shrink-0" />
             <span>{error}</span>
           </div>
         )}
 
-        <div className="overflow-hidden rounded-2xl border border-[#e2d2ae] bg-[#fffdf8]">
+        <div className="overflow-hidden rounded-md border border-[#e2d2ae] bg-[#fffdf8]">
           {loading ? (
-            <p className="p-8 text-center text-sm text-[#455168]">
+            <p className="p-5 text-center text-sm text-[#455168]">
               Loading your enquiries…
             </p>
           ) : rows.length === 0 ? (
@@ -210,7 +210,7 @@ export function ClientEnquiriesListPage() {
               <button
                 type="button"
                 onClick={() => setEnquiryOpen(true)}
-                className="mt-4 inline-flex min-h-[42px] items-center gap-2 rounded-xl bg-[#092754] px-4 py-2 text-xs font-bold text-white"
+                className="mt-4 inline-flex min-h-[42px] items-center gap-2 rounded-md bg-[#092754] px-3 py-2 text-xs font-bold text-white"
               >
                 <Plus size={15} /> Submit Service Enquiry
               </button>
@@ -220,42 +220,42 @@ export function ClientEnquiriesListPage() {
               <table className="w-full min-w-[740px] border-collapse text-left text-sm">
                 <thead className="border-b border-[#e2d2ae] bg-[#fff8e9] text-xs uppercase tracking-wide text-[#092754]">
                   <tr>
-                    <th className="px-4 py-3">Reference</th>
-                    <th className="px-4 py-3">Service</th>
-                    <th className="px-4 py-3">Requirement Summary</th>
-                    <th className="px-4 py-3">Status</th>
-                    <th className="px-4 py-3">Submitted</th>
-                    <th className="px-4 py-3 text-right">Details</th>
+                    <th className="px-3 py-3">Reference</th>
+                    <th className="px-3 py-3">Service</th>
+                    <th className="px-3 py-3">Requirement Summary</th>
+                    <th className="px-3 py-3">Status</th>
+                    <th className="px-3 py-3">Submitted</th>
+                    <th className="px-3 py-3 text-right">Details</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#ede1c6]">
                   {rows.map((row) => (
                     <tr key={row._id} className="hover:bg-[#fff8e9]/45">
-                      <td className="px-4 py-3 font-mono text-xs font-bold text-[#092754]">
+                      <td className="px-3 py-3 font-mono text-xs font-bold text-[#092754]">
                         {row.referenceCode}
                       </td>
-                      <td className="px-4 py-3 font-semibold text-[#092754]">
+                      <td className="px-3 py-3 font-semibold text-[#092754]">
                         {row.serviceName}
                       </td>
-                      <td className="max-w-[280px] truncate px-4 py-3 text-xs text-[#25334a]">
+                      <td className="max-w-[280px] truncate px-3 py-3 text-xs text-[#25334a]">
                         {row.requirement}
                       </td>
-                      <td className="px-4 py-3">
+                      <td className="px-3 py-3">
                         <span
-                          className={`inline-flex rounded-full border px-2.5 py-0.5 text-[11px] font-bold ${
+                          className={`inline-flex rounded-md border px-2.5 py-0.5 text-[11px] font-bold ${
                             STATUS_BADGE[row.status] || STATUS_BADGE.NEW
                           }`}
                         >
                           {row.status}
                         </span>
                       </td>
-                      <td className="px-4 py-3 text-xs text-[#455168]">
+                      <td className="px-3 py-3 text-xs text-[#455168]">
                         {formatDateTime(row.submittedAt || row.createdAt)}
                       </td>
-                      <td className="px-4 py-3 text-right">
+                      <td className="px-3 py-3 text-right">
                         <Link
                           to={`/client/enquiries/${row._id}`}
-                          className="inline-flex rounded-lg bg-[#092754] px-3 py-1.5 text-xs font-bold text-white hover:bg-[#10376e]"
+                          className="inline-flex rounded-md bg-[#092754] px-3 py-1.5 text-xs font-bold text-white hover:bg-[#10376e]"
                         >
                           View
                         </Link>
@@ -267,7 +267,7 @@ export function ClientEnquiriesListPage() {
             </div>
           )}
 
-          <div className="flex items-center justify-between border-t border-[#ede1c6] bg-[#fff8e9] px-4 py-3 text-xs text-[#455168]">
+          <div className="flex items-center justify-between border-t border-[#ede1c6] bg-[#fff8e9] px-3 py-3 text-xs text-[#455168]">
             <span>
               Showing {rows.length} of {pagination.total} enquiries
             </span>
@@ -276,7 +276,7 @@ export function ClientEnquiriesListPage() {
                 type="button"
                 disabled={pagination.page <= 1}
                 onClick={() => setPage((p) => Math.max(1, p - 1))}
-                className="inline-flex items-center gap-1 rounded-lg border border-[#e2d2ae] bg-white px-2.5 py-1.5 font-semibold disabled:opacity-45"
+                className="inline-flex items-center gap-1 rounded-md border border-[#e2d2ae] bg-white px-2.5 py-1.5 font-semibold disabled:opacity-45"
               >
                 <ChevronLeft size={14} /> Prev
               </button>
@@ -286,7 +286,7 @@ export function ClientEnquiriesListPage() {
                 onClick={() =>
                   setPage((p) => Math.min(pagination.totalPages, p + 1))
                 }
-                className="inline-flex items-center gap-1 rounded-lg border border-[#e2d2ae] bg-white px-2.5 py-1.5 font-semibold disabled:opacity-45"
+                className="inline-flex items-center gap-1 rounded-md border border-[#e2d2ae] bg-white px-2.5 py-1.5 font-semibold disabled:opacity-45"
               >
                 Next <ChevronRight size={14} />
               </button>
@@ -348,25 +348,25 @@ export function ClientEnquiryDetailPage() {
       <div className="mx-auto max-w-[820px] space-y-4">
         <Link
           to="/client/enquiries"
-          className="inline-flex min-h-[40px] items-center gap-2 rounded-xl border border-[#e2d2ae] bg-white px-3.5 text-xs font-bold text-[#092754] hover:bg-[#fff8e9]"
+          className="inline-flex min-h-[40px] items-center gap-2 rounded-md border border-[#e2d2ae] bg-white px-3.5 text-xs font-bold text-[#092754] hover:bg-[#fff8e9]"
         >
           <ArrowLeft size={15} /> Back to My Enquiries
         </Link>
 
         {loading ? (
-          <p className="rounded-2xl border border-[#e2d2ae] bg-[#fffdf8] p-8 text-center text-sm text-[#455168]">
+          <p className="rounded-md border border-[#e2d2ae] bg-[#fffdf8] p-5 text-center text-sm text-[#455168]">
             Loading enquiry…
           </p>
         ) : error ? (
           <div
             role="alert"
-            className="rounded-2xl border border-[#f0b4b4] bg-[#fef2f2] p-5 text-sm text-[#991b1b]"
+            className="rounded-md border border-[#f0b4b4] bg-[#fef2f2] p-3 text-sm text-[#991b1b]"
           >
             {error}
           </div>
         ) : entry ? (
-          <article className="space-y-5 rounded-2xl border border-[#e2d2ae] bg-[#fffdf8] p-6">
-            <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#ede1c6] pb-4">
+          <article className="space-y-5 rounded-md border border-[#e2d2ae] bg-[#fffdf8] p-4">
+            <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#ede1c6] pb-3">
               <div>
                 <p className="font-mono text-xs font-bold text-[#8c5e0f]">
                   {entry.referenceCode}
@@ -379,7 +379,7 @@ export function ClientEnquiryDetailPage() {
                 </h1>
               </div>
               <span
-                className={`inline-flex rounded-full border px-3 py-1 text-xs font-bold ${
+                className={`inline-flex rounded-md border px-3 py-1 text-xs font-bold ${
                   STATUS_BADGE[entry.status] || STATUS_BADGE.NEW
                 }`}
               >
@@ -387,7 +387,7 @@ export function ClientEnquiryDetailPage() {
               </span>
             </div>
 
-            <dl className="grid gap-3 rounded-xl border border-[#ede1c6] bg-[#fff8e9] p-4 text-xs sm:grid-cols-2">
+            <dl className="grid gap-3 rounded-md border border-[#ede1c6] bg-[#fff8e9] p-3 text-xs sm:grid-cols-2">
               <div>
                 <dt className="font-bold text-[#8c5e0f]">Contact Name</dt>
                 <dd className="mt-0.5 font-semibold text-[#092754]">
@@ -430,7 +430,7 @@ export function ClientEnquiryDetailPage() {
               <h2 className="mb-1.5 text-xs font-extrabold uppercase tracking-wide text-[#8c5e0f]">
                 Project Requirement
               </h2>
-              <p className="whitespace-pre-wrap rounded-xl border border-[#ede1c6] bg-white p-4 text-sm leading-relaxed text-[#111d36]">
+              <p className="whitespace-pre-wrap rounded-md border border-[#ede1c6] bg-white p-3 text-sm leading-relaxed text-[#111d36]">
                 {entry.requirement}
               </p>
             </div>

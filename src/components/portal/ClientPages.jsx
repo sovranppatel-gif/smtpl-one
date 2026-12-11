@@ -80,14 +80,14 @@ export function ClientDashboardPage() {
         {error && (
           <div
             role="alert"
-            className="flex items-start gap-2 rounded-xl border border-[#f0b4b4] bg-[#fef2f2] p-3 text-xs text-[#991b1b]"
+            className="flex items-start gap-2 rounded-md border border-[#f0b4b4] bg-[#fef2f2] p-3 text-xs text-[#991b1b]"
           >
             <AlertCircle size={16} className="mt-0.5 shrink-0" />
             <span>{error}</span>
           </div>
         )}
 
-        <div className="rounded-2xl border border-[#e2d2ae] bg-gradient-to-br from-[#092754] via-[#10376e] to-[#061c3d] p-5 text-white shadow-sm sm:p-6">
+        <div className="rounded-md border border-[#e2d2ae] bg-gradient-to-br from-[#092754] via-[#10376e] to-[#061c3d] p-3 text-white shadow-sm sm:p-4">
           <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#f3cf6d]">
             Client Workspace
           </p>
@@ -106,19 +106,19 @@ export function ClientDashboardPage() {
             <button
               type="button"
               onClick={() => setEnquiryOpen(true)}
-              className="inline-flex min-h-[42px] items-center gap-2 rounded-full bg-gradient-to-r from-[#f6d56b] to-[#c28b22] px-5 py-2 text-xs font-extrabold text-[#092754]"
+              className="inline-flex min-h-[42px] items-center gap-2 rounded-md bg-gradient-to-r from-[#f6d56b] to-[#c28b22] px-3 py-2 text-xs font-extrabold text-[#092754]"
             >
               Submit Service Enquiry <ArrowRight size={15} />
             </button>
             <Link
               to="/client/enquiries"
-              className="inline-flex min-h-[42px] items-center rounded-full border border-white/35 bg-white/10 px-5 py-2 text-xs font-bold text-white hover:bg-white/20"
+              className="inline-flex min-h-[42px] items-center rounded-md border border-white/35 bg-white/10 px-3 py-2 text-xs font-bold text-white hover:bg-white/20"
             >
               View My Enquiries
             </Link>
             <Link
               to="/#services"
-              className="inline-flex min-h-[42px] items-center rounded-full border border-white/35 bg-white/10 px-5 py-2 text-xs font-bold text-white hover:bg-white/20"
+              className="inline-flex min-h-[42px] items-center rounded-md border border-white/35 bg-white/10 px-3 py-2 text-xs font-bold text-white hover:bg-white/20"
             >
               Explore 15 Services
             </Link>
@@ -127,7 +127,7 @@ export function ClientDashboardPage() {
 
         {/* Real Scoped Client Enquiry Counts */}
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
-          <article className="rounded-2xl border border-[#e2d2ae] bg-[#fffdf8] p-4">
+          <article className="rounded-md border border-[#e2d2ae] bg-[#fffdf8] p-3">
             <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-[#8c5e0f]">
               <ClipboardList size={14} /> Total Enquiries
             </p>
@@ -136,7 +136,7 @@ export function ClientDashboardPage() {
             </p>
           </article>
 
-          <article className="rounded-2xl border border-[#e2d2ae] bg-[#fffdf8] p-4">
+          <article className="rounded-md border border-[#e2d2ae] bg-[#fffdf8] p-3">
             <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-[#8c5e0f]">
               <Clock size={14} /> New
             </p>
@@ -145,7 +145,7 @@ export function ClientDashboardPage() {
             </p>
           </article>
 
-          <article className="rounded-2xl border border-[#e2d2ae] bg-[#fffdf8] p-4">
+          <article className="rounded-md border border-[#e2d2ae] bg-[#fffdf8] p-3">
             <p className="text-[11px] font-bold uppercase tracking-wide text-[#8c5e0f]">
               Contacted / Active
             </p>
@@ -154,7 +154,7 @@ export function ClientDashboardPage() {
             </p>
           </article>
 
-          <article className="rounded-2xl border border-[#e2d2ae] bg-[#fffdf8] p-4">
+          <article className="rounded-md border border-[#e2d2ae] bg-[#fffdf8] p-3">
             <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-[#8c5e0f]">
               <FileCheck2 size={14} /> Quoted
             </p>
@@ -163,7 +163,7 @@ export function ClientDashboardPage() {
             </p>
           </article>
 
-          <article className="rounded-2xl border border-[#e2d2ae] bg-[#fffdf8] p-4">
+          <article className="rounded-md border border-[#e2d2ae] bg-[#fffdf8] p-3">
             <p className="text-[11px] font-bold uppercase tracking-wide text-[#8c5e0f]">
               Closed / Converted
             </p>
@@ -174,7 +174,7 @@ export function ClientDashboardPage() {
             </p>
           </article>
 
-          <article className="rounded-2xl border border-[#e2d2ae] bg-[#fffdf8] p-4">
+          <article className="rounded-md border border-[#e2d2ae] bg-[#fffdf8] p-3">
             <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-[#8c5e0f]">
               <UserRound size={14} /> Profile
             </p>
@@ -190,7 +190,7 @@ export function ClientDashboardPage() {
 
         {/* Recent Enquiries + Profile Summary */}
         <div className="grid gap-4 lg:grid-cols-2">
-          <article className="rounded-2xl border border-[#e2d2ae] bg-[#fffdf8] p-5">
+          <article className="rounded-md border border-[#e2d2ae] bg-[#fffdf8] p-3">
             <div className="flex items-center justify-between gap-2">
               <h2
                 className="text-lg font-extrabold text-[#092754]"
@@ -218,7 +218,7 @@ export function ClientDashboardPage() {
                   <li key={enq._id}>
                     <Link
                       to={`/client/enquiries/${enq._id}`}
-                      className="flex items-center justify-between gap-3 rounded-xl border border-[#ede1c6] bg-white p-3 text-xs transition hover:border-[#c28b22]"
+                      className="flex items-center justify-between gap-3 rounded-md border border-[#ede1c6] bg-white p-3 text-xs transition hover:border-[#c28b22]"
                     >
                       <div className="min-w-0">
                         <p className="font-bold text-[#092754]">
@@ -232,7 +232,7 @@ export function ClientDashboardPage() {
                         </p>
                       </div>
                       <div className="shrink-0 text-right">
-                        <span className="inline-block rounded-full border border-[#e2d2ae] bg-[#fff8e9] px-2.5 py-0.5 text-[10px] font-bold text-[#092754]">
+                        <span className="inline-block rounded-md border border-[#e2d2ae] bg-[#fff8e9] px-2.5 py-0.5 text-[10px] font-bold text-[#092754]">
                           {enq.status}
                         </span>
                         <p className="mt-1 text-[10px] text-[#455168]">
@@ -246,7 +246,7 @@ export function ClientDashboardPage() {
             )}
           </article>
 
-          <article className="rounded-2xl border border-[#e2d2ae] bg-[#fffdf8] p-5">
+          <article className="rounded-md border border-[#e2d2ae] bg-[#fffdf8] p-3">
             <h2
               className="text-lg font-extrabold text-[#092754]"
               style={{ fontFamily: 'Georgia, "Times New Roman", serif' }}
@@ -283,7 +283,7 @@ export function ClientDashboardPage() {
             </dl>
             <Link
               to="/client/profile"
-              className="mt-4 inline-flex min-h-[42px] items-center gap-2 rounded-xl border border-[#092754] bg-white px-4 py-2 text-xs font-bold text-[#092754] hover:bg-[#fff8e9]"
+              className="mt-4 inline-flex min-h-[42px] items-center gap-2 rounded-md border border-[#092754] bg-white px-3 py-2 text-xs font-bold text-[#092754] hover:bg-[#fff8e9]"
             >
               Edit Client Profile <ArrowRight size={15} />
             </Link>
@@ -380,7 +380,7 @@ export function ClientProfilePage() {
   };
 
   const inputClass =
-    "min-h-[44px] w-full rounded-xl border border-[#d5c5a3] bg-white px-3.5 py-2 text-sm text-[#111d36] outline-none focus:border-[#092754]";
+    "min-h-[44px] w-full rounded-md border border-[#d5c5a3] bg-white px-3.5 py-2 text-sm text-[#111d36] outline-none focus:border-[#092754]";
   const labelClass = "mb-1.5 block text-xs font-bold text-[#092754]";
 
   return (
@@ -390,8 +390,8 @@ export function ClientProfilePage() {
       activeSection="My Profile"
       onLogout={logout}
     >
-      <div className="mx-auto max-w-[820px] rounded-2xl border border-[#e2d2ae] bg-[#fffdf8] p-5 sm:p-7">
-        <div className="border-b border-[#ede1c6] pb-4">
+      <div className="mx-auto max-w-[820px] rounded-md border border-[#e2d2ae] bg-[#fffdf8] p-3 sm:p-5">
+        <div className="border-b border-[#ede1c6] pb-3">
           <h1
             className="text-2xl font-extrabold text-[#092754]"
             style={{ fontFamily: 'Georgia, "Times New Roman", serif' }}
@@ -405,13 +405,13 @@ export function ClientProfilePage() {
         </div>
 
         {loading ? (
-          <p className="py-8 text-sm text-[#455168]">Loading profile…</p>
+          <p className="py-5 text-sm text-[#455168]">Loading profile…</p>
         ) : (
           <form onSubmit={handleSave} className="mt-5 space-y-5">
             {error && (
               <div
                 role="alert"
-                className="flex items-start gap-2 rounded-xl border border-[#f0b4b4] bg-[#fef2f2] p-3 text-xs text-[#991b1b]"
+                className="flex items-start gap-2 rounded-md border border-[#f0b4b4] bg-[#fef2f2] p-3 text-xs text-[#991b1b]"
               >
                 <AlertCircle size={16} className="mt-0.5 shrink-0" />
                 <span>{error}</span>
@@ -421,7 +421,7 @@ export function ClientProfilePage() {
               <div
                 role="status"
                 aria-live="polite"
-                className="flex items-start gap-2 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-xs text-emerald-900"
+                className="flex items-start gap-2 rounded-md border border-emerald-200 bg-emerald-50 p-3 text-xs text-emerald-900"
               >
                 <CheckCircle2 size={16} className="mt-0.5 shrink-0" />
                 <span>{notice}</span>
@@ -558,11 +558,11 @@ export function ClientProfilePage() {
               </div>
             </div>
 
-            <div className="flex justify-end border-t border-[#ede1c6] pt-4">
+            <div className="flex justify-end border-t border-[#ede1c6] pt-3">
               <button
                 type="submit"
                 disabled={saving}
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#092754] px-6 py-2.5 text-sm font-bold text-white hover:bg-[#10376e] disabled:opacity-60"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-md bg-[#092754] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#10376e] disabled:opacity-60"
               >
                 {saving ? (
                   <>

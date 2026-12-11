@@ -189,6 +189,7 @@ html {
   color: var(--cc-navy);
   font-size: 16px;
   font-weight: 800;
+  text-transform: uppercase;
   letter-spacing: 0.02em;
 }
 
@@ -736,14 +737,6 @@ html {
   overflow: hidden;
 }
 
-.cc-service-actions {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: center;
-  gap: 6px;
-  width: 100%;
-}
-
 .cc-service-btn-secondary,
 .cc-service-btn-primary {
   display: inline-flex;
@@ -788,17 +781,6 @@ html {
 .cc-service-btn-secondary:hover {
   border-color: var(--cc-navy);
   background: var(--cc-cream);
-}
-
-.cc-service-btn-quote {
-  border-color: var(--cc-gold);
-  background: var(--cc-cream);
-  color: var(--cc-navy);
-}
-
-.cc-service-btn-quote:hover {
-  border-color: var(--cc-gold);
-  background: #f5e6c4;
 }
 
 .cc-service-btn-primary {

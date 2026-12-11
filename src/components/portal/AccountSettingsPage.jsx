@@ -88,7 +88,7 @@ export default function AccountSettingsPage({ role = "freelancer" }) {
   };
 
   const inputClass =
-    "min-h-[44px] w-full rounded-xl border border-[#d5c5a3] bg-white px-3.5 py-2 text-sm text-[#111d36] outline-none focus:border-[#092754]";
+    "min-h-[44px] w-full rounded-md border border-[#d5c5a3] bg-white px-3.5 py-2 text-sm text-[#111d36] outline-none focus:border-[#092754]";
 
   return (
     <PortalDashboardShell
@@ -98,7 +98,7 @@ export default function AccountSettingsPage({ role = "freelancer" }) {
       onLogout={logout}
     >
       <div className="mx-auto max-w-[860px] space-y-5">
-        <section className="rounded-2xl border border-[#e2d2ae] bg-[#fffdf8] p-5 sm:p-6">
+        <section className="rounded-md border border-[#e2d2ae] bg-[#fffdf8] p-3 sm:p-4">
           <h1
             className="text-2xl font-extrabold text-[#092754]"
             style={{ fontFamily: 'Georgia, "Times New Roman", serif' }}
@@ -110,7 +110,7 @@ export default function AccountSettingsPage({ role = "freelancer" }) {
           </p>
 
           <div className="mt-5 grid gap-3 sm:grid-cols-2">
-            <div className="rounded-xl border border-[#ede1c6] bg-[#fff8e9] p-4">
+            <div className="rounded-md border border-[#ede1c6] bg-[#fff8e9] p-3">
               <p className="text-[11px] font-bold uppercase tracking-wide text-[#8c5e0f]">
                 Account Name
               </p>
@@ -118,7 +118,7 @@ export default function AccountSettingsPage({ role = "freelancer" }) {
                 {user?.fullName || "—"}
               </p>
             </div>
-            <div className="rounded-xl border border-[#ede1c6] bg-[#fff8e9] p-4">
+            <div className="rounded-md border border-[#ede1c6] bg-[#fff8e9] p-3">
               <p className="text-[11px] font-bold uppercase tracking-wide text-[#8c5e0f]">
                 Verified Email
               </p>
@@ -129,7 +129,7 @@ export default function AccountSettingsPage({ role = "freelancer" }) {
                 )}
               </p>
             </div>
-            <div className="rounded-xl border border-[#ede1c6] bg-[#fff8e9] p-4">
+            <div className="rounded-md border border-[#ede1c6] bg-[#fff8e9] p-3">
               <p className="text-[11px] font-bold uppercase tracking-wide text-[#8c5e0f]">
                 Account Status
               </p>
@@ -138,7 +138,7 @@ export default function AccountSettingsPage({ role = "freelancer" }) {
                 {user?.accountStatus || "ACTIVE"}
               </p>
             </div>
-            <div className="rounded-xl border border-[#ede1c6] bg-[#fff8e9] p-4">
+            <div className="rounded-md border border-[#ede1c6] bg-[#fff8e9] p-3">
               <p className="text-[11px] font-bold uppercase tracking-wide text-[#8c5e0f]">
                 Role
               </p>
@@ -149,7 +149,7 @@ export default function AccountSettingsPage({ role = "freelancer" }) {
           </div>
         </section>
 
-        <section className="rounded-2xl border border-[#e2d2ae] bg-[#fffdf8] p-5 sm:p-6">
+        <section className="rounded-md border border-[#e2d2ae] bg-[#fffdf8] p-3 sm:p-4">
           <div className="flex items-center gap-2 border-b border-[#ede1c6] pb-3">
             <KeyRound size={18} className="text-[#8c5e0f]" />
             <h2
@@ -172,7 +172,7 @@ export default function AccountSettingsPage({ role = "freelancer" }) {
             {error && (
               <div
                 role="alert"
-                className="flex items-start gap-2 rounded-xl border border-[#f0b4b4] bg-[#fef2f2] p-3 text-xs text-[#991b1b]"
+                className="flex items-start gap-2 rounded-md border border-[#f0b4b4] bg-[#fef2f2] p-3 text-xs text-[#991b1b]"
               >
                 <AlertCircle size={16} className="mt-0.5 shrink-0" />
                 <span>{error}</span>
@@ -182,7 +182,7 @@ export default function AccountSettingsPage({ role = "freelancer" }) {
               <div
                 role="status"
                 aria-live="polite"
-                className="flex items-start gap-2 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-xs text-emerald-900"
+                className="flex items-start gap-2 rounded-md border border-emerald-200 bg-emerald-50 p-3 text-xs text-emerald-900"
               >
                 <CheckCircle2 size={16} className="mt-0.5 shrink-0" />
                 <span>{notice}</span>
@@ -210,7 +210,7 @@ export default function AccountSettingsPage({ role = "freelancer" }) {
                   type="button"
                   onClick={() => setShowPass((s) => !s)}
                   aria-label={showPass ? "Hide passwords" : "Show passwords"}
-                  className="absolute right-1.5 top-1/2 inline-flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-lg text-[#455168]"
+                  className="absolute right-1.5 top-1/2 inline-flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-md text-[#455168]"
                 >
                   {showPass ? <EyeOff size={16} /> : <Eye size={16} />}
                 </button>
@@ -257,7 +257,7 @@ export default function AccountSettingsPage({ role = "freelancer" }) {
             <button
               type="submit"
               disabled={saving}
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#092754] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#10376e] disabled:opacity-60"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-md bg-[#092754] px-3 py-2.5 text-sm font-bold text-white hover:bg-[#10376e] disabled:opacity-60"
             >
               {saving ? (
                 <>
@@ -270,7 +270,7 @@ export default function AccountSettingsPage({ role = "freelancer" }) {
           </form>
         </section>
 
-        <section className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#e2d2ae] bg-[#fffdf8] p-5">
+        <section className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-[#e2d2ae] bg-[#fffdf8] p-3">
           <div>
             <h2 className="text-sm font-extrabold text-[#092754]">
               Active Session Control
@@ -282,7 +282,7 @@ export default function AccountSettingsPage({ role = "freelancer" }) {
           <button
             type="button"
             onClick={handleLogout}
-            className="inline-flex min-h-[42px] items-center gap-2 rounded-xl border border-[#092754] bg-white px-4 py-2 text-xs font-bold text-[#092754] hover:bg-[#fff8e9]"
+            className="inline-flex min-h-[42px] items-center gap-2 rounded-md border border-[#092754] bg-white px-3 py-2 text-xs font-bold text-[#092754] hover:bg-[#fff8e9]"
           >
             <LogOut size={15} /> Sign Out
           </button>

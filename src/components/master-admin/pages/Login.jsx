@@ -56,7 +56,7 @@ export default function MasterAdminLogin() {
     <div className="min-h-screen bg-[#fffdf8] text-[#111d36] antialiased">
       {/* Matching Landing Header */}
       <header className="sticky top-0 z-30 border-b border-[#e2d2ae] bg-[#fffdf8]/95 backdrop-blur-md shadow-[0_3px_14px_rgba(63,46,15,0.07)]">
-        <div className="mx-auto flex min-h-[76px] max-w-[1380px] items-center justify-between gap-4 px-4 sm:px-7">
+        <div className="mx-auto flex min-h-[76px] max-w-[1380px] items-center justify-between gap-4 px-3 sm:px-5">
           <Link to="/" className="flex min-w-0 items-center gap-2.5">
             <img
               src={logo}
@@ -66,7 +66,7 @@ export default function MasterAdminLogin() {
               className="h-[50px] w-[60px] shrink-0 object-contain sm:h-[56px] sm:w-[68px]"
             />
             <div className="min-w-0">
-              <div className="truncate text-sm font-extrabold tracking-[0.02em] text-[#092754] sm:text-base">
+              <div className="truncate text-sm font-extrabold uppercase tracking-[0.02em] text-[#092754] sm:text-base">
                 Scholars <span className="text-[#8c5e0f]">Mediatech</span>
               </div>
               <div className="mt-0.5 truncate text-[9px] font-semibold uppercase tracking-[0.03em] text-[#455168] sm:text-[10px]">
@@ -77,7 +77,7 @@ export default function MasterAdminLogin() {
 
           <Link
             to="/"
-            className="inline-flex min-h-[42px] shrink-0 items-center gap-2 rounded-xl border-[1.5px] border-[#092754] bg-[#fffdf8] px-4 py-2 text-xs font-bold text-[#092754] transition hover:bg-[#fff8e9] sm:text-sm"
+            className="inline-flex min-h-[42px] shrink-0 items-center gap-2 rounded-md border-[1.5px] border-[#092754] bg-[#fffdf8] px-3 py-2 text-xs font-bold text-[#092754] transition hover:bg-[#fff8e9] sm:text-sm"
           >
             <ArrowLeft size={16} aria-hidden="true" />
             Back to Home
@@ -86,7 +86,7 @@ export default function MasterAdminLogin() {
       </header>
 
       {/* Main Editorial Cream Section */}
-      <main className="relative overflow-hidden bg-[linear-gradient(125deg,#fff8e9_0%,#fffdf8_58%,#f6ead0_100%)] px-4 py-10 sm:px-7 sm:py-14 lg:py-16">
+      <main className="relative overflow-hidden bg-[linear-gradient(125deg,#fff8e9_0%,#fffdf8_58%,#f6ead0_100%)] px-3 py-10 sm:px-5 sm:py-14 lg:py-16">
         <div className="mx-auto grid max-w-[1140px] items-center gap-10 lg:grid-cols-[1.05fr_minmax(0,460px)] lg:gap-12">
           {/* Left Brand Context */}
           <div className="space-y-5">
@@ -128,8 +128,8 @@ export default function MasterAdminLogin() {
           </div>
 
           {/* Right Cream Paper Login Card */}
-          <div className="rounded-[22px] border border-[#e2d2ae] border-t-4 border-t-[#c28b22] bg-[#fffdf8] p-6 shadow-[0_18px_40px_rgba(9,39,84,0.1)] sm:p-8">
-            <div className="mb-5 border-b border-[#ede1c6] pb-4">
+          <div className="rounded-md border border-[#e2d2ae] border-t-4 border-t-[#c28b22] bg-[#fffdf8] p-4 shadow-[0_18px_40px_rgba(9,39,84,0.1)] sm:p-5">
+            <div className="mb-5 border-b border-[#ede1c6] pb-3">
               <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#8c5e0f]">
                 Authorized Access
               </p>
@@ -148,7 +148,7 @@ export default function MasterAdminLogin() {
               {error && (
                 <div
                   role="alert"
-                  className="flex items-start gap-2.5 rounded-xl border border-[#f0b4b4] bg-[#fef2f2] p-3 text-xs text-[#991b1b]"
+                  className="flex items-start gap-2.5 rounded-md border border-[#f0b4b4] bg-[#fef2f2] p-3 text-xs text-[#991b1b]"
                 >
                   <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>{error}</span>
@@ -176,7 +176,7 @@ export default function MasterAdminLogin() {
                     placeholder="admin@scholarsmediatech.com"
                     autoComplete="username"
                     required
-                    className="min-h-[44px] w-full rounded-xl border border-[#d5c5a3] bg-white pl-10 pr-3 text-sm text-[#111d36] placeholder-[#7a8496] outline-none transition focus:border-[#092754] focus:ring-2 focus:ring-[#c28b22]/30"
+                    className="min-h-[44px] w-full rounded-md border border-[#d5c5a3] bg-white pl-10 pr-3 text-sm text-[#111d36] placeholder-[#7a8496] outline-none transition focus:border-[#092754] focus:ring-2 focus:ring-[#c28b22]/30"
                   />
                 </div>
               </div>
@@ -202,12 +202,12 @@ export default function MasterAdminLogin() {
                     placeholder="Enter your password"
                     autoComplete="current-password"
                     required
-                    className="min-h-[44px] w-full rounded-xl border border-[#d5c5a3] bg-white pl-10 pr-11 text-sm text-[#111d36] placeholder-[#7a8496] outline-none transition focus:border-[#092754] focus:ring-2 focus:ring-[#c28b22]/30"
+                    className="min-h-[44px] w-full rounded-md border border-[#d5c5a3] bg-white pl-10 pr-11 text-sm text-[#111d36] placeholder-[#7a8496] outline-none transition focus:border-[#092754] focus:ring-2 focus:ring-[#c28b22]/30"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPass((s) => !s)}
-                    className="absolute right-1.5 top-1/2 inline-flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-lg text-[#455168] transition hover:bg-[#fff8e9] hover:text-[#092754]"
+                    className="absolute right-1.5 top-1/2 inline-flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-md text-[#455168] transition hover:bg-[#fff8e9] hover:text-[#092754]"
                     aria-label={showPass ? "Hide password" : "Show password"}
                   >
                     {showPass ? (
@@ -222,14 +222,14 @@ export default function MasterAdminLogin() {
               <button
                 type="submit"
                 disabled={loading}
-                className="mt-1 inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl border border-[#092754] bg-gradient-to-r from-[#10376e] to-[#061c3d] px-5 py-2.5 text-sm font-bold text-white shadow-[0_6px_16px_rgba(9,39,84,0.22)] transition hover:-translate-y-0.5 hover:shadow-[0_10px_22px_rgba(9,39,84,0.28)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#092754] disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
+                className="mt-1 inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-md border border-[#092754] bg-gradient-to-r from-[#10376e] to-[#061c3d] px-3 py-2.5 text-sm font-bold text-white shadow-[0_6px_16px_rgba(9,39,84,0.22)] transition hover:-translate-y-0.5 hover:shadow-[0_10px_22px_rgba(9,39,84,0.28)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#092754] disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
               >
                 {loading ? "Signing in..." : "Login as Master Admin"}
                 {!loading && <ArrowRight size={16} aria-hidden="true" />}
               </button>
             </form>
 
-            <p className="mt-5 border-t border-[#ede1c6] pt-4 text-center text-[11.5px] text-[#455168]">
+            <p className="mt-5 border-t border-[#ede1c6] pt-3 text-center text-[11.5px] text-[#455168]">
               Protected portal for Scholars Mediatech administrators.
             </p>
           </div>

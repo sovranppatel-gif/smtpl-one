@@ -251,7 +251,7 @@ function EntryFormModal({ open, mode, initialForm, onClose, onSaved }) {
   }
 
   const inputClass =
-    'w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#044b47]/25 focus:border-[#044b47]'
+    'w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#044b47]/25 focus:border-[#044b47]'
   const labelClass = 'mb-1 block text-[11px] font-semibold uppercase tracking-wide text-slate-500'
 
   const handleSubmit = async (e) => {
@@ -290,15 +290,15 @@ function EntryFormModal({ open, mode, initialForm, onClose, onSaved }) {
   }
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-end justify-center sm:items-center sm:p-4">
+    <div className="fixed inset-0 z-[100] flex items-end justify-center sm:items-center sm:p-3">
       <button
         type="button"
         aria-label="Close dialog"
         className="absolute inset-0 bg-slate-950/50"
         onClick={() => !saving && onClose()}
       />
-      <div className="relative z-10 flex max-h-[min(92vh,720px)] w-full max-w-2xl flex-col rounded-t-2xl border border-[#d5e9e6] bg-white shadow-xl sm:rounded-2xl">
-        <div className="flex shrink-0 items-center justify-between gap-2 border-b border-slate-100 px-4 py-3 sm:px-5">
+      <div className="relative z-10 flex max-h-[min(92vh,720px)] w-full max-w-2xl flex-col rounded-t-md border border-[#d5e9e6] bg-white shadow-xl sm:rounded-md">
+        <div className="flex shrink-0 items-center justify-between gap-2 border-b border-slate-100 px-3 py-3 sm:px-3">
           <h3 className="text-base font-semibold text-slate-900">
             {mode === 'create' ? 'New community application' : 'Edit application'}
           </h3>
@@ -306,16 +306,16 @@ function EntryFormModal({ open, mode, initialForm, onClose, onSaved }) {
             type="button"
             disabled={saving}
             onClick={() => onClose()}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-md text-slate-500 hover:bg-slate-100"
           >
             <X size={18} />
           </button>
         </div>
 
         <form onSubmit={handleSubmit} className="flex min-h-0 flex-1 flex-col overflow-hidden">
-          <div className="min-h-0 flex-1 overflow-y-auto px-4 py-4 sm:px-5 sm:py-5">
+          <div className="min-h-0 flex-1 overflow-y-auto px-3 py-3 sm:px-3 sm:py-3">
             {error ? (
-              <p className="mb-3 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900">
+              <p className="mb-3 rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900">
                 {error}
               </p>
             ) : null}
@@ -460,19 +460,19 @@ function EntryFormModal({ open, mode, initialForm, onClose, onSaved }) {
             </div>
           </div>
 
-          <div className="flex shrink-0 flex-wrap justify-end gap-2 border-t border-slate-100 bg-slate-50/80 px-4 py-3 sm:px-5">
+          <div className="flex shrink-0 flex-wrap justify-end gap-2 border-t border-slate-100 bg-slate-50/80 px-3 py-3 sm:px-3">
             <button
               type="button"
               disabled={saving}
               onClick={() => onClose()}
-              className="rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+              className="rounded-md border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={saving}
-              className="rounded-full bg-[#044b47] px-5 py-2 text-sm font-medium text-white hover:bg-[#033936] disabled:opacity-60"
+              className="rounded-md bg-[#044b47] px-3 py-2 text-sm font-medium text-white hover:bg-[#033936] disabled:opacity-60"
             >
               {saving ? 'Saving…' : mode === 'create' ? 'Create entry' : 'Update entry'}
             </button>
@@ -586,10 +586,10 @@ export default function CommunityJoinEntries() {
 
   return (
     <section className="space-y-4">
-      <div className="rounded-2xl border border-[#d5e9e6] bg-white px-4 py-3">
+      <div className="rounded-md border border-[#d5e9e6] bg-white px-3 py-3">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
           <div className="flex items-start gap-2">
-            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[#eaf6f4] text-[#044b47]">
+            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-md bg-[#eaf6f4] text-[#044b47]">
               <ClipboardList size={18} />
             </span>
             <div className="min-w-0">
@@ -609,7 +609,7 @@ export default function CommunityJoinEntries() {
                 setLoading(true)
                 reload()
               }}
-              className="inline-flex items-center gap-2 rounded-full border border-[#d5e9e6] bg-slate-50 px-3 py-2 text-xs font-medium text-slate-700 hover:bg-white"
+              className="inline-flex items-center gap-2 rounded-md border border-[#d5e9e6] bg-slate-50 px-3 py-2 text-xs font-medium text-slate-700 hover:bg-white"
             >
               <RefreshCw size={14} />
               Refresh
@@ -617,7 +617,7 @@ export default function CommunityJoinEntries() {
             <button
               type="button"
               onClick={openCreate}
-              className="inline-flex items-center gap-2 rounded-full bg-[#044b47] px-3 py-2 text-xs font-medium text-white hover:bg-[#033936]"
+              className="inline-flex items-center gap-2 rounded-md bg-[#044b47] px-3 py-2 text-xs font-medium text-white hover:bg-[#033936]"
             >
               <Plus size={16} />
               New entry
@@ -637,7 +637,7 @@ export default function CommunityJoinEntries() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search name, email, phone, city, role, notes, source…"
-              className="w-full rounded-xl border border-[#d5e9e6] bg-[#f8fcfb] py-2.5 pl-10 pr-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#044b47] focus:outline-none focus:ring-2 focus:ring-[#044b47]/20"
+              className="w-full rounded-md border border-[#d5e9e6] bg-[#f8fcfb] py-2.5 pl-10 pr-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#044b47] focus:outline-none focus:ring-2 focus:ring-[#044b47]/20"
               autoComplete="off"
             />
           </div>
@@ -651,7 +651,7 @@ export default function CommunityJoinEntries() {
                 type="date"
                 value={dateFrom}
                 onChange={(e) => setDateFrom(e.target.value)}
-                className="w-full rounded-xl border border-[#d5e9e6] bg-[#f8fcfb] px-3 py-2.5 text-sm text-slate-900 focus:border-[#044b47] focus:outline-none focus:ring-2 focus:ring-[#044b47]/20"
+                className="w-full rounded-md border border-[#d5e9e6] bg-[#f8fcfb] px-3 py-2.5 text-sm text-slate-900 focus:border-[#044b47] focus:outline-none focus:ring-2 focus:ring-[#044b47]/20"
               />
             </label>
             <label className="block min-w-[9.5rem]">
@@ -663,7 +663,7 @@ export default function CommunityJoinEntries() {
                 value={dateTo}
                 min={dateFrom || undefined}
                 onChange={(e) => setDateTo(e.target.value)}
-                className="w-full rounded-xl border border-[#d5e9e6] bg-[#f8fcfb] px-3 py-2.5 text-sm text-slate-900 focus:border-[#044b47] focus:outline-none focus:ring-2 focus:ring-[#044b47]/20"
+                className="w-full rounded-md border border-[#d5e9e6] bg-[#f8fcfb] px-3 py-2.5 text-sm text-slate-900 focus:border-[#044b47] focus:outline-none focus:ring-2 focus:ring-[#044b47]/20"
               />
             </label>
           </div>
@@ -673,7 +673,7 @@ export default function CommunityJoinEntries() {
               type="button"
               disabled={filteredRows.length === 0}
               onClick={() => downloadExcel(filteredRows)}
-              className="inline-flex items-center gap-2 rounded-full border border-[#d5e9e6] bg-white px-3 py-2.5 text-xs font-medium text-[#044b47] hover:bg-[#eef7f6] disabled:cursor-not-allowed disabled:opacity-40"
+              className="inline-flex items-center gap-2 rounded-md border border-[#d5e9e6] bg-white px-3 py-2.5 text-xs font-medium text-[#044b47] hover:bg-[#eef7f6] disabled:cursor-not-allowed disabled:opacity-40"
             >
               <FileSpreadsheet size={15} />
               Export to Excel
@@ -682,7 +682,7 @@ export default function CommunityJoinEntries() {
               type="button"
               disabled={filteredRows.length === 0}
               onClick={() => downloadPdf(filteredRows)}
-              className="inline-flex items-center gap-2 rounded-full border border-[#d5e9e6] bg-white px-3 py-2.5 text-xs font-medium text-[#044b47] hover:bg-[#eef7f6] disabled:cursor-not-allowed disabled:opacity-40"
+              className="inline-flex items-center gap-2 rounded-md border border-[#d5e9e6] bg-white px-3 py-2.5 text-xs font-medium text-[#044b47] hover:bg-[#eef7f6] disabled:cursor-not-allowed disabled:opacity-40"
             >
               <FileText size={15} />
               Export to PDF
@@ -695,7 +695,7 @@ export default function CommunityJoinEntries() {
                 setDateFrom('')
                 setDateTo('')
               }}
-              className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-2.5 text-xs font-medium text-slate-700 hover:bg-white disabled:cursor-not-allowed disabled:opacity-40"
+              className="inline-flex items-center gap-2 rounded-md border border-slate-200 bg-slate-50 px-3 py-2.5 text-xs font-medium text-slate-700 hover:bg-white disabled:cursor-not-allowed disabled:opacity-40"
             >
               <X size={15} />
               Clear
@@ -705,15 +705,15 @@ export default function CommunityJoinEntries() {
       </div>
 
       {loading ? (
-        <article className="rounded-2xl border border-dashed border-[#c5ddd9] bg-white/80 p-8 text-center text-sm text-slate-600">
+        <article className="rounded-md border border-dashed border-[#c5ddd9] bg-white/80 p-5 text-center text-sm text-slate-600">
           Loading submissions...
         </article>
       ) : error ? (
-        <article className="rounded-2xl border border-amber-200 bg-amber-50 p-8 text-center text-sm text-amber-900">
+        <article className="rounded-md border border-amber-200 bg-amber-50 p-5 text-center text-sm text-amber-900">
           {error}
         </article>
       ) : filteredRows.length === 0 ? (
-        <article className="rounded-2xl border border-dashed border-[#c5ddd9] bg-white/80 p-8 text-center text-sm text-slate-600">
+        <article className="rounded-md border border-dashed border-[#c5ddd9] bg-white/80 p-5 text-center text-sm text-slate-600">
           {rows.length === 0
             ? 'No submissions yet. Use New entry or wait for public form submissions.'
             : 'No entries match your search or date range. Try different filters.'}
@@ -724,7 +724,7 @@ export default function CommunityJoinEntries() {
             {paginatedRows.map((row) => (
               <article
                 key={rowId(row)}
-                className="rounded-2xl border border-[#d5e9e6] bg-white p-4 sm:p-5 shadow-sm"
+                className="rounded-md border border-[#d5e9e6] bg-white p-3 sm:p-3 shadow-sm"
               >
                 <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-3">
                   <div className="min-w-0 flex-1">
@@ -735,7 +735,7 @@ export default function CommunityJoinEntries() {
                     <div className="text-right text-xs text-slate-500 sm:mr-2">
                       <p>{formatWhen(row.submittedAt)}</p>
                       <p className="mt-1">
-                        <span className="rounded-full bg-slate-100 px-2 py-0.5 font-medium text-slate-700">
+                        <span className="rounded-md bg-slate-100 px-2 py-0.5 font-medium text-slate-700">
                           {sourceLabel(row.source)}
                         </span>
                       </p>
@@ -743,7 +743,7 @@ export default function CommunityJoinEntries() {
                     <button
                       type="button"
                       onClick={() => openEdit(row)}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-[#d5e9e6] bg-white px-3 py-1.5 text-xs font-medium text-[#044b47] hover:bg-[#eef7f6]"
+                      className="inline-flex items-center gap-1.5 rounded-md border border-[#d5e9e6] bg-white px-3 py-1.5 text-xs font-medium text-[#044b47] hover:bg-[#eef7f6]"
                     >
                       <Pencil size={14} />
                       Edit
@@ -751,7 +751,7 @@ export default function CommunityJoinEntries() {
                     <button
                       type="button"
                       onClick={() => handleDelete(row)}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-red-200 bg-white px-3 py-1.5 text-xs font-medium text-red-700 hover:bg-red-50"
+                      className="inline-flex items-center gap-1.5 rounded-md border border-red-200 bg-white px-3 py-1.5 text-xs font-medium text-red-700 hover:bg-red-50"
                     >
                       <Trash2 size={14} />
                       Delete
@@ -790,7 +790,7 @@ export default function CommunityJoinEntries() {
             ))}
           </div>
 
-          <div className="flex flex-col items-stretch justify-between gap-3 rounded-2xl border border-[#d5e9e6] bg-white px-4 py-3 sm:flex-row sm:items-center">
+          <div className="flex flex-col items-stretch justify-between gap-3 rounded-md border border-[#d5e9e6] bg-white px-3 py-3 sm:flex-row sm:items-center">
             <p className="text-sm text-slate-600">
               Showing <span className="font-semibold text-slate-900">{rangeLabel}</span>
               {hasActiveFilters ? (
@@ -802,7 +802,7 @@ export default function CommunityJoinEntries() {
                 type="button"
                 disabled={page <= 1}
                 onClick={() => setPage((p) => Math.max(1, p - 1))}
-                className="inline-flex items-center gap-1 rounded-full border border-[#d5e9e6] bg-white px-3 py-1.5 text-sm font-medium text-slate-700 disabled:cursor-not-allowed disabled:opacity-40 hover:bg-slate-50"
+                className="inline-flex items-center gap-1 rounded-md border border-[#d5e9e6] bg-white px-3 py-1.5 text-sm font-medium text-slate-700 disabled:cursor-not-allowed disabled:opacity-40 hover:bg-slate-50"
               >
                 <ChevronLeft size={16} />
                 Previous
@@ -814,7 +814,7 @@ export default function CommunityJoinEntries() {
                 type="button"
                 disabled={page >= totalPages}
                 onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-                className="inline-flex items-center gap-1 rounded-full border border-[#d5e9e6] bg-white px-3 py-1.5 text-sm font-medium text-slate-700 disabled:cursor-not-allowed disabled:opacity-40 hover:bg-slate-50"
+                className="inline-flex items-center gap-1 rounded-md border border-[#d5e9e6] bg-white px-3 py-1.5 text-sm font-medium text-slate-700 disabled:cursor-not-allowed disabled:opacity-40 hover:bg-slate-50"
               >
                 Next
                 <ChevronRight size={16} />

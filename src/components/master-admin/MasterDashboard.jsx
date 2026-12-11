@@ -157,10 +157,10 @@ function DashboardHome({ onNavigate }) {
 
   return (
     <section className="space-y-4">
-      <div className="overflow-hidden rounded-2xl border border-[#e2d2ae] bg-gradient-to-br from-[#092754] via-[#10376e] to-[#061c3d] p-4 text-white shadow-sm sm:p-5">
+      <div className="overflow-hidden rounded-md border border-[#e2d2ae] bg-gradient-to-br from-[#092754] via-[#10376e] to-[#061c3d] p-3 text-white shadow-sm sm:p-3">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="flex min-w-0 items-start gap-3">
-            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white/10 ring-1 ring-[#f3cf6d]/35">
+            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-md bg-white/10 ring-1 ring-[#f3cf6d]/35">
               <Sparkles size={20} className="text-[#f3cf6d]" />
             </span>
             <div className="min-w-0">
@@ -179,7 +179,7 @@ function DashboardHome({ onNavigate }) {
               setLoading(true)
               reload()
             }}
-            className="inline-flex shrink-0 items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3 py-2 text-xs font-medium text-white hover:bg-white/15"
+            className="inline-flex shrink-0 items-center gap-2 rounded-md border border-white/25 bg-white/10 px-3 py-2 text-xs font-medium text-white hover:bg-white/15"
           >
             <RefreshCw size={14} />
             Refresh
@@ -188,11 +188,11 @@ function DashboardHome({ onNavigate }) {
       </div>
 
       {error ? (
-        <article className="rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">{error}</article>
+        <article className="rounded-md border border-amber-200 bg-amber-50 px-3 py-3 text-sm text-amber-900">{error}</article>
       ) : null}
 
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        <article className="rounded-2xl border border-[#e2d2ae] bg-[#fffdf8] p-4">
+        <article className="rounded-md border border-[#e2d2ae] bg-[#fffdf8] p-3">
           <div className="flex items-center gap-2 text-sm font-semibold text-[#092754]">
             <MessageSquare size={16} className="text-[#8c5e0f]" />
             Total Enquiries
@@ -203,7 +203,7 @@ function DashboardHome({ onNavigate }) {
           <p className="mt-1 text-sm text-[#455168]">Client service requests</p>
         </article>
 
-        <article className="rounded-2xl border border-[#e2d2ae] bg-[#fffdf8] p-4">
+        <article className="rounded-md border border-[#e2d2ae] bg-[#fffdf8] p-3">
           <div className="flex items-center gap-2 text-sm font-semibold text-[#092754]">
             <Bell size={16} className="text-[#8c5e0f]" />
             Unread Inbox
@@ -214,7 +214,7 @@ function DashboardHome({ onNavigate }) {
           <p className="mt-1 text-sm text-[#455168]">New enquiries to review</p>
         </article>
 
-        <article className="rounded-2xl border border-[#e2d2ae] bg-[#fffdf8] p-4">
+        <article className="rounded-md border border-[#e2d2ae] bg-[#fffdf8] p-3">
           <div className="flex items-center gap-2 text-sm font-semibold text-[#092754]">
             <Users size={16} className="text-[#8c5e0f]" />
             Freelancer Accounts
@@ -225,7 +225,7 @@ function DashboardHome({ onNavigate }) {
           <p className="mt-1 text-sm text-[#455168]">Registered freelancers</p>
         </article>
 
-        <article className="rounded-2xl border border-[#e2d2ae] bg-[#fffdf8] p-4">
+        <article className="rounded-md border border-[#e2d2ae] bg-[#fffdf8] p-3">
           <div className="flex items-center gap-2 text-sm font-semibold text-[#092754]">
             <Layers size={16} className="text-[#8c5e0f]" />
             Client Accounts
@@ -238,11 +238,11 @@ function DashboardHome({ onNavigate }) {
       </div>
 
       <div className="grid gap-4 lg:grid-cols-[1fr_minmax(0,320px)]">
-        <article className="rounded-2xl border border-[#e2d2ae] bg-[#fffdf8] p-4 sm:p-5">
+        <article className="rounded-md border border-[#e2d2ae] bg-[#fffdf8] p-3 sm:p-3">
           <h2 className="text-lg font-semibold text-[#092754]" style={{ fontFamily: 'Georgia, "Times New Roman", serif' }}>What to do next</h2>
           <div className="mt-3 grid gap-3 sm:grid-cols-1">
             {highlights.map((item) => (
-              <p key={item} className="rounded-xl bg-[#fff8e9] border border-[#ede1c6] px-3 py-3 text-sm leading-relaxed text-[#25334a]">
+              <p key={item} className="rounded-md bg-[#fff8e9] border border-[#ede1c6] px-3 py-3 text-sm leading-relaxed text-[#25334a]">
                 {item}
               </p>
             ))}
@@ -251,7 +251,7 @@ function DashboardHome({ onNavigate }) {
             <button
               type="button"
               onClick={() => onNavigate?.('Service enquiries')}
-              className="inline-flex items-center gap-2 rounded-full bg-[#092754] px-4 py-2 text-sm font-medium text-white hover:bg-[#10376e]"
+              className="inline-flex items-center gap-2 rounded-md bg-[#092754] px-3 py-2 text-sm font-medium text-white hover:bg-[#10376e]"
             >
               Open Service enquiries
               <ArrowRight size={16} />
@@ -259,21 +259,21 @@ function DashboardHome({ onNavigate }) {
             <button
               type="button"
               onClick={() => onNavigate?.('Freelancer accounts')}
-              className="inline-flex items-center gap-2 rounded-full border border-[#e2d2ae] bg-white px-4 py-2 text-sm font-medium text-[#092754] hover:bg-[#fff8e9]"
+              className="inline-flex items-center gap-2 rounded-md border border-[#e2d2ae] bg-white px-3 py-2 text-sm font-medium text-[#092754] hover:bg-[#fff8e9]"
             >
               Freelancer accounts
             </button>
             <button
               type="button"
               onClick={() => onNavigate?.('Client accounts')}
-              className="inline-flex items-center gap-2 rounded-full border border-[#e2d2ae] bg-white px-4 py-2 text-sm font-medium text-[#092754] hover:bg-[#fff8e9]"
+              className="inline-flex items-center gap-2 rounded-md border border-[#e2d2ae] bg-white px-3 py-2 text-sm font-medium text-[#092754] hover:bg-[#fff8e9]"
             >
               Client accounts
             </button>
           </div>
         </article>
 
-        <article className="rounded-2xl border border-[#e2d2ae] bg-[#fffdf8] p-4 sm:p-5">
+        <article className="rounded-md border border-[#e2d2ae] bg-[#fffdf8] p-3 sm:p-3">
           <div className="flex items-center justify-between gap-2">
             <h2 className="text-lg font-semibold text-[#092754]" style={{ fontFamily: 'Georgia, "Times New Roman", serif' }}>Recent enquiries</h2>
             {!loading && recentEnquiries.length > 0 ? (
@@ -297,14 +297,14 @@ function DashboardHome({ onNavigate }) {
               {recentEnquiries.slice(0, 5).map((row) => (
                 <li
                   key={row._id || row.referenceCode}
-                  className="rounded-xl border border-[#ede1c6] bg-[#fff8e9]/70 px-3 py-2.5 text-sm"
+                  className="rounded-md border border-[#ede1c6] bg-[#fff8e9]/70 px-3 py-2.5 text-sm"
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
                       <p className="truncate font-semibold text-[#092754]">{row.fullName || '—'}</p>
                       <p className="truncate text-xs text-[#8c5e0f]">{row.serviceName || '—'}</p>
                     </div>
-                    <span className="shrink-0 rounded-full bg-white px-2 py-0.5 text-[10px] font-medium text-[#455168] ring-1 ring-[#e2d2ae]">
+                    <span className="shrink-0 rounded-md bg-white px-2 py-0.5 text-[10px] font-medium text-[#455168] ring-1 ring-[#e2d2ae]">
                       {row.status || 'NEW'}
                     </span>
                   </div>
@@ -511,7 +511,7 @@ export default function MasterDashboard({ initialSection = 'Dashboard' }) {
         ) : null}
 
         <aside
-          className={`fixed inset-y-0 left-0 z-50 flex h-full max-h-[100dvh] w-[82%] max-w-[320px] flex-col overflow-hidden border-r border-[#e2d2ae] bg-[#fffdf8] p-4 transition-transform duration-300 lg:sticky lg:top-0 lg:h-screen lg:min-h-0 lg:w-72 lg:max-w-none lg:shrink-0 lg:translate-x-0 lg:p-5 ${
+          className={`fixed inset-y-0 left-0 z-50 flex h-full max-h-[100dvh] w-[82%] max-w-[320px] flex-col overflow-hidden border-r border-[#e2d2ae] bg-[#fffdf8] p-3 transition-transform duration-300 lg:sticky lg:top-0 lg:h-screen lg:min-h-0 lg:w-72 lg:max-w-none lg:shrink-0 lg:translate-x-0 lg:p-3 ${
             sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
           }`}
         >
@@ -522,7 +522,7 @@ export default function MasterDashboard({ initialSection = 'Dashboard' }) {
               className="h-9 w-11 shrink-0 object-contain"
             />
             <div className="min-w-0 flex-1 pt-0.5">
-              <p className="truncate text-[15px] font-extrabold leading-snug tracking-tight text-[#092754]">
+              <p className="truncate text-[15px] font-extrabold uppercase leading-snug tracking-tight text-[#092754]">
                 Scholars <span className="text-[#8c5e0f]">Mediatech</span>
               </p>
               <p className="mt-0.5 truncate text-[10px] font-semibold uppercase tracking-[0.06em] text-[#455168]">
@@ -533,7 +533,7 @@ export default function MasterDashboard({ initialSection = 'Dashboard' }) {
               type="button"
               aria-label="Close sidebar"
               onClick={() => setSidebarOpen(false)}
-              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#e2d2ae] bg-white text-[#092754] lg:hidden"
+              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-[#e2d2ae] bg-white text-[#092754] lg:hidden"
             >
               <ChevronLeft size={18} />
             </button>
@@ -554,14 +554,14 @@ export default function MasterDashboard({ initialSection = 'Dashboard' }) {
                         key={item}
                         type="button"
                         onClick={() => navigateSection(item)}
-                        className={`flex w-full min-w-0 items-center gap-2 rounded-xl px-3 py-2.5 text-left text-sm font-semibold transition ${
+                        className={`flex w-full min-w-0 items-center gap-2 rounded-md px-3 py-2.5 text-left text-sm font-semibold transition ${
                           active ? 'bg-[#092754] text-white shadow-sm' : 'text-[#111d36] hover:bg-[#fff8e9]'
                         }`}
                       >
                         <Icon size={16} className="shrink-0" />
                         <span className="min-w-0 flex-1 truncate">{item}</span>
                         {item === 'Service enquiries' && unreadEnquiries > 0 ? (
-                          <span className="shrink-0 rounded-full bg-[#c28b22] px-1.5 py-0.5 text-[10px] font-bold text-[#092754]">
+                          <span className="shrink-0 rounded-md bg-[#c28b22] px-1.5 py-0.5 text-[10px] font-bold text-[#092754]">
                             {unreadEnquiries}
                           </span>
                         ) : null}
@@ -574,14 +574,14 @@ export default function MasterDashboard({ initialSection = 'Dashboard' }) {
           </div>
         </aside>
 
-        <main className="min-h-screen w-full min-w-0 bg-[#fffaf0] p-3 sm:p-4 lg:h-screen lg:overflow-y-auto lg:p-6">
+        <main className="min-h-screen w-full min-w-0 bg-[#fffaf0] p-3 sm:p-3 lg:h-screen lg:overflow-y-auto lg:p-4">
           {/* Mobile / tablet top bar */}
-          <div className="mb-3 flex items-center gap-2 rounded-xl border border-[#e2d2ae] bg-[#fffdf8] px-2.5 py-2 sm:px-3 lg:hidden">
+          <div className="mb-3 flex items-center gap-2 rounded-md border border-[#e2d2ae] bg-[#fffdf8] px-2.5 py-2 sm:px-3 lg:hidden">
             <button
               type="button"
               aria-label="Open sidebar"
               onClick={() => setSidebarOpen(true)}
-              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#e2d2ae] text-[#092754]"
+              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-[#e2d2ae] text-[#092754]"
             >
               <Menu size={18} />
             </button>
@@ -593,11 +593,11 @@ export default function MasterDashboard({ initialSection = 'Dashboard' }) {
               type="button"
               aria-label={`Service enquiry notifications (${unreadEnquiries} unread)`}
               onClick={() => navigateSection('Service enquiries')}
-              className="relative inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#e2d2ae] bg-white text-[#092754]"
+              className="relative inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-[#e2d2ae] bg-white text-[#092754]"
             >
               <Bell size={16} />
               {unreadEnquiries > 0 ? (
-                <span className="absolute -right-1 -top-1 inline-flex min-w-[18px] items-center justify-center rounded-full bg-[#c28b22] px-1 text-[10px] font-bold text-[#092754]">
+                <span className="absolute -right-1 -top-1 inline-flex min-w-[18px] items-center justify-center rounded-md bg-[#c28b22] px-1 text-[10px] font-bold text-[#092754]">
                   {unreadEnquiries}
                 </span>
               ) : null}
@@ -605,7 +605,7 @@ export default function MasterDashboard({ initialSection = 'Dashboard' }) {
             <button
               type="button"
               onClick={handleSignOut}
-              className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg bg-[#092754] px-2.5 text-xs font-semibold text-white sm:px-3"
+              className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-md bg-[#092754] px-2.5 text-xs font-semibold text-white sm:px-3"
             >
               <LogOut size={14} />
               Logout
@@ -614,7 +614,7 @@ export default function MasterDashboard({ initialSection = 'Dashboard' }) {
 
           {/* Desktop toolbar */}
           <div className="mb-4 hidden items-center justify-between gap-3 lg:flex">
-            <div className="flex min-w-0 max-w-md flex-1 items-center gap-3 rounded-full border border-[#e2d2ae] bg-[#fffdf8] px-3.5 py-2 text-sm text-[#455168]">
+            <div className="flex min-w-0 max-w-md flex-1 items-center gap-3 rounded-md border border-[#e2d2ae] bg-[#fffdf8] px-3.5 py-2 text-sm text-[#455168]">
               <Search size={16} className="shrink-0 text-[#8c5e0f]" />
               <span className="truncate">Search service enquiries, accounts, settings…</span>
             </div>
@@ -627,13 +627,13 @@ export default function MasterDashboard({ initialSection = 'Dashboard' }) {
               >
                 <Bell size={16} />
                 {unreadEnquiries > 0 ? (
-                  <span className="absolute -right-1 -top-1 inline-flex min-w-[18px] items-center justify-center rounded-full bg-[#c28b22] px-1 text-[10px] font-bold text-[#092754]">
+                  <span className="absolute -right-1 -top-1 inline-flex min-w-[18px] items-center justify-center rounded-md bg-[#c28b22] px-1 text-[10px] font-bold text-[#092754]">
                     {unreadEnquiries}
                   </span>
                 ) : null}
               </button>
               <div
-                className="max-w-[220px] truncate rounded-full border border-[#e2d2ae] bg-[#fffdf8] px-3 py-2 text-sm font-medium text-[#092754]"
+                className="max-w-[220px] truncate rounded-md border border-[#e2d2ae] bg-[#fffdf8] px-3 py-2 text-sm font-medium text-[#092754]"
                 title={adminEmail || 'master-admin'}
               >
                 {adminEmail || 'master-admin'}
@@ -641,7 +641,7 @@ export default function MasterDashboard({ initialSection = 'Dashboard' }) {
               <button
                 type="button"
                 onClick={handleSignOut}
-                className="inline-flex items-center gap-1.5 rounded-full bg-[#092754] px-4 py-2 text-sm font-semibold text-white hover:bg-[#10376e]"
+                className="inline-flex items-center gap-1.5 rounded-md bg-[#092754] px-3 py-2 text-sm font-semibold text-white hover:bg-[#10376e]"
               >
                 <LogOut size={15} />
                 Logout
@@ -650,7 +650,7 @@ export default function MasterDashboard({ initialSection = 'Dashboard' }) {
           </div>
 
           {/* Mobile / tablet search */}
-          <div className="mb-4 flex items-center gap-2.5 rounded-xl border border-[#e2d2ae] bg-[#fffdf8] px-3 py-2.5 text-sm text-[#455168] lg:hidden">
+          <div className="mb-4 flex items-center gap-2.5 rounded-md border border-[#e2d2ae] bg-[#fffdf8] px-3 py-2.5 text-sm text-[#455168] lg:hidden">
             <Search size={16} className="shrink-0 text-[#8c5e0f]" />
             <span className="min-w-0 truncate">Search service enquiries, accounts, settings…</span>
           </div>

@@ -31,7 +31,7 @@ export function PortalPublicShell({
   return (
     <div className="min-h-screen bg-[#fffdf8] text-[#111d36] antialiased">
       <header className="sticky top-0 z-30 border-b border-[#e2d2ae] bg-[#fffdf8]/95 backdrop-blur-md shadow-[0_3px_14px_rgba(63,46,15,0.07)]">
-        <div className="mx-auto flex min-h-[76px] max-w-[1380px] items-center justify-between gap-4 px-4 sm:px-7">
+        <div className="mx-auto flex min-h-[76px] max-w-[1380px] items-center justify-between gap-4 px-3 sm:px-5">
           <Link to="/" className="flex min-w-0 items-center gap-2.5">
             <img
               src={logo}
@@ -41,7 +41,7 @@ export function PortalPublicShell({
               className="h-[48px] w-[58px] shrink-0 object-contain sm:h-[54px] sm:w-[64px]"
             />
             <div className="min-w-0">
-              <div className="truncate text-sm font-extrabold tracking-[0.02em] text-[#092754] sm:text-base">
+              <div className="truncate text-sm font-extrabold uppercase tracking-[0.02em] text-[#092754] sm:text-base">
                 Scholars <span className="text-[#8c5e0f]">Mediatech</span>
               </div>
               <div className="mt-0.5 truncate text-[9px] font-semibold uppercase tracking-[0.03em] text-[#455168] sm:text-[10px]">
@@ -52,7 +52,7 @@ export function PortalPublicShell({
 
           <Link
             to={topRightLink.to}
-            className="inline-flex min-h-[42px] shrink-0 items-center gap-2 rounded-xl border-[1.5px] border-[#092754] bg-[#fffdf8] px-4 py-2 text-xs font-bold text-[#092754] transition hover:bg-[#fff8e9] sm:text-sm"
+            className="inline-flex min-h-[42px] shrink-0 items-center gap-2 rounded-md border-[1.5px] border-[#092754] bg-[#fffdf8] px-3 py-2 text-xs font-bold text-[#092754] transition hover:bg-[#fff8e9] sm:text-sm"
           >
             <ArrowLeft size={16} aria-hidden="true" />
             {topRightLink.label}
@@ -60,7 +60,7 @@ export function PortalPublicShell({
         </div>
       </header>
 
-      <main className="min-h-[calc(100vh-76px)] bg-[linear-gradient(125deg,#fff8e9_0%,#fffdf8_58%,#f6ead0_100%)] px-4 py-8 sm:px-7 sm:py-12">
+      <main className="min-h-[calc(100vh-76px)] bg-[linear-gradient(125deg,#fff8e9_0%,#fffdf8_58%,#f6ead0_100%)] px-3 py-5 sm:px-5 sm:py-12">
         <div className="mx-auto max-w-[1180px]">{children}</div>
       </main>
     </div>
@@ -208,7 +208,7 @@ export function PortalDashboardShell({
         ) : null}
 
         <aside
-          className={`fixed inset-y-0 left-0 z-50 flex h-full w-[82%] max-w-[300px] flex-col border-r border-[#e2d2ae] bg-[#fffdf8] p-4 transition-transform duration-300 motion-reduce:transition-none lg:sticky lg:top-0 lg:h-screen lg:w-full lg:max-w-none lg:translate-x-0 lg:p-5 ${
+          className={`fixed inset-y-0 left-0 z-50 flex h-full w-[82%] max-w-[300px] flex-col border-r border-[#e2d2ae] bg-[#fffdf8] p-3 transition-transform duration-300 motion-reduce:transition-none lg:sticky lg:top-0 lg:h-screen lg:w-full lg:max-w-none lg:translate-x-0 lg:p-3 ${
             sidebarOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
           }`}
         >
@@ -226,7 +226,7 @@ export function PortalDashboardShell({
                 className="h-9 w-11 shrink-0 object-contain"
               />
               <div className="min-w-0">
-                <p className="truncate text-sm font-extrabold text-[#092754]">
+                <p className="truncate text-sm font-extrabold uppercase text-[#092754]">
                   Scholars <span className="text-[#8c5e0f]">Mediatech</span>
                 </p>
                 <p className="truncate text-[10px] font-bold uppercase tracking-[0.08em] text-[#455168]">
@@ -238,7 +238,7 @@ export function PortalDashboardShell({
               type="button"
               aria-label="Close sidebar"
               onClick={() => setSidebarOpen(false)}
-              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#e2d2ae] bg-white text-[#092754] lg:hidden"
+              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-[#e2d2ae] bg-white text-[#092754] lg:hidden"
             >
               <ChevronLeft size={18} />
             </button>
@@ -254,7 +254,7 @@ export function PortalDashboardShell({
                   end={item.key === "Dashboard"}
                   onClick={() => setSidebarOpen(false)}
                   className={({ isActive }) =>
-                    `flex min-h-[44px] w-full items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-sm font-semibold transition ${
+                    `flex min-h-[44px] w-full items-center gap-2.5 rounded-md px-3.5 py-2.5 text-sm font-semibold transition ${
                       isActive || activeSection === item.key
                         ? "bg-[#092754] text-white shadow-sm"
                         : "text-[#111d36] hover:bg-[#fff8e9]"
@@ -264,7 +264,7 @@ export function PortalDashboardShell({
                   <Icon size={17} aria-hidden="true" />
                   <span className="flex-1 truncate">{item.label}</span>
                   {item.key === "Notifications" && unreadCount > 0 ? (
-                    <span className="rounded-full bg-[#c28b22] px-2 py-0.5 text-[10px] font-extrabold text-[#092754]">
+                    <span className="rounded-md bg-[#c28b22] px-2 py-0.5 text-[10px] font-extrabold text-[#092754]">
                       {unreadCount}
                     </span>
                   ) : null}
@@ -273,8 +273,8 @@ export function PortalDashboardShell({
             })}
           </nav>
 
-          <div className="mt-4 space-y-2 border-t border-[#ede1c6] pt-4">
-            <div className="rounded-xl border border-[#ede1c6] bg-[#fff8e9] p-3">
+          <div className="mt-4 space-y-2 border-t border-[#ede1c6] pt-3">
+            <div className="rounded-md border border-[#ede1c6] bg-[#fff8e9] p-3">
               <div className="flex items-center gap-1.5">
                 <p className="truncate text-xs font-bold text-[#092754]">
                   {user?.fullName || "Account"}
@@ -292,7 +292,7 @@ export function PortalDashboardShell({
             <button
               type="button"
               onClick={handleLogout}
-              className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-[#092754] bg-white px-4 py-2 text-sm font-bold text-[#092754] transition hover:bg-[#fff8e9]"
+              className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-md border border-[#092754] bg-white px-3 py-2 text-sm font-bold text-[#092754] transition hover:bg-[#fff8e9]"
             >
               <LogOut size={16} aria-hidden="true" />
               Logout
@@ -301,13 +301,13 @@ export function PortalDashboardShell({
         </aside>
 
         <div className="flex min-w-0 flex-col bg-[#fffaf0]">
-          <header className="sticky top-0 z-20 flex min-h-[68px] items-center justify-between gap-3 border-b border-[#e2d2ae] bg-[#fffdf8]/95 px-4 backdrop-blur-md sm:px-6">
+          <header className="sticky top-0 z-20 flex min-h-[68px] items-center justify-between gap-3 border-b border-[#e2d2ae] bg-[#fffdf8]/95 px-3 backdrop-blur-md sm:px-4">
             <div className="flex min-w-0 items-center gap-2.5">
               <button
                 type="button"
                 aria-label="Open navigation menu"
                 onClick={() => setSidebarOpen(true)}
-                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#e2d2ae] bg-white text-[#092754] lg:hidden"
+                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-[#e2d2ae] bg-white text-[#092754] lg:hidden"
               >
                 <Menu size={18} />
               </button>
@@ -353,11 +353,11 @@ export function PortalDashboardShell({
                     setProfileMenuOpen(false);
                     if (next) refreshBell();
                   }}
-                  className="relative inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#e2d2ae] bg-white text-[#092754] transition hover:bg-[#fff8e9]"
+                  className="relative inline-flex h-10 w-10 items-center justify-center rounded-md border border-[#e2d2ae] bg-white text-[#092754] transition hover:bg-[#fff8e9]"
                 >
                   <Bell size={17} aria-hidden="true" />
                   {unreadCount > 0 && (
-                    <span className="absolute -right-1 -top-1 inline-flex min-w-[18px] items-center justify-center rounded-full bg-[#c28b22] px-1 text-[10px] font-extrabold text-[#092754]">
+                    <span className="absolute -right-1 -top-1 inline-flex min-w-[18px] items-center justify-center rounded-md bg-[#c28b22] px-1 text-[10px] font-extrabold text-[#092754]">
                       {unreadCount}
                     </span>
                   )}
@@ -367,7 +367,7 @@ export function PortalDashboardShell({
                   <div
                     role="menu"
                     aria-label="Recent notifications"
-                    className="absolute right-0 top-[calc(100%+8px)] z-40 w-[310px] max-w-[90vw] rounded-2xl border border-[#e2d2ae] bg-[#fffdf8] p-3 shadow-xl"
+                    className="absolute right-0 top-[calc(100%+8px)] z-40 w-[310px] max-w-[90vw] rounded-md border border-[#e2d2ae] bg-[#fffdf8] p-3 shadow-xl"
                   >
                     <div className="flex items-center justify-between border-b border-[#ede1c6] pb-2">
                       <p className="text-xs font-extrabold text-[#092754]">
@@ -389,11 +389,11 @@ export function PortalDashboardShell({
 
                     <div className="mt-2 max-h-72 space-y-1.5 overflow-y-auto">
                       {notifLoading && recentNotifications.length === 0 ? (
-                        <p className="py-4 text-center text-xs text-[#455168]">
+                        <p className="py-3 text-center text-xs text-[#455168]">
                           Loading…
                         </p>
                       ) : recentNotifications.length === 0 ? (
-                        <p className="py-4 text-center text-xs text-[#455168]">
+                        <p className="py-3 text-center text-xs text-[#455168]">
                           No notifications yet.
                         </p>
                       ) : (
@@ -402,7 +402,7 @@ export function PortalDashboardShell({
                           return (
                             <div
                               key={item._id}
-                              className={`rounded-xl border border-[#ede1c6] p-2.5 text-xs ${
+                              className={`rounded-md border border-[#ede1c6] p-2.5 text-xs ${
                                 unread ? "bg-[#fff8e9]" : "bg-white"
                               }`}
                             >
@@ -437,7 +437,7 @@ export function PortalDashboardShell({
                     <Link
                       to={notificationsPath}
                       onClick={() => setNotifMenuOpen(false)}
-                      className="mt-2.5 block rounded-xl bg-[#092754] py-2 text-center text-xs font-bold text-white hover:bg-[#10376e]"
+                      className="mt-2.5 block rounded-md bg-[#092754] py-2 text-center text-xs font-bold text-white hover:bg-[#10376e]"
                     >
                       View All Notifications
                     </Link>
@@ -451,7 +451,7 @@ export function PortalDashboardShell({
                   aria-expanded={profileMenuOpen}
                   aria-haspopup="menu"
                   onClick={() => setProfileMenuOpen((p) => !p)}
-                  className="inline-flex min-h-[40px] items-center gap-2 rounded-xl border border-[#e2d2ae] bg-white px-3 py-1.5 text-xs font-bold text-[#092754] transition hover:bg-[#fff8e9]"
+                  className="inline-flex min-h-[40px] items-center gap-2 rounded-md border border-[#e2d2ae] bg-white px-3 py-1.5 text-xs font-bold text-[#092754] transition hover:bg-[#fff8e9]"
                 >
                   <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#092754] text-[11px] font-extrabold text-[#f3cf6d]">
                     {(user?.fullName || "U").slice(0, 1).toUpperCase()}
@@ -469,7 +469,7 @@ export function PortalDashboardShell({
                 {profileMenuOpen && (
                   <div
                     role="menu"
-                    className="absolute right-0 top-[calc(100%+8px)] z-40 w-56 rounded-2xl border border-[#e2d2ae] bg-[#fffdf8] p-2 shadow-xl"
+                    className="absolute right-0 top-[calc(100%+8px)] z-40 w-56 rounded-md border border-[#e2d2ae] bg-[#fffdf8] p-2 shadow-xl"
                   >
                     <div className="border-b border-[#ede1c6] px-3 py-2">
                       <p className="truncate text-xs font-bold text-[#092754]">
@@ -483,7 +483,7 @@ export function PortalDashboardShell({
                       to={profilePath}
                       role="menuitem"
                       onClick={() => setProfileMenuOpen(false)}
-                      className="mt-1 flex min-h-[38px] items-center rounded-xl px-3 text-xs font-semibold text-[#092754] hover:bg-[#fff8e9]"
+                      className="mt-1 flex min-h-[38px] items-center rounded-md px-3 text-xs font-semibold text-[#092754] hover:bg-[#fff8e9]"
                     >
                       My Profile
                     </Link>
@@ -491,7 +491,7 @@ export function PortalDashboardShell({
                       to={settingsPath}
                       role="menuitem"
                       onClick={() => setProfileMenuOpen(false)}
-                      className="flex min-h-[38px] items-center rounded-xl px-3 text-xs font-semibold text-[#092754] hover:bg-[#fff8e9]"
+                      className="flex min-h-[38px] items-center rounded-md px-3 text-xs font-semibold text-[#092754] hover:bg-[#fff8e9]"
                     >
                       Account Settings
                     </Link>
@@ -499,7 +499,7 @@ export function PortalDashboardShell({
                       to="/"
                       role="menuitem"
                       onClick={() => setProfileMenuOpen(false)}
-                      className="flex min-h-[38px] items-center rounded-xl px-3 text-xs font-semibold text-[#455168] hover:bg-[#fff8e9]"
+                      className="flex min-h-[38px] items-center rounded-md px-3 text-xs font-semibold text-[#455168] hover:bg-[#fff8e9]"
                     >
                       Public Website
                     </Link>
@@ -507,7 +507,7 @@ export function PortalDashboardShell({
                       type="button"
                       role="menuitem"
                       onClick={handleLogout}
-                      className="mt-1 flex min-h-[38px] w-full items-center gap-2 border-t border-[#ede1c6] px-3 pt-1 text-left text-xs font-bold text-red-700 hover:bg-red-50 rounded-b-xl"
+                      className="mt-1 flex min-h-[38px] w-full items-center gap-2 border-t border-[#ede1c6] px-3 pt-1 text-left text-xs font-bold text-red-700 hover:bg-red-50 rounded-b-md"
                     >
                       <LogOut size={14} /> Logout
                     </button>
@@ -517,12 +517,12 @@ export function PortalDashboardShell({
             </div>
           </header>
 
-          <main className="flex-1 p-4 sm:p-6">
+          <main className="flex-1 p-3 sm:p-4">
             {foregroundBanner && (
               <div
                 role="status"
                 aria-live="polite"
-                className="mb-4 flex items-start justify-between gap-3 rounded-2xl border border-[#c28b22] bg-[#fffdf8] px-4 py-3 shadow-md"
+                className="mb-4 flex items-start justify-between gap-3 rounded-md border border-[#c28b22] bg-[#fffdf8] px-3 py-3 shadow-md"
               >
                 <div className="text-xs">
                   <p className="font-extrabold text-[#092754]">

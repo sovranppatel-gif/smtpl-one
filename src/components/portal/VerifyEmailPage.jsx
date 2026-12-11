@@ -238,7 +238,7 @@ export default function VerifyEmailPage() {
   return (
     <PortalPublicShell topRightLink={{ label: "Back to Home", to: "/" }}>
       <div className="mx-auto max-w-[540px]">
-        <div className="rounded-[22px] border border-[#e2d2ae] border-t-4 border-t-[#c28b22] bg-[#fffdf8] p-6 shadow-[0_18px_40px_rgba(9,39,84,0.09)] sm:p-8">
+        <div className="rounded-md border border-[#e2d2ae] border-t-4 border-t-[#c28b22] bg-[#fffdf8] p-4 shadow-[0_18px_40px_rgba(9,39,84,0.09)] sm:p-5">
           <div className="text-center">
             <span className="inline-flex items-center gap-1.5 border-b-[1.5px] border-[#c28b22] pb-1 text-xs font-extrabold uppercase tracking-[0.14em] text-[#092754]">
               <ShieldCheck size={14} className="text-[#8c5e0f]" />
@@ -260,7 +260,7 @@ export default function VerifyEmailPage() {
             <div
               role="status"
               aria-live="polite"
-              className="mt-6 rounded-2xl border border-emerald-200 bg-emerald-50 p-5 text-center"
+              className="mt-6 rounded-md border border-emerald-200 bg-emerald-50 p-3 text-center"
             >
               <CheckCircle2
                 size={34}
@@ -271,14 +271,14 @@ export default function VerifyEmailPage() {
               <div className="mt-5 flex flex-wrap justify-center gap-3">
                 <Link
                   to={loginLink}
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#092754] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#10376e]"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-md bg-[#092754] px-3 py-2.5 text-sm font-bold text-white hover:bg-[#10376e]"
                 >
                   Continue to Login <ArrowRight size={16} />
                 </Link>
                 {verifiedRole !== "client" && verifiedRole !== "freelancer" && (
                   <Link
                     to="/client/login"
-                    className="inline-flex min-h-[44px] items-center rounded-xl border border-[#092754] bg-white px-5 py-2.5 text-sm font-bold text-[#092754]"
+                    className="inline-flex min-h-[44px] items-center rounded-md border border-[#092754] bg-white px-3 py-2.5 text-sm font-bold text-[#092754]"
                   >
                     Client Login
                   </Link>
@@ -290,7 +290,7 @@ export default function VerifyEmailPage() {
               {status === "error" && message && (
                 <div
                   role="alert"
-                  className="mt-5 flex items-start gap-2.5 rounded-xl border border-[#f0b4b4] bg-[#fef2f2] p-3.5 text-xs text-[#991b1b]"
+                  className="mt-5 flex items-start gap-2.5 rounded-md border border-[#f0b4b4] bg-[#fef2f2] p-3.5 text-xs text-[#991b1b]"
                 >
                   <AlertCircle size={18} className="mt-0.5 shrink-0" />
                   <span>{message}</span>
@@ -301,7 +301,7 @@ export default function VerifyEmailPage() {
                 <div
                   role="status"
                   aria-live="polite"
-                  className="mt-5 rounded-xl border border-[#e2d2ae] bg-[#fff8e9] p-3.5 text-xs leading-relaxed text-[#092754]"
+                  className="mt-5 rounded-md border border-[#e2d2ae] bg-[#fff8e9] p-3.5 text-xs leading-relaxed text-[#092754]"
                 >
                   {message}
                 </div>
@@ -310,7 +310,7 @@ export default function VerifyEmailPage() {
               {modeParam === "firebase" && oobCodeParam && !emailParam && (
                 <form
                   onSubmit={handleFirebaseEmailComplete}
-                  className="mt-5 space-y-3 rounded-xl border border-[#ede1c6] bg-[#fff8e9] p-4"
+                  className="mt-5 space-y-3 rounded-md border border-[#ede1c6] bg-[#fff8e9] p-3"
                 >
                   <p className="text-xs font-semibold text-[#092754]">
                     Confirm the email address used for registration to complete
@@ -322,11 +322,11 @@ export default function VerifyEmailPage() {
                     value={firebaseEmailConfirm}
                     onChange={(e) => setFirebaseEmailConfirm(e.target.value)}
                     placeholder="you@gmail.com"
-                    className="min-h-[44px] w-full rounded-xl border border-[#d5c5a3] bg-white px-3.5 text-sm"
+                    className="min-h-[44px] w-full rounded-md border border-[#d5c5a3] bg-white px-3.5 text-sm"
                   />
                   <button
                     type="submit"
-                    className="min-h-[44px] w-full rounded-xl bg-[#092754] px-4 py-2 text-sm font-bold text-white"
+                    className="min-h-[44px] w-full rounded-md bg-[#092754] px-3 py-2 text-sm font-bold text-white"
                   >
                     Complete Verification
                   </button>
@@ -366,11 +366,11 @@ export default function VerifyEmailPage() {
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="you@example.com"
-                        className="min-h-[44px] w-full rounded-xl border border-[#d5c5a3] bg-white pl-10 pr-3.5 text-sm text-[#111d36] outline-none focus:border-[#092754]"
+                        className="min-h-[44px] w-full rounded-md border border-[#d5c5a3] bg-white pl-10 pr-3.5 text-sm text-[#111d36] outline-none focus:border-[#092754]"
                       />
                     </div>
                   ) : (
-                    <div className="flex min-h-[44px] items-center justify-between rounded-xl border border-[#ede1c6] bg-[#fff8e9] px-3.5 text-sm font-semibold text-[#092754]">
+                    <div className="flex min-h-[44px] items-center justify-between rounded-md border border-[#ede1c6] bg-[#fff8e9] px-3.5 text-sm font-semibold text-[#092754]">
                       <span className="truncate">{email}</span>
                     </div>
                   )}
@@ -391,7 +391,7 @@ export default function VerifyEmailPage() {
                 <button
                   type="submit"
                   disabled={status === "verifying" || otp.length < 6}
-                  className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl bg-[#092754] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#10376e] disabled:opacity-60"
+                  className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-md bg-[#092754] px-3 py-2.5 text-sm font-bold text-white transition hover:bg-[#10376e] disabled:opacity-60"
                 >
                   {status === "verifying" ? (
                     <>
@@ -406,7 +406,7 @@ export default function VerifyEmailPage() {
                 </button>
               </form>
 
-              <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[#ede1c6] pt-4 text-xs">
+              <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[#ede1c6] pt-3 text-xs">
                 <button
                   type="button"
                   disabled={resendLoading || cooldown > 0}
@@ -434,14 +434,14 @@ export default function VerifyEmailPage() {
                 <p
                   role="status"
                   aria-live="polite"
-                  className="mt-3 rounded-xl border border-[#ede1c6] bg-[#fff8e9] p-3 text-xs text-[#092754]"
+                  className="mt-3 rounded-md border border-[#ede1c6] bg-[#fff8e9] p-3 text-xs text-[#092754]"
                 >
                   {resendNotice}
                 </p>
               )}
 
               {providerInfo && !providerInfo.smtpConfigured && (
-                <div className="mt-4 rounded-xl border border-[#e2d2ae] bg-[#fff8e9] p-3.5 text-xs leading-relaxed text-[#25334a]">
+                <div className="mt-4 rounded-md border border-[#e2d2ae] bg-[#fff8e9] p-3.5 text-xs leading-relaxed text-[#25334a]">
                   <strong>SMTP Status:</strong> Not configured on the server yet. Add{" "}
                   <code>SMTP_HOST</code>, <code>SMTP_USER</code>, and{" "}
                   <code>SMTP_PASS</code> in <code>server/.env</code> to send live OTP emails.

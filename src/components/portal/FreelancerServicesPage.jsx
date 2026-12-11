@@ -313,7 +313,7 @@ export default function FreelancerServicesPage() {
   };
 
   const inputClass =
-    "min-h-[44px] w-full rounded-xl border border-[#d5c5a3] bg-white px-3.5 py-2 text-sm text-[#111d36] outline-none focus:border-[#092754]";
+    "min-h-[44px] w-full rounded-md border border-[#d5c5a3] bg-white px-3.5 py-2 text-sm text-[#111d36] outline-none focus:border-[#092754]";
 
   const isHistoricalInactiveEditing = Boolean(
     editingItem &&
@@ -328,7 +328,7 @@ export default function FreelancerServicesPage() {
       onLogout={logout}
     >
       <section className="space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#e2d2ae] bg-[#fffdf8] p-4 sm:p-5">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-[#e2d2ae] bg-[#fffdf8] p-3 sm:p-3">
           <div>
             <h1
               className="text-2xl font-extrabold text-[#092754]"
@@ -344,13 +344,13 @@ export default function FreelancerServicesPage() {
             type="button"
             disabled={loadingCatalog && activeCategories.length === 0}
             onClick={openAdd}
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#092754] px-4 py-2 text-sm font-bold text-white hover:bg-[#10376e] disabled:opacity-50"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-md bg-[#092754] px-3 py-2 text-sm font-bold text-white hover:bg-[#10376e] disabled:opacity-50"
           >
             <Plus size={16} /> Add Service
           </button>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-[#e2d2ae] bg-[#fffdf8] p-3.5">
+        <div className="flex flex-wrap items-center gap-3 rounded-md border border-[#e2d2ae] bg-[#fffdf8] p-3.5">
           <div className="relative min-w-[200px] flex-1">
             <Search
               size={16}
@@ -361,13 +361,13 @@ export default function FreelancerServicesPage() {
               value={q}
               onChange={(e) => setQ(e.target.value)}
               placeholder="Search offered services…"
-              className="min-h-[40px] w-full rounded-xl border border-[#e2d2ae] bg-white pl-9 pr-3 text-sm text-[#111d36] outline-none focus:border-[#092754]"
+              className="min-h-[40px] w-full rounded-md border border-[#e2d2ae] bg-white pl-9 pr-3 text-sm text-[#111d36] outline-none focus:border-[#092754]"
             />
           </div>
           <select
             value={activeFilter}
             onChange={(e) => setActiveFilter(e.target.value)}
-            className="min-h-[40px] rounded-xl border border-[#e2d2ae] bg-white px-3 text-xs font-semibold text-[#092754]"
+            className="min-h-[40px] rounded-md border border-[#e2d2ae] bg-white px-3 text-xs font-semibold text-[#092754]"
           >
             <option value="">All Statuses</option>
             <option value="true">Active Only</option>
@@ -376,7 +376,7 @@ export default function FreelancerServicesPage() {
         </div>
 
         {bannerMessage ? (
-          <div className="flex items-center justify-between gap-2 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-xs font-semibold text-emerald-800">
+          <div className="flex items-center justify-between gap-2 rounded-md border border-emerald-200 bg-emerald-50 p-3 text-xs font-semibold text-emerald-800">
             <span className="inline-flex items-center gap-1.5">
               <CheckCircle2 size={15} /> {bannerMessage}
             </span>
@@ -391,7 +391,7 @@ export default function FreelancerServicesPage() {
         ) : null}
 
         {catalogError && activeCategories.length === 0 ? (
-          <div className="flex items-center gap-2 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs font-semibold text-amber-800">
+          <div className="flex items-center gap-2 rounded-md border border-amber-200 bg-amber-50 p-3 text-xs font-semibold text-amber-800">
             <AlertCircle size={16} />
             <span>
               Unable to reach live marketplace catalog ({catalogError}). Existing services remain viewable below.
@@ -400,18 +400,18 @@ export default function FreelancerServicesPage() {
         ) : null}
 
         {error && (
-          <div className="flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 p-3 text-xs font-semibold text-red-700">
+          <div className="flex items-center gap-2 rounded-md border border-red-200 bg-red-50 p-3 text-xs font-semibold text-red-700">
             <AlertCircle size={16} />
             <span>{error}</span>
           </div>
         )}
 
         {loading ? (
-          <p className="rounded-2xl border border-[#e2d2ae] bg-[#fffdf8] p-8 text-center text-sm text-[#455168]">
+          <p className="rounded-md border border-[#e2d2ae] bg-[#fffdf8] p-5 text-center text-sm text-[#455168]">
             Loading services…
           </p>
         ) : rows.length === 0 ? (
-          <div className="rounded-2xl border border-[#e2d2ae] bg-[#fffdf8] p-10 text-center">
+          <div className="rounded-md border border-[#e2d2ae] bg-[#fffdf8] p-10 text-center">
             <Briefcase size={30} className="mx-auto text-[#8c5e0f]" />
             <p className="mt-3 text-base font-bold text-[#092754]">
               No offered services added yet
@@ -422,7 +422,7 @@ export default function FreelancerServicesPage() {
             <button
               type="button"
               onClick={openAdd}
-              className="mt-4 inline-flex min-h-[42px] items-center gap-2 rounded-xl bg-[#092754] px-4 py-2 text-xs font-bold text-white"
+              className="mt-4 inline-flex min-h-[42px] items-center gap-2 rounded-md bg-[#092754] px-3 py-2 text-xs font-bold text-white"
             >
               <Plus size={15} /> Add First Service
             </button>
@@ -442,7 +442,7 @@ export default function FreelancerServicesPage() {
               return (
                 <article
                   key={item._id}
-                  className={`flex flex-col rounded-2xl border p-5 shadow-sm ${
+                  className={`flex flex-col rounded-md border p-3 shadow-sm ${
                     item.isPrimary
                       ? "border-[#c28b22] bg-[#fffdf8] ring-1 ring-[#c28b22]/30"
                       : "border-[#e2d2ae] bg-[#fffdf8]"
@@ -461,7 +461,7 @@ export default function FreelancerServicesPage() {
                         )}
                         alt=""
                         aria-hidden="true"
-                        className="h-11 w-11 shrink-0 rounded-xl border border-[#e2d2ae] bg-[#fff8e9] object-contain p-1.5"
+                        className="h-11 w-11 shrink-0 rounded-md border border-[#e2d2ae] bg-[#fff8e9] object-contain p-1.5"
                       />
                       <div>
                         <div className="flex flex-wrap items-center gap-1.5">
@@ -469,24 +469,24 @@ export default function FreelancerServicesPage() {
                             {item.serviceName}
                           </h2>
                           {item.isPrimary ? (
-                            <span className="inline-flex items-center gap-1 rounded-full bg-[#c28b22] px-2.5 py-0.5 text-[10px] font-bold text-white">
+                            <span className="inline-flex items-center gap-1 rounded-md bg-[#c28b22] px-2.5 py-0.5 text-[10px] font-bold text-white">
                               <Star size={11} className="fill-current" /> Primary
                             </span>
                           ) : null}
                         </div>
                         <div className="mt-1 flex flex-wrap gap-1.5 text-[11px] font-bold">
-                          <span className="rounded-full border border-[#e2d2ae] bg-[#fff8e9] px-2.5 py-0.5 text-[#8c5e0f]">
+                          <span className="rounded-md border border-[#e2d2ae] bg-[#fff8e9] px-2.5 py-0.5 text-[#8c5e0f]">
                             {PRICING_LABELS[item.pricingType] || item.pricingType}
                           </span>
                           {item.startingPrice !== null &&
                             item.startingPrice !== undefined && (
-                              <span className="rounded-full border border-[#ede1c6] bg-white px-2.5 py-0.5 text-[#092754]">
+                              <span className="rounded-md border border-[#ede1c6] bg-white px-2.5 py-0.5 text-[#092754]">
                                 Starts at ₹
                                 {Number(item.startingPrice).toLocaleString("en-IN")}
                               </span>
                             )}
                           {item.deliveryTimeframe && (
-                            <span className="rounded-full border border-[#ede1c6] bg-white px-2.5 py-0.5 text-[#455168]">
+                            <span className="rounded-md border border-[#ede1c6] bg-white px-2.5 py-0.5 text-[#455168]">
                               {item.deliveryTimeframe}
                             </span>
                           )}
@@ -496,7 +496,7 @@ export default function FreelancerServicesPage() {
                     <button
                       type="button"
                       onClick={() => handleToggleActive(item)}
-                      className={`shrink-0 rounded-full px-3 py-1 text-[11px] font-bold ${
+                      className={`shrink-0 rounded-md px-3 py-1 text-[11px] font-bold ${
                         item.isActive
                           ? "bg-emerald-100 text-emerald-800"
                           : "bg-slate-200 text-slate-700"
@@ -507,7 +507,7 @@ export default function FreelancerServicesPage() {
                   </div>
 
                   {catInactive ? (
-                    <div className="mt-3 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-[11px] font-semibold text-amber-800">
+                    <div className="mt-3 rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-[11px] font-semibold text-amber-800">
                       Notice: This category is currently inactive/archived by administration. Preserved for your history; choose an active category for new offerings.
                     </div>
                   ) : null}
@@ -525,7 +525,7 @@ export default function FreelancerServicesPage() {
                         {subList.map((sub) => (
                           <span
                             key={sub.id}
-                            className="rounded-full border border-[#e2d2ae] bg-[#fff8e9] px-2.5 py-0.5 text-[11px] font-semibold text-[#092754]"
+                            className="rounded-md border border-[#e2d2ae] bg-[#fff8e9] px-2.5 py-0.5 text-[11px] font-semibold text-[#092754]"
                           >
                             {sub.name}
                           </span>
@@ -543,7 +543,7 @@ export default function FreelancerServicesPage() {
                         {skillList.map((sk) => (
                           <span
                             key={sk.id}
-                            className="rounded-full border border-[#d5c5a3] bg-white px-2.5 py-0.5 text-[11px] font-semibold text-[#111d36]"
+                            className="rounded-md border border-[#d5c5a3] bg-white px-2.5 py-0.5 text-[11px] font-semibold text-[#111d36]"
                           >
                             {sk.name}
                           </span>
@@ -557,7 +557,7 @@ export default function FreelancerServicesPage() {
                       <button
                         type="button"
                         onClick={() => handleSetPrimary(item)}
-                        className="inline-flex min-h-[36px] items-center gap-1 rounded-lg border border-[#c28b22] bg-[#fff8e9] px-3 text-xs font-bold text-[#8c5e0f] hover:bg-[#f6ebd3]"
+                        className="inline-flex min-h-[36px] items-center gap-1 rounded-md border border-[#c28b22] bg-[#fff8e9] px-3 text-xs font-bold text-[#8c5e0f] hover:bg-[#f6ebd3]"
                       >
                         <Star size={13} /> Set as Primary
                       </button>
@@ -569,14 +569,14 @@ export default function FreelancerServicesPage() {
                       <button
                         type="button"
                         onClick={() => openEdit(item)}
-                        className="inline-flex min-h-[36px] items-center gap-1 rounded-lg border border-[#e2d2ae] bg-white px-3 text-xs font-bold text-[#092754] hover:bg-[#fff8e9]"
+                        className="inline-flex min-h-[36px] items-center gap-1 rounded-md border border-[#e2d2ae] bg-white px-3 text-xs font-bold text-[#092754] hover:bg-[#fff8e9]"
                       >
                         <Pencil size={13} /> Edit
                       </button>
                       <button
                         type="button"
                         onClick={() => setConfirmRemove(item)}
-                        className="inline-flex min-h-[36px] items-center gap-1 rounded-lg border border-red-200 bg-red-50 px-3 text-xs font-bold text-red-700 hover:bg-red-100"
+                        className="inline-flex min-h-[36px] items-center gap-1 rounded-md border border-red-200 bg-red-50 px-3 text-xs font-bold text-red-700 hover:bg-red-100"
                       >
                         <Trash2 size={13} /> Remove
                       </button>
@@ -591,24 +591,24 @@ export default function FreelancerServicesPage() {
 
       {modalOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#092754]/50 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#092754]/50 p-3"
           role="presentation"
           onClick={() => setModalOpen(false)}
         >
           <div
             role="dialog"
             aria-modal="true"
-            className="flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-[#e2d2ae] bg-[#fffdf8] shadow-2xl"
+            className="flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-md border border-[#e2d2ae] bg-[#fffdf8] shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between border-b border-[#e2d2ae] bg-[#092754] px-5 py-4 text-white">
+            <div className="flex items-center justify-between border-b border-[#e2d2ae] bg-[#092754] px-3 py-3 text-white">
               <h2 className="text-lg font-extrabold">
                 {editingItem ? "Edit Service Offering" : "Add Service Offering"}
               </h2>
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}
-                className="rounded-lg bg-white/10 p-1.5 text-white hover:bg-white/20"
+                className="rounded-md bg-white/10 p-1.5 text-white hover:bg-white/20"
                 aria-label="Close dialog"
               >
                 <X size={18} />
@@ -617,10 +617,10 @@ export default function FreelancerServicesPage() {
 
             <form
               onSubmit={handleSave}
-              className="min-h-0 flex-1 space-y-4 overflow-y-auto p-5"
+              className="min-h-0 flex-1 space-y-4 overflow-y-auto p-3"
             >
               {formError && (
-                <div className="flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 p-3 text-xs font-semibold text-red-700">
+                <div className="flex items-center gap-2 rounded-md border border-red-200 bg-red-50 p-3 text-xs font-semibold text-red-700">
                   <AlertCircle size={15} />
                   <span>{formError}</span>
                 </div>
@@ -657,7 +657,7 @@ export default function FreelancerServicesPage() {
               </div>
 
               {/* Dynamic Subcategories Multi-Select */}
-              <div className="rounded-xl border border-[#e2d2ae] bg-white p-3.5">
+              <div className="rounded-md border border-[#e2d2ae] bg-white p-3.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="text-xs font-bold text-[#092754]">
                     Specializations / Subcategories ({form.subcategoryIds.length} selected)
@@ -667,7 +667,7 @@ export default function FreelancerServicesPage() {
                     value={subcatSearch}
                     onChange={(e) => setSubcatSearch(e.target.value)}
                     placeholder="Search subcategories..."
-                    className="h-8 rounded-lg border border-[#e2d2ae] bg-[#fffdf8] px-2.5 text-xs text-[#092754]"
+                    className="h-8 rounded-md border border-[#e2d2ae] bg-[#fffdf8] px-2.5 text-xs text-[#092754]"
                   />
                 </div>
                 {loadingOptions ? (
@@ -686,7 +686,7 @@ export default function FreelancerServicesPage() {
                       return (
                         <label
                           key={id}
-                          className={`flex cursor-pointer items-center gap-2 rounded-lg border px-2.5 py-1.5 text-xs ${
+                          className={`flex cursor-pointer items-center gap-2 rounded-md border px-2.5 py-1.5 text-xs ${
                             checked
                               ? "border-[#092754] bg-[#092754]/5 font-bold text-[#092754]"
                               : "border-[#ede1c6] bg-[#fffdf8] text-[#455168]"
@@ -707,7 +707,7 @@ export default function FreelancerServicesPage() {
               </div>
 
               {/* Dynamic Skills Multi-Select */}
-              <div className="rounded-xl border border-[#e2d2ae] bg-white p-3.5">
+              <div className="rounded-md border border-[#e2d2ae] bg-white p-3.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="text-xs font-bold text-[#092754]">
                     Skills & Tools ({form.skillIds.length} selected)
@@ -717,7 +717,7 @@ export default function FreelancerServicesPage() {
                     value={skillSearch}
                     onChange={(e) => setSkillSearch(e.target.value)}
                     placeholder="Filter skills & tools..."
-                    className="h-8 rounded-lg border border-[#e2d2ae] bg-[#fffdf8] px-2.5 text-xs text-[#092754]"
+                    className="h-8 rounded-md border border-[#e2d2ae] bg-[#fffdf8] px-2.5 text-xs text-[#092754]"
                   />
                 </div>
                 {loadingOptions ? (
@@ -736,7 +736,7 @@ export default function FreelancerServicesPage() {
                           key={id}
                           type="button"
                           onClick={() => toggleSelection("skillIds", id)}
-                          className={`inline-flex items-center gap-1 rounded-full border px-3 py-1 text-xs font-semibold transition ${
+                          className={`inline-flex items-center gap-1 rounded-md border px-3 py-1 text-xs font-semibold transition ${
                             selected
                               ? "border-[#092754] bg-[#092754] text-white"
                               : "border-[#e2d2ae] bg-[#fff8e9] text-[#092754] hover:border-[#c28b22]"
@@ -861,18 +861,18 @@ export default function FreelancerServicesPage() {
                 </label>
               </div>
 
-              <div className="flex justify-end gap-2 border-t border-[#ede1c6] pt-4">
+              <div className="flex justify-end gap-2 border-t border-[#ede1c6] pt-3">
                 <button
                   type="button"
                   onClick={() => setModalOpen(false)}
-                  className="min-h-[42px] rounded-xl border border-[#e2d2ae] bg-white px-4 text-xs font-bold text-[#092754]"
+                  className="min-h-[42px] rounded-md border border-[#e2d2ae] bg-white px-3 text-xs font-bold text-[#092754]"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={saving}
-                  className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl bg-[#092754] px-5 text-xs font-bold text-white disabled:opacity-60"
+                  className="inline-flex min-h-[42px] items-center gap-1.5 rounded-md bg-[#092754] px-3 text-xs font-bold text-white disabled:opacity-60"
                 >
                   {saving ? (
                     <>
@@ -892,11 +892,11 @@ export default function FreelancerServicesPage() {
 
       {confirmRemove ? (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#092754]/55 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#092754]/55 p-3"
           onClick={() => setConfirmRemove(null)}
         >
           <div
-            className="w-full max-w-md rounded-2xl border border-[#e2d2ae] bg-white p-5 shadow-2xl"
+            className="w-full max-w-md rounded-md border border-[#e2d2ae] bg-white p-3 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <h3 className="text-base font-extrabold text-[#092754]">
@@ -909,7 +909,7 @@ export default function FreelancerServicesPage() {
               <button
                 type="button"
                 onClick={() => setConfirmRemove(null)}
-                className="rounded-xl border border-[#e2d2ae] bg-[#fff8e9] px-4 py-2 text-xs font-bold text-[#092754]"
+                className="rounded-md border border-[#e2d2ae] bg-[#fff8e9] px-3 py-2 text-xs font-bold text-[#092754]"
               >
                 Cancel
               </button>
@@ -917,7 +917,7 @@ export default function FreelancerServicesPage() {
                 type="button"
                 disabled={removing}
                 onClick={handleConfirmRemove}
-                className="rounded-xl bg-red-600 px-4 py-2 text-xs font-bold text-white hover:bg-red-700 disabled:opacity-50"
+                className="rounded-md bg-red-600 px-3 py-2 text-xs font-bold text-white hover:bg-red-700 disabled:opacity-50"
               >
                 {removing ? "Removing..." : "Confirm Remove"}
               </button>

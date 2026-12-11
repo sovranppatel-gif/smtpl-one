@@ -163,7 +163,7 @@ export default function SubcategoriesTab({
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#e2d2ae] bg-white p-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-[#e2d2ae] bg-white p-3">
         <div className="flex flex-1 flex-wrap items-center gap-2.5">
           <div className="relative min-w-[200px] flex-1">
             <Search
@@ -178,7 +178,7 @@ export default function SubcategoriesTab({
                 setPage(1);
               }}
               placeholder="Search subcategories..."
-              className="h-10 w-full rounded-xl border border-[#e2d2ae] bg-[#fffdf8] pl-9 pr-3 text-sm text-[#092754] outline-none focus:border-[#092754]"
+              className="h-10 w-full rounded-md border border-[#e2d2ae] bg-[#fffdf8] pl-9 pr-3 text-sm text-[#092754] outline-none focus:border-[#092754]"
             />
           </div>
 
@@ -188,7 +188,7 @@ export default function SubcategoriesTab({
               setCategoryId(e.target.value);
               setPage(1);
             }}
-            className="h-10 rounded-xl border border-[#e2d2ae] bg-[#fffdf8] px-3 text-xs font-semibold text-[#092754]"
+            className="h-10 rounded-md border border-[#e2d2ae] bg-[#fffdf8] px-3 text-xs font-semibold text-[#092754]"
           >
             <option value="">All Service Categories</option>
             {categories.map((cat) => (
@@ -204,7 +204,7 @@ export default function SubcategoriesTab({
               setStatus(e.target.value);
               setPage(1);
             }}
-            className="h-10 rounded-xl border border-[#e2d2ae] bg-[#fffdf8] px-3 text-xs font-semibold text-[#092754]"
+            className="h-10 rounded-md border border-[#e2d2ae] bg-[#fffdf8] px-3 text-xs font-semibold text-[#092754]"
           >
             <option value="active">Active Only</option>
             <option value="inactive">Inactive</option>
@@ -217,14 +217,14 @@ export default function SubcategoriesTab({
           <button
             type="button"
             onClick={loadSubcategories}
-            className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-[#e2d2ae] bg-[#fff8e9] px-3 text-xs font-bold text-[#092754] hover:bg-[#f6ebd3]"
+            className="inline-flex h-10 items-center gap-1.5 rounded-md border border-[#e2d2ae] bg-[#fff8e9] px-3 text-xs font-bold text-[#092754] hover:bg-[#f6ebd3]"
           >
             <RefreshCw size={14} /> Refresh
           </button>
           <button
             type="button"
             onClick={openCreateModal}
-            className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-[#092754] px-4 text-xs font-bold text-white shadow-sm hover:bg-[#0f3878]"
+            className="inline-flex h-10 items-center gap-1.5 rounded-md bg-[#092754] px-3 text-xs font-bold text-white shadow-sm hover:bg-[#0f3878]"
           >
             <Plus size={15} /> Add Subcategory
           </button>
@@ -232,47 +232,47 @@ export default function SubcategoriesTab({
       </div>
 
       {error ? (
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-2.5 text-xs font-semibold text-red-700">
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-red-200 bg-red-50 px-3 py-2.5 text-xs font-semibold text-red-700">
           <span>Failed to load subcategories: {error}</span>
           <button
             type="button"
             onClick={loadSubcategories}
-            className="rounded-lg border border-red-300 bg-white px-2.5 py-1 text-xs font-bold text-red-700 hover:bg-red-100"
+            className="rounded-md border border-red-300 bg-white px-2.5 py-1 text-xs font-bold text-red-700 hover:bg-red-100"
           >
             Retry
           </button>
         </div>
       ) : null}
 
-      <div className="overflow-hidden rounded-2xl border border-[#e2d2ae] bg-white">
+      <div className="overflow-hidden rounded-md border border-[#e2d2ae] bg-white">
         <div className="overflow-x-auto">
           <table className="w-full min-w-[760px] text-left text-sm">
             <thead className="border-b border-[#e2d2ae] bg-[#fff8e9] text-[11px] font-bold uppercase tracking-[0.08em] text-[#8c5e0f]">
               <tr>
-                <th className="px-4 py-3">Subcategory</th>
-                <th className="px-4 py-3">Parent Service</th>
-                <th className="px-4 py-3">Order</th>
-                <th className="px-4 py-3">Skills</th>
-                <th className="px-4 py-3">Status</th>
-                <th className="px-4 py-3 text-right">Actions</th>
+                <th className="px-3 py-3">Subcategory</th>
+                <th className="px-3 py-3">Parent Service</th>
+                <th className="px-3 py-3">Order</th>
+                <th className="px-3 py-3">Skills</th>
+                <th className="px-3 py-3">Status</th>
+                <th className="px-3 py-3 text-right">Actions</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[#ede1c6]">
               {loading ? (
                 <tr>
-                  <td colSpan={6} className="px-4 py-8 text-center text-xs text-[#5c667d]">
+                  <td colSpan={6} className="px-3 py-5 text-center text-xs text-[#5c667d]">
                     Loading subcategories...
                   </td>
                 </tr>
               ) : error ? (
                 <tr>
-                  <td colSpan={6} className="px-4 py-8 text-center text-xs text-red-700">
+                  <td colSpan={6} className="px-3 py-5 text-center text-xs text-red-700">
                     Unable to retrieve subcategories ({error}).
                   </td>
                 </tr>
               ) : rows.length === 0 ? (
                 <tr>
-                  <td colSpan={6} className="px-4 py-8 text-center text-xs text-[#5c667d]">
+                  <td colSpan={6} className="px-3 py-5 text-center text-xs text-[#5c667d]">
                     No subcategories matched your filter.
                   </td>
                 </tr>
@@ -282,7 +282,7 @@ export default function SubcategoriesTab({
                   const archived = Boolean(row.archivedAt);
                   return (
                     <tr key={id} className="hover:bg-[#fffdf8]">
-                      <td className="px-4 py-3">
+                      <td className="px-3 py-3">
                         <p className="font-bold text-[#092754]">{row.name}</p>
                         <p className="text-[11px] font-mono text-[#5c667d]">
                           {row.slug}
@@ -293,18 +293,18 @@ export default function SubcategoriesTab({
                           </p>
                         ) : null}
                       </td>
-                      <td className="px-4 py-3 text-xs font-semibold text-[#092754]">
+                      <td className="px-3 py-3 text-xs font-semibold text-[#092754]">
                         {row.categoryName || "—"}
                       </td>
-                      <td className="px-4 py-3 text-xs font-semibold text-[#455168]">
+                      <td className="px-3 py-3 text-xs font-semibold text-[#455168]">
                         #{row.displayOrder ?? 0}
                       </td>
-                      <td className="px-4 py-3 text-xs font-semibold text-[#092754]">
+                      <td className="px-3 py-3 text-xs font-semibold text-[#092754]">
                         {row.skillCount ?? 0}
                       </td>
-                      <td className="px-4 py-3">
+                      <td className="px-3 py-3">
                         <span
-                          className={`inline-flex rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
+                          className={`inline-flex rounded-md px-2.5 py-0.5 text-[11px] font-bold ${
                             archived
                               ? "bg-slate-100 text-slate-600"
                               : row.isActive
@@ -319,12 +319,12 @@ export default function SubcategoriesTab({
                               : "Inactive"}
                         </span>
                       </td>
-                      <td className="px-4 py-3">
+                      <td className="px-3 py-3">
                         <div className="flex items-center justify-end gap-1.5">
                           <button
                             type="button"
                             onClick={() => openEditModal(row)}
-                            className="inline-flex items-center gap-1 rounded-lg border border-[#e2d2ae] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#092754] hover:bg-[#fff8e9]"
+                            className="inline-flex items-center gap-1 rounded-md border border-[#e2d2ae] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#092754] hover:bg-[#fff8e9]"
                           >
                             <Edit3 size={13} /> Edit
                           </button>
@@ -339,7 +339,7 @@ export default function SubcategoriesTab({
                                     nextActive: !row.isActive,
                                   })
                                 }
-                                className="inline-flex items-center gap-1 rounded-lg border border-[#e2d2ae] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#092754] hover:bg-[#fff8e9]"
+                                className="inline-flex items-center gap-1 rounded-md border border-[#e2d2ae] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#092754] hover:bg-[#fff8e9]"
                               >
                                 {row.isActive ? (
                                   <>
@@ -356,7 +356,7 @@ export default function SubcategoriesTab({
                                 onClick={() =>
                                   setConfirmAction({ type: "archive", row })
                                 }
-                                className="inline-flex items-center gap-1 rounded-lg border border-red-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-red-700 hover:bg-red-50"
+                                className="inline-flex items-center gap-1 rounded-md border border-red-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-red-700 hover:bg-red-50"
                               >
                                 <Archive size={13} /> Archive
                               </button>
@@ -367,7 +367,7 @@ export default function SubcategoriesTab({
                               onClick={() =>
                                 setConfirmAction({ type: "restore", row })
                               }
-                              className="inline-flex items-center gap-1 rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1.5 text-xs font-semibold text-emerald-800 hover:bg-emerald-100"
+                              className="inline-flex items-center gap-1 rounded-md border border-emerald-200 bg-emerald-50 px-2.5 py-1.5 text-xs font-semibold text-emerald-800 hover:bg-emerald-100"
                             >
                               <RotateCcw size={13} /> Restore
                             </button>
@@ -382,7 +382,7 @@ export default function SubcategoriesTab({
           </table>
         </div>
 
-        <div className="flex items-center justify-between border-t border-[#ede1c6] bg-[#fffdf8] px-4 py-2.5 text-xs text-[#455168]">
+        <div className="flex items-center justify-between border-t border-[#ede1c6] bg-[#fffdf8] px-3 py-2.5 text-xs text-[#455168]">
           <span>
             Showing page {page} of {totalPages} ({total} subcategories)
           </span>
@@ -391,7 +391,7 @@ export default function SubcategoriesTab({
               type="button"
               disabled={page <= 1}
               onClick={() => setPage((p) => Math.max(1, p - 1))}
-              className="rounded-lg border border-[#e2d2ae] bg-white px-3 py-1 font-semibold text-[#092754] disabled:opacity-40"
+              className="rounded-md border border-[#e2d2ae] bg-white px-3 py-1 font-semibold text-[#092754] disabled:opacity-40"
             >
               Previous
             </button>
@@ -399,7 +399,7 @@ export default function SubcategoriesTab({
               type="button"
               disabled={page >= totalPages}
               onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-              className="rounded-lg border border-[#e2d2ae] bg-white px-3 py-1 font-semibold text-[#092754] disabled:opacity-40"
+              className="rounded-md border border-[#e2d2ae] bg-white px-3 py-1 font-semibold text-[#092754] disabled:opacity-40"
             >
               Next
             </button>
@@ -410,28 +410,28 @@ export default function SubcategoriesTab({
       {/* Add / Edit Modal */}
       {modalOpen ? (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#092754]/55 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#092754]/55 p-3"
           onClick={() => setModalOpen(false)}
         >
           <div
-            className="w-full max-w-lg overflow-hidden rounded-2xl border border-[#e2d2ae] bg-[#fff8e9] shadow-2xl"
+            className="w-full max-w-lg overflow-hidden rounded-md border border-[#e2d2ae] bg-[#fff8e9] shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between bg-[#092754] px-5 py-3.5 text-white">
+            <div className="flex items-center justify-between bg-[#092754] px-3 py-3.5 text-white">
               <h3 className="text-base font-extrabold">
                 {editing ? "Edit Subcategory" : "Create Subcategory"}
               </h3>
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}
-                className="rounded-lg bg-white/10 p-1.5 text-white hover:bg-white/20"
+                className="rounded-md bg-white/10 p-1.5 text-white hover:bg-white/20"
               >
                 <X size={16} />
               </button>
             </div>
-            <form onSubmit={handleSave} className="space-y-3 p-5">
+            <form onSubmit={handleSave} className="space-y-3 p-3">
               {formError ? (
-                <div className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs font-semibold text-red-700">
+                <div className="rounded-md border border-red-200 bg-red-50 px-3 py-2 text-xs font-semibold text-red-700">
                   {formError}
                 </div>
               ) : null}
@@ -443,7 +443,7 @@ export default function SubcategoriesTab({
                 <select
                   value={formCategoryId}
                   onChange={(e) => setFormCategoryId(e.target.value)}
-                  className="mt-1 h-10 w-full rounded-xl border border-[#e2d2ae] bg-white px-3 text-sm text-[#092754]"
+                  className="mt-1 h-10 w-full rounded-md border border-[#e2d2ae] bg-white px-3 text-sm text-[#092754]"
                 >
                   <option value="">Select category...</option>
                   {categories.map((cat) => (
@@ -465,7 +465,7 @@ export default function SubcategoriesTab({
                   value={formName}
                   onChange={(e) => setFormName(e.target.value)}
                   placeholder="e.g. YouTube Video Editing"
-                  className="mt-1 h-10 w-full rounded-xl border border-[#e2d2ae] bg-white px-3 text-sm text-[#092754]"
+                  className="mt-1 h-10 w-full rounded-md border border-[#e2d2ae] bg-white px-3 text-sm text-[#092754]"
                 />
               </label>
 
@@ -480,7 +480,7 @@ export default function SubcategoriesTab({
                     value={formSlug}
                     onChange={(e) => setFormSlug(e.target.value)}
                     placeholder="youtube-video-editing"
-                    className="mt-1 h-9 w-full rounded-xl border border-[#e2d2ae] bg-white px-3 text-xs font-mono text-[#092754]"
+                    className="mt-1 h-9 w-full rounded-md border border-[#e2d2ae] bg-white px-3 text-xs font-mono text-[#092754]"
                   />
                 </label>
               ) : null}
@@ -494,7 +494,7 @@ export default function SubcategoriesTab({
                   maxLength={500}
                   value={formDescription}
                   onChange={(e) => setFormDescription(e.target.value)}
-                  className="mt-1 w-full rounded-xl border border-[#e2d2ae] bg-white p-2.5 text-sm text-[#092754]"
+                  className="mt-1 w-full rounded-md border border-[#e2d2ae] bg-white p-2.5 text-sm text-[#092754]"
                 />
               </label>
 
@@ -509,11 +509,11 @@ export default function SubcategoriesTab({
                     max={9999}
                     value={formOrder}
                     onChange={(e) => setFormOrder(e.target.value)}
-                    className="mt-1 h-9 w-full rounded-xl border border-[#e2d2ae] bg-white px-3 text-xs font-semibold text-[#092754]"
+                    className="mt-1 h-9 w-full rounded-md border border-[#e2d2ae] bg-white px-3 text-xs font-semibold text-[#092754]"
                   />
                 </label>
 
-                <label className="mt-5 flex items-center gap-2 rounded-xl border border-[#e2d2ae] bg-white px-3 py-2 text-xs font-semibold text-[#092754]">
+                <label className="mt-5 flex items-center gap-2 rounded-md border border-[#e2d2ae] bg-white px-3 py-2 text-xs font-semibold text-[#092754]">
                   <input
                     type="checkbox"
                     checked={formActive}
@@ -528,14 +528,14 @@ export default function SubcategoriesTab({
                 <button
                   type="button"
                   onClick={() => setModalOpen(false)}
-                  className="rounded-xl border border-[#e2d2ae] bg-white px-4 py-2 text-xs font-bold text-[#092754]"
+                  className="rounded-md border border-[#e2d2ae] bg-white px-3 py-2 text-xs font-bold text-[#092754]"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={saving}
-                  className="rounded-xl bg-[#092754] px-4 py-2 text-xs font-bold text-white disabled:opacity-50"
+                  className="rounded-md bg-[#092754] px-3 py-2 text-xs font-bold text-white disabled:opacity-50"
                 >
                   {saving ? "Saving..." : editing ? "Update" : "Create"}
                 </button>
@@ -548,11 +548,11 @@ export default function SubcategoriesTab({
       {/* Confirmation Modal */}
       {confirmAction ? (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#092754]/55 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#092754]/55 p-3"
           onClick={() => setConfirmAction(null)}
         >
           <div
-            className="w-full max-w-md rounded-2xl border border-[#e2d2ae] bg-white p-5 shadow-2xl"
+            className="w-full max-w-md rounded-md border border-[#e2d2ae] bg-white p-3 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <h4 className="text-base font-extrabold text-[#092754]">
@@ -572,7 +572,7 @@ export default function SubcategoriesTab({
               <button
                 type="button"
                 onClick={() => setConfirmAction(null)}
-                className="rounded-xl border border-[#e2d2ae] bg-[#fff8e9] px-4 py-2 text-xs font-bold text-[#092754]"
+                className="rounded-md border border-[#e2d2ae] bg-[#fff8e9] px-3 py-2 text-xs font-bold text-[#092754]"
               >
                 Cancel
               </button>
@@ -580,7 +580,7 @@ export default function SubcategoriesTab({
                 type="button"
                 disabled={actionBusy}
                 onClick={executeConfirmAction}
-                className="rounded-xl bg-[#092754] px-4 py-2 text-xs font-bold text-white disabled:opacity-50"
+                className="rounded-md bg-[#092754] px-3 py-2 text-xs font-bold text-white disabled:opacity-50"
               >
                 {actionBusy ? "Processing..." : "Confirm"}
               </button>

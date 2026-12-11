@@ -98,6 +98,9 @@ const MasterAdminLogin = lazy(
 const MasterAdminDashboard = lazy(
   () => import("./components/master-admin/MasterDashboard.jsx")
 );
+const FreelancerDetailPage = lazy(
+  () => import("./components/master-admin/landing/FreelancerDetailPage.jsx")
+);
 
 function withRouteFallback(node) {
   return <Suspense fallback={<LoadingScreen />}>{node}</Suspense>;
@@ -283,6 +286,10 @@ const router = createBrowserRouter([
           {
             path: "dashboard",
             element: withRouteFallback(<MasterAdminDashboard />),
+          },
+          {
+            path: "freelancers/:id",
+            element: withRouteFallback(<FreelancerDetailPage />),
           },
           {
             path: "services",

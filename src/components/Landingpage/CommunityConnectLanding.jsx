@@ -11,10 +11,7 @@ import freelancerIcon from "../../assets/icons-opt/2.webp";
 import clientIcon from "../../assets/icons-opt/3.webp";
 import secureIcon from "../../assets/icons-opt/4.webp";
 import { usePublicServicesCatalog } from "../../hooks/usePublicServicesCatalog.js";
-import {
-  ServiceDetailModal,
-  ServiceEnquiryModal,
-} from "./ServiceModals.jsx";
+import { ServiceEnquiryModal } from "./ServiceModals.jsx";
 import {
   ArrowLeft,
   ArrowRight,
@@ -169,7 +166,6 @@ function splitCompanyBrand(rawName) {
 
 export function PublicSiteHeader({
   settings = defaultLandingSettings,
-  onSelectService,
   navigationCategories = [],
   categoriesLoading = false,
   homeLinkPrefix = "",
@@ -231,7 +227,6 @@ export function PublicSiteHeader({
       navigate(`/services/${service.slug}`);
       return;
     }
-    onSelectService?.(service, { scrollTargetId: "services" });
   };
 
   return (
@@ -575,9 +570,6 @@ function ServicesSection({
   error = "",
   fromCache = false,
   onRetry,
-  selectedServiceSlug,
-  onViewDetails,
-  onGetQuote,
   onCustomConsultation,
 }) {
   return (
@@ -595,8 +587,8 @@ function ServicesSection({
           </h2>
           <p className="cc-section-subtitle">
             Creative, technical, and digital services tailored for individuals,
-            brands, and growing organizations. Select a service to view scope
-            details or request a custom quote.
+            brands, and growing organizations. Select a service to explore
+            available freelancers.
           </p>
         </div>
 
@@ -669,7 +661,6 @@ function ServicesSection({
         ) : (
           <div className="cc-services-grid">
             {categories.map((service) => {
-              const isSelected = selectedServiceSlug === service.slug;
               const categoryPath = `/services/${service.slug}`;
               const hasCount =
                 typeof service.eligibleFreelancerCount === "number";
@@ -677,7 +668,7 @@ function ServicesSection({
               return (
                 <article
                   key={service.id || service.slug}
-                  className={`cc-service-card ${isSelected ? "is-selected" : ""}`}
+                  className="cc-service-card"
                 >
                   <Link
                     to={categoryPath}
@@ -713,22 +704,6 @@ function ServicesSection({
                       <span>Explore Freelancers</span>
                       <ArrowRight size={14} aria-hidden="true" />
                     </Link>
-                    <div className="cc-service-actions">
-                      <button
-                        type="button"
-                        onClick={() => onViewDetails(service, "service-card")}
-                        className="cc-service-btn-secondary"
-                      >
-                        View Scope
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => onGetQuote(service, "service-card")}
-                        className="cc-service-btn-secondary cc-service-btn-quote"
-                      >
-                        Get Quote
-                      </button>
-                    </div>
                   </div>
                 </article>
               );
@@ -1474,8 +1449,6 @@ export default function LandingPage() {
     includeSubcategories: true,
     useNetworkFallbackCache: true,
   });
-  const [selectedServiceSlug, setSelectedServiceSlug] = useState("");
-  const [detailService, setDetailService] = useState(null);
   const [enquiryModalState, setEnquiryModalState] = useState({
     isOpen: false,
     service: null,
@@ -1508,35 +1481,6 @@ export default function LandingPage() {
     );
   };
 
-  const handleSelectService = (serviceOrName) => {
-    const resolved =
-      typeof serviceOrName === "string"
-        ? findCatalogService(serviceOrName)
-        : serviceOrName;
-    if (!resolved) return;
-    setSelectedServiceSlug(resolved.slug);
-    document.getElementById("services")?.scrollIntoView({ behavior: "smooth" });
-    setDetailService(resolved);
-  };
-
-  const handleViewDetails = (service) => {
-    setSelectedServiceSlug(service.slug);
-    setDetailService(service);
-  };
-
-  const handleGetQuote = (service, source = "service-card") => {
-    const resolved = service || categories[0] || null;
-    if (resolved?.slug) {
-      setSelectedServiceSlug(resolved.slug);
-    }
-    setDetailService(null);
-    setEnquiryModalState({
-      isOpen: true,
-      service: resolved,
-      source,
-    });
-  };
-
   const handleClientEnquiry = () => {
     const fallback =
       findCatalogService("more-services") || categories[0] || null;
@@ -1554,7 +1498,6 @@ export default function LandingPage() {
       </a>
       <PublicSiteHeader
         settings={settings}
-        onSelectService={handleSelectService}
         navigationCategories={navigationCategories}
         categoriesLoading={categoriesLoading}
       />
@@ -1566,9 +1509,6 @@ export default function LandingPage() {
           error={categoriesError}
           fromCache={categoriesFromCache}
           onRetry={reloadCategories}
-          selectedServiceSlug={selectedServiceSlug}
-          onViewDetails={handleViewDetails}
-          onGetQuote={handleGetQuote}
           onCustomConsultation={handleClientEnquiry}
         />
         <CommunityReviewsSection />
@@ -1577,12 +1517,6 @@ export default function LandingPage() {
         <FaqSection />
       </main>
       <PublicSiteFooter settings={settings} />
-
-      <ServiceDetailModal
-        service={detailService}
-        onClose={() => setDetailService(null)}
-        onRequestQuote={(service) => handleGetQuote(service, "service-detail")}
-      />
 
       <ServiceEnquiryModal
         isOpen={enquiryModalState.isOpen}

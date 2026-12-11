@@ -62,7 +62,7 @@ export function ForgotPasswordPage() {
 
   return (
     <PortalPublicShell topRightLink={{ label: "Back to Home", to: "/" }}>
-      <div className="mx-auto max-w-[480px] rounded-[22px] border border-[#e2d2ae] border-t-4 border-t-[#c28b22] bg-[#fffdf8] p-6 shadow-[0_18px_40px_rgba(9,39,84,0.09)] sm:p-8">
+      <div className="mx-auto max-w-[480px] rounded-md border border-[#e2d2ae] border-t-4 border-t-[#c28b22] bg-[#fffdf8] p-4 shadow-[0_18px_40px_rgba(9,39,84,0.09)] sm:p-5">
         <span className="inline-flex items-center gap-1.5 border-b-[1.5px] border-[#c28b22] pb-1 text-xs font-extrabold uppercase tracking-[0.14em] text-[#092754]">
           <KeyRound size={14} className="text-[#8c5e0f]" />
           Account Recovery
@@ -82,7 +82,7 @@ export function ForgotPasswordPage() {
           {error && (
             <div
               role="alert"
-              className="flex items-start gap-2 rounded-xl border border-[#f0b4b4] bg-[#fef2f2] p-3 text-xs text-[#991b1b]"
+              className="flex items-start gap-2 rounded-md border border-[#f0b4b4] bg-[#fef2f2] p-3 text-xs text-[#991b1b]"
             >
               <AlertCircle size={16} className="mt-0.5 shrink-0" />
               <span>{error}</span>
@@ -93,7 +93,7 @@ export function ForgotPasswordPage() {
             <div
               role="status"
               aria-live="polite"
-              className="flex items-start gap-2 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-xs text-emerald-900"
+              className="flex items-start gap-2 rounded-md border border-emerald-200 bg-emerald-50 p-3 text-xs text-emerald-900"
             >
               <CheckCircle2 size={16} className="mt-0.5 shrink-0" />
               <span>{notice}</span>
@@ -119,7 +119,7 @@ export function ForgotPasswordPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@example.com"
-                className="min-h-[44px] w-full rounded-xl border border-[#d5c5a3] bg-white pl-10 pr-3.5 text-sm text-[#111d36] outline-none focus:border-[#092754]"
+                className="min-h-[44px] w-full rounded-md border border-[#d5c5a3] bg-white pl-10 pr-3.5 text-sm text-[#111d36] outline-none focus:border-[#092754]"
               />
             </div>
           </div>
@@ -127,14 +127,14 @@ export function ForgotPasswordPage() {
           <button
             type="submit"
             disabled={loading}
-            className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-[#092754] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#10376e] disabled:opacity-60"
+            className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-md bg-[#092754] px-3 py-2.5 text-sm font-bold text-white hover:bg-[#10376e] disabled:opacity-60"
           >
             {loading ? "Sending OTP…" : "Send Reset OTP"}{" "}
             <ArrowRight size={16} />
           </button>
         </form>
 
-        <div className="mt-5 flex justify-between border-t border-[#ede1c6] pt-4 text-xs font-bold text-[#092754]">
+        <div className="mt-5 flex justify-between border-t border-[#ede1c6] pt-3 text-xs font-bold text-[#092754]">
           <Link to="/freelancer/login" className="hover:underline">
             Freelancer Login
           </Link>
@@ -277,7 +277,7 @@ export function ResetPasswordPage() {
 
   return (
     <PortalPublicShell topRightLink={{ label: "Back to Home", to: "/" }}>
-      <div className="mx-auto max-w-[490px] rounded-[22px] border border-[#e2d2ae] border-t-4 border-t-[#c28b22] bg-[#fffdf8] p-6 shadow-[0_18px_40px_rgba(9,39,84,0.09)] sm:p-8">
+      <div className="mx-auto max-w-[490px] rounded-md border border-[#e2d2ae] border-t-4 border-t-[#c28b22] bg-[#fffdf8] p-4 shadow-[0_18px_40px_rgba(9,39,84,0.09)] sm:p-5">
         <span className="inline-flex items-center gap-1.5 border-b-[1.5px] border-[#c28b22] pb-1 text-xs font-extrabold uppercase tracking-[0.14em] text-[#092754]">
           <KeyRound size={14} className="text-[#8c5e0f]" />
           {resetToken ? "Set New Password" : "Verify Reset OTP"}
@@ -293,7 +293,7 @@ export function ResetPasswordPage() {
           <div
             role="status"
             aria-live="polite"
-            className="mt-5 rounded-2xl border border-emerald-200 bg-emerald-50 p-5 text-center"
+            className="mt-5 rounded-md border border-emerald-200 bg-emerald-50 p-3 text-center"
           >
             <CheckCircle2 size={32} className="mx-auto text-emerald-700" />
             <p className="mt-3 text-sm font-bold text-emerald-950">{doneMsg}</p>
@@ -301,7 +301,7 @@ export function ResetPasswordPage() {
               to={
                 doneRole === "client" ? "/client/login" : "/freelancer/login"
               }
-              className="mt-4 inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#092754] px-5 py-2.5 text-sm font-bold text-white"
+              className="mt-4 inline-flex min-h-[44px] items-center gap-2 rounded-md bg-[#092754] px-3 py-2.5 text-sm font-bold text-white"
             >
               Sign In Now <ArrowRight size={16} />
             </Link>
@@ -311,7 +311,7 @@ export function ResetPasswordPage() {
             {error && (
               <div
                 role="alert"
-                className="flex items-start gap-2 rounded-xl border border-[#f0b4b4] bg-[#fef2f2] p-3 text-xs text-[#991b1b]"
+                className="flex items-start gap-2 rounded-md border border-[#f0b4b4] bg-[#fef2f2] p-3 text-xs text-[#991b1b]"
               >
                 <AlertCircle size={16} className="mt-0.5 shrink-0" />
                 <span>{error}</span>
@@ -322,7 +322,7 @@ export function ResetPasswordPage() {
               <div
                 role="status"
                 aria-live="polite"
-                className="rounded-xl border border-[#ede1c6] bg-[#fff8e9] p-3 text-xs text-[#092754]"
+                className="rounded-md border border-[#ede1c6] bg-[#fff8e9] p-3 text-xs text-[#092754]"
               >
                 {notice}
               </div>
@@ -342,7 +342,7 @@ export function ResetPasswordPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@example.com"
-                className="min-h-[44px] w-full rounded-xl border border-[#d5c5a3] bg-white px-3.5 text-sm text-[#111d36]"
+                className="min-h-[44px] w-full rounded-md border border-[#d5c5a3] bg-white px-3.5 text-sm text-[#111d36]"
               />
             </div>
 
@@ -361,7 +361,7 @@ export function ResetPasswordPage() {
             <button
               type="submit"
               disabled={loading || otp.length < 6}
-              className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-[#092754] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#10376e] disabled:opacity-60"
+              className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-md bg-[#092754] px-3 py-2.5 text-sm font-bold text-white hover:bg-[#10376e] disabled:opacity-60"
             >
               {loading ? (
                 <>
@@ -394,7 +394,7 @@ export function ResetPasswordPage() {
             {error && (
               <div
                 role="alert"
-                className="flex items-start gap-2 rounded-xl border border-[#f0b4b4] bg-[#fef2f2] p-3 text-xs text-[#991b1b]"
+                className="flex items-start gap-2 rounded-md border border-[#f0b4b4] bg-[#fef2f2] p-3 text-xs text-[#991b1b]"
               >
                 <AlertCircle size={16} className="mt-0.5 shrink-0" />
                 <span>{error}</span>
@@ -404,7 +404,7 @@ export function ResetPasswordPage() {
             {notice && !error && (
               <div
                 role="status"
-                className="rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-xs font-semibold text-emerald-900"
+                className="rounded-md border border-emerald-200 bg-emerald-50 p-3 text-xs font-semibold text-emerald-900"
               >
                 {notice}
               </div>
@@ -425,7 +425,7 @@ export function ResetPasswordPage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Min 8 chars, upper, lower, number"
-                  className="min-h-[44px] w-full rounded-xl border border-[#d5c5a3] bg-white px-3.5 pr-11 text-sm"
+                  className="min-h-[44px] w-full rounded-md border border-[#d5c5a3] bg-white px-3.5 pr-11 text-sm"
                 />
                 <button
                   type="button"
@@ -452,14 +452,14 @@ export function ResetPasswordPage() {
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
                 placeholder="Re-enter new password"
-                className="min-h-[44px] w-full rounded-xl border border-[#d5c5a3] bg-white px-3.5 text-sm"
+                className="min-h-[44px] w-full rounded-md border border-[#d5c5a3] bg-white px-3.5 text-sm"
               />
             </div>
 
             <button
               type="submit"
               disabled={loading}
-              className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-[#092754] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#10376e] disabled:opacity-60"
+              className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-md bg-[#092754] px-3 py-2.5 text-sm font-bold text-white hover:bg-[#10376e] disabled:opacity-60"
             >
               {loading ? "Updating Password…" : "Update Password"}
             </button>

@@ -233,7 +233,7 @@ export default function SkillsTab({ categories = [], onCatalogMutated }) {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#e2d2ae] bg-white p-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-[#e2d2ae] bg-white p-3">
         <div className="flex flex-1 flex-wrap items-center gap-2.5">
           <div className="relative min-w-[200px] flex-1">
             <Search
@@ -248,7 +248,7 @@ export default function SkillsTab({ categories = [], onCatalogMutated }) {
                 setPage(1);
               }}
               placeholder="Search skills or tools..."
-              className="h-10 w-full rounded-xl border border-[#e2d2ae] bg-[#fffdf8] pl-9 pr-3 text-sm text-[#092754] outline-none focus:border-[#092754]"
+              className="h-10 w-full rounded-md border border-[#e2d2ae] bg-[#fffdf8] pl-9 pr-3 text-sm text-[#092754] outline-none focus:border-[#092754]"
             />
           </div>
 
@@ -258,7 +258,7 @@ export default function SkillsTab({ categories = [], onCatalogMutated }) {
               setCategoryId(e.target.value);
               setPage(1);
             }}
-            className="h-10 rounded-xl border border-[#e2d2ae] bg-[#fffdf8] px-3 text-xs font-semibold text-[#092754]"
+            className="h-10 rounded-md border border-[#e2d2ae] bg-[#fffdf8] px-3 text-xs font-semibold text-[#092754]"
           >
             <option value="">All Categories</option>
             {categories.map((cat) => (
@@ -274,7 +274,7 @@ export default function SkillsTab({ categories = [], onCatalogMutated }) {
               setSkillTypeFilter(e.target.value);
               setPage(1);
             }}
-            className="h-10 rounded-xl border border-[#e2d2ae] bg-[#fffdf8] px-3 text-xs font-semibold text-[#092754]"
+            className="h-10 rounded-md border border-[#e2d2ae] bg-[#fffdf8] px-3 text-xs font-semibold text-[#092754]"
           >
             <option value="">All Skill Types</option>
             {SKILL_TYPES.map((type) => (
@@ -290,7 +290,7 @@ export default function SkillsTab({ categories = [], onCatalogMutated }) {
               setStatus(e.target.value);
               setPage(1);
             }}
-            className="h-10 rounded-xl border border-[#e2d2ae] bg-[#fffdf8] px-3 text-xs font-semibold text-[#092754]"
+            className="h-10 rounded-md border border-[#e2d2ae] bg-[#fffdf8] px-3 text-xs font-semibold text-[#092754]"
           >
             <option value="active">Active Only</option>
             <option value="inactive">Inactive</option>
@@ -303,14 +303,14 @@ export default function SkillsTab({ categories = [], onCatalogMutated }) {
           <button
             type="button"
             onClick={loadSkills}
-            className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-[#e2d2ae] bg-[#fff8e9] px-3 text-xs font-bold text-[#092754] hover:bg-[#f6ebd3]"
+            className="inline-flex h-10 items-center gap-1.5 rounded-md border border-[#e2d2ae] bg-[#fff8e9] px-3 text-xs font-bold text-[#092754] hover:bg-[#f6ebd3]"
           >
             <RefreshCw size={14} /> Refresh
           </button>
           <button
             type="button"
             onClick={openCreateModal}
-            className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-[#092754] px-4 text-xs font-bold text-white shadow-sm hover:bg-[#0f3878]"
+            className="inline-flex h-10 items-center gap-1.5 rounded-md bg-[#092754] px-3 text-xs font-bold text-white shadow-sm hover:bg-[#0f3878]"
           >
             <Plus size={15} /> Add Skill
           </button>
@@ -318,46 +318,46 @@ export default function SkillsTab({ categories = [], onCatalogMutated }) {
       </div>
 
       {error ? (
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-2.5 text-xs font-semibold text-red-700">
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-red-200 bg-red-50 px-3 py-2.5 text-xs font-semibold text-red-700">
           <span>Failed to load skills: {error}</span>
           <button
             type="button"
             onClick={loadSkills}
-            className="rounded-lg border border-red-300 bg-white px-2.5 py-1 text-xs font-bold text-red-700 hover:bg-red-100"
+            className="rounded-md border border-red-300 bg-white px-2.5 py-1 text-xs font-bold text-red-700 hover:bg-red-100"
           >
             Retry
           </button>
         </div>
       ) : null}
 
-      <div className="overflow-hidden rounded-2xl border border-[#e2d2ae] bg-white">
+      <div className="overflow-hidden rounded-md border border-[#e2d2ae] bg-white">
         <div className="overflow-x-auto">
           <table className="w-full min-w-[780px] text-left text-sm">
             <thead className="border-b border-[#e2d2ae] bg-[#fff8e9] text-[11px] font-bold uppercase tracking-[0.08em] text-[#8c5e0f]">
               <tr>
-                <th className="px-4 py-3">Skill / Tool</th>
-                <th className="px-4 py-3">Type</th>
-                <th className="px-4 py-3">Mapped Categories</th>
-                <th className="px-4 py-3">Status</th>
-                <th className="px-4 py-3 text-right">Actions</th>
+                <th className="px-3 py-3">Skill / Tool</th>
+                <th className="px-3 py-3">Type</th>
+                <th className="px-3 py-3">Mapped Categories</th>
+                <th className="px-3 py-3">Status</th>
+                <th className="px-3 py-3 text-right">Actions</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[#ede1c6]">
               {loading ? (
                 <tr>
-                  <td colSpan={5} className="px-4 py-8 text-center text-xs text-[#5c667d]">
+                  <td colSpan={5} className="px-3 py-5 text-center text-xs text-[#5c667d]">
                     Loading skills...
                   </td>
                 </tr>
               ) : error ? (
                 <tr>
-                  <td colSpan={5} className="px-4 py-8 text-center text-xs text-red-700">
+                  <td colSpan={5} className="px-3 py-5 text-center text-xs text-red-700">
                     Unable to retrieve skills ({error}).
                   </td>
                 </tr>
               ) : rows.length === 0 ? (
                 <tr>
-                  <td colSpan={5} className="px-4 py-8 text-center text-xs text-[#5c667d]">
+                  <td colSpan={5} className="px-3 py-5 text-center text-xs text-[#5c667d]">
                     No skills matched your filter.
                   </td>
                 </tr>
@@ -367,32 +367,32 @@ export default function SkillsTab({ categories = [], onCatalogMutated }) {
                   const archived = Boolean(row.archivedAt);
                   return (
                     <tr key={id} className="hover:bg-[#fffdf8]">
-                      <td className="px-4 py-3">
+                      <td className="px-3 py-3">
                         <p className="font-bold text-[#092754]">{row.name}</p>
                         <p className="text-[11px] font-mono text-[#5c667d]">
                           {row.slug}
                         </p>
                       </td>
-                      <td className="px-4 py-3">
-                        <span className="inline-flex rounded-full bg-[#fff8e9] px-2.5 py-0.5 text-[11px] font-semibold text-[#8c5e0f] ring-1 ring-[#e2d2ae]">
+                      <td className="px-3 py-3">
+                        <span className="inline-flex rounded-md bg-[#fff8e9] px-2.5 py-0.5 text-[11px] font-semibold text-[#8c5e0f] ring-1 ring-[#e2d2ae]">
                           {row.skillType}
                         </span>
                       </td>
-                      <td className="px-4 py-3">
+                      <td className="px-3 py-3">
                         <div className="flex flex-wrap gap-1">
                           {(row.categories || []).map((c) => (
                             <span
                               key={c.id}
-                              className="rounded-full bg-[#092754]/5 px-2 py-0.5 text-[11px] font-semibold text-[#092754]"
+                              className="rounded-md bg-[#092754]/5 px-2 py-0.5 text-[11px] font-semibold text-[#092754]"
                             >
                               {c.name}
                             </span>
                           ))}
                         </div>
                       </td>
-                      <td className="px-4 py-3">
+                      <td className="px-3 py-3">
                         <span
-                          className={`inline-flex rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
+                          className={`inline-flex rounded-md px-2.5 py-0.5 text-[11px] font-bold ${
                             archived
                               ? "bg-slate-100 text-slate-600"
                               : row.isActive
@@ -407,12 +407,12 @@ export default function SkillsTab({ categories = [], onCatalogMutated }) {
                               : "Inactive"}
                         </span>
                       </td>
-                      <td className="px-4 py-3">
+                      <td className="px-3 py-3">
                         <div className="flex items-center justify-end gap-1.5">
                           <button
                             type="button"
                             onClick={() => openEditModal(row)}
-                            className="inline-flex items-center gap-1 rounded-lg border border-[#e2d2ae] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#092754] hover:bg-[#fff8e9]"
+                            className="inline-flex items-center gap-1 rounded-md border border-[#e2d2ae] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#092754] hover:bg-[#fff8e9]"
                           >
                             <Edit3 size={13} /> Edit
                           </button>
@@ -427,7 +427,7 @@ export default function SkillsTab({ categories = [], onCatalogMutated }) {
                                     nextActive: !row.isActive,
                                   })
                                 }
-                                className="inline-flex items-center gap-1 rounded-lg border border-[#e2d2ae] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#092754] hover:bg-[#fff8e9]"
+                                className="inline-flex items-center gap-1 rounded-md border border-[#e2d2ae] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#092754] hover:bg-[#fff8e9]"
                               >
                                 {row.isActive ? (
                                   <>
@@ -444,7 +444,7 @@ export default function SkillsTab({ categories = [], onCatalogMutated }) {
                                 onClick={() =>
                                   setConfirmAction({ type: "archive", row })
                                 }
-                                className="inline-flex items-center gap-1 rounded-lg border border-red-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-red-700 hover:bg-red-50"
+                                className="inline-flex items-center gap-1 rounded-md border border-red-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-red-700 hover:bg-red-50"
                               >
                                 <Archive size={13} /> Archive
                               </button>
@@ -455,7 +455,7 @@ export default function SkillsTab({ categories = [], onCatalogMutated }) {
                               onClick={() =>
                                 setConfirmAction({ type: "restore", row })
                               }
-                              className="inline-flex items-center gap-1 rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1.5 text-xs font-semibold text-emerald-800 hover:bg-emerald-100"
+                              className="inline-flex items-center gap-1 rounded-md border border-emerald-200 bg-emerald-50 px-2.5 py-1.5 text-xs font-semibold text-emerald-800 hover:bg-emerald-100"
                             >
                               <RotateCcw size={13} /> Restore
                             </button>
@@ -470,7 +470,7 @@ export default function SkillsTab({ categories = [], onCatalogMutated }) {
           </table>
         </div>
 
-        <div className="flex items-center justify-between border-t border-[#ede1c6] bg-[#fffdf8] px-4 py-2.5 text-xs text-[#455168]">
+        <div className="flex items-center justify-between border-t border-[#ede1c6] bg-[#fffdf8] px-3 py-2.5 text-xs text-[#455168]">
           <span>
             Showing page {page} of {totalPages} ({total} skills)
           </span>
@@ -479,7 +479,7 @@ export default function SkillsTab({ categories = [], onCatalogMutated }) {
               type="button"
               disabled={page <= 1}
               onClick={() => setPage((p) => Math.max(1, p - 1))}
-              className="rounded-lg border border-[#e2d2ae] bg-white px-3 py-1 font-semibold text-[#092754] disabled:opacity-40"
+              className="rounded-md border border-[#e2d2ae] bg-white px-3 py-1 font-semibold text-[#092754] disabled:opacity-40"
             >
               Previous
             </button>
@@ -487,7 +487,7 @@ export default function SkillsTab({ categories = [], onCatalogMutated }) {
               type="button"
               disabled={page >= totalPages}
               onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-              className="rounded-lg border border-[#e2d2ae] bg-white px-3 py-1 font-semibold text-[#092754] disabled:opacity-40"
+              className="rounded-md border border-[#e2d2ae] bg-white px-3 py-1 font-semibold text-[#092754] disabled:opacity-40"
             >
               Next
             </button>
@@ -498,31 +498,31 @@ export default function SkillsTab({ categories = [], onCatalogMutated }) {
       {/* Add / Edit Skill Modal */}
       {modalOpen ? (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#092754]/55 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#092754]/55 p-3"
           onClick={() => setModalOpen(false)}
         >
           <div
-            className="flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-[#e2d2ae] bg-[#fff8e9] shadow-2xl"
+            className="flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-md border border-[#e2d2ae] bg-[#fff8e9] shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between bg-[#092754] px-5 py-3.5 text-white">
+            <div className="flex items-center justify-between bg-[#092754] px-3 py-3.5 text-white">
               <h3 className="text-base font-extrabold">
                 {editing ? "Edit Skill / Tool" : "Create Skill / Tool"}
               </h3>
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}
-                className="rounded-lg bg-white/10 p-1.5 text-white hover:bg-white/20"
+                className="rounded-md bg-white/10 p-1.5 text-white hover:bg-white/20"
               >
                 <X size={16} />
               </button>
             </div>
             <form
               onSubmit={handleSave}
-              className="min-h-0 flex-1 space-y-3 overflow-y-auto p-5"
+              className="min-h-0 flex-1 space-y-3 overflow-y-auto p-3"
             >
               {formError ? (
-                <div className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs font-semibold text-red-700">
+                <div className="rounded-md border border-red-200 bg-red-50 px-3 py-2 text-xs font-semibold text-red-700">
                   {formError}
                 </div>
               ) : null}
@@ -539,7 +539,7 @@ export default function SkillsTab({ categories = [], onCatalogMutated }) {
                     value={formName}
                     onChange={(e) => setFormName(e.target.value)}
                     placeholder="e.g. Adobe Premiere Pro"
-                    className="mt-1 h-10 w-full rounded-xl border border-[#e2d2ae] bg-white px-3 text-sm text-[#092754]"
+                    className="mt-1 h-10 w-full rounded-md border border-[#e2d2ae] bg-white px-3 text-sm text-[#092754]"
                   />
                 </label>
 
@@ -550,7 +550,7 @@ export default function SkillsTab({ categories = [], onCatalogMutated }) {
                   <select
                     value={formType}
                     onChange={(e) => setFormType(e.target.value)}
-                    className="mt-1 h-10 w-full rounded-xl border border-[#e2d2ae] bg-white px-3 text-xs font-semibold text-[#092754]"
+                    className="mt-1 h-10 w-full rounded-md border border-[#e2d2ae] bg-white px-3 text-xs font-semibold text-[#092754]"
                   >
                     {SKILL_TYPES.map((t) => (
                       <option key={t} value={t}>
@@ -572,7 +572,7 @@ export default function SkillsTab({ categories = [], onCatalogMutated }) {
                     value={formSlug}
                     onChange={(e) => setFormSlug(e.target.value)}
                     placeholder="adobe-premiere-pro"
-                    className="mt-1 h-9 w-full rounded-xl border border-[#e2d2ae] bg-white px-3 text-xs font-mono text-[#092754]"
+                    className="mt-1 h-9 w-full rounded-md border border-[#e2d2ae] bg-white px-3 text-xs font-mono text-[#092754]"
                   />
                 </label>
               ) : null}
@@ -586,12 +586,12 @@ export default function SkillsTab({ categories = [], onCatalogMutated }) {
                   maxLength={400}
                   value={formDescription}
                   onChange={(e) => setFormDescription(e.target.value)}
-                  className="mt-1 w-full rounded-xl border border-[#e2d2ae] bg-white p-2.5 text-sm text-[#092754]"
+                  className="mt-1 w-full rounded-md border border-[#e2d2ae] bg-white p-2.5 text-sm text-[#092754]"
                 />
               </label>
 
               {/* Multi-Category Searchable Picker */}
-              <div className="rounded-xl border border-[#e2d2ae] bg-white p-3.5">
+              <div className="rounded-md border border-[#e2d2ae] bg-white p-3.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="text-xs font-bold text-[#092754]">
                     Associated Categories * ({formCategoryIds.length} selected)
@@ -601,7 +601,7 @@ export default function SkillsTab({ categories = [], onCatalogMutated }) {
                     value={categoryPickerSearch}
                     onChange={(e) => setCategoryPickerSearch(e.target.value)}
                     placeholder="Filter categories..."
-                    className="h-8 rounded-lg border border-[#e2d2ae] bg-[#fffdf8] px-2.5 text-xs text-[#092754]"
+                    className="h-8 rounded-md border border-[#e2d2ae] bg-[#fffdf8] px-2.5 text-xs text-[#092754]"
                   />
                 </div>
                 <div className="mt-2.5 grid max-h-40 grid-cols-1 gap-1.5 overflow-y-auto sm:grid-cols-2">
@@ -611,7 +611,7 @@ export default function SkillsTab({ categories = [], onCatalogMutated }) {
                     return (
                       <label
                         key={id}
-                        className={`flex cursor-pointer items-center gap-2 rounded-lg border px-2.5 py-1.5 text-xs font-semibold ${
+                        className={`flex cursor-pointer items-center gap-2 rounded-md border px-2.5 py-1.5 text-xs font-semibold ${
                           checked
                             ? "border-[#092754] bg-[#092754]/5 text-[#092754]"
                             : "border-[#ede1c6] bg-[#fffdf8] text-[#455168]"
@@ -632,7 +632,7 @@ export default function SkillsTab({ categories = [], onCatalogMutated }) {
 
               {/* Optional Subcategories Picker */}
               {eligibleSubcategories.length > 0 ? (
-                <div className="rounded-xl border border-[#e2d2ae] bg-white p-3.5">
+                <div className="rounded-md border border-[#e2d2ae] bg-white p-3.5">
                   <span className="text-xs font-bold text-[#092754]">
                     Optional Subcategories ({formSubcategoryIds.length} selected)
                   </span>
@@ -643,7 +643,7 @@ export default function SkillsTab({ categories = [], onCatalogMutated }) {
                       return (
                         <label
                           key={id}
-                          className={`flex cursor-pointer items-center gap-2 rounded-lg border px-2.5 py-1.5 text-xs ${
+                          className={`flex cursor-pointer items-center gap-2 rounded-md border px-2.5 py-1.5 text-xs ${
                             checked
                               ? "border-[#c28b22] bg-[#fff8e9] font-semibold text-[#092754]"
                               : "border-[#ede1c6] bg-white text-[#455168]"
@@ -679,11 +679,11 @@ export default function SkillsTab({ categories = [], onCatalogMutated }) {
                     max={9999}
                     value={formOrder}
                     onChange={(e) => setFormOrder(e.target.value)}
-                    className="mt-1 h-9 w-full rounded-xl border border-[#e2d2ae] bg-white px-3 text-xs font-semibold text-[#092754]"
+                    className="mt-1 h-9 w-full rounded-md border border-[#e2d2ae] bg-white px-3 text-xs font-semibold text-[#092754]"
                   />
                 </label>
 
-                <label className="mt-5 flex items-center gap-2 rounded-xl border border-[#e2d2ae] bg-white px-3 py-2 text-xs font-semibold text-[#092754]">
+                <label className="mt-5 flex items-center gap-2 rounded-md border border-[#e2d2ae] bg-white px-3 py-2 text-xs font-semibold text-[#092754]">
                   <input
                     type="checkbox"
                     checked={formActive}
@@ -698,14 +698,14 @@ export default function SkillsTab({ categories = [], onCatalogMutated }) {
                 <button
                   type="button"
                   onClick={() => setModalOpen(false)}
-                  className="rounded-xl border border-[#e2d2ae] bg-white px-4 py-2 text-xs font-bold text-[#092754]"
+                  className="rounded-md border border-[#e2d2ae] bg-white px-3 py-2 text-xs font-bold text-[#092754]"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={saving}
-                  className="rounded-xl bg-[#092754] px-4 py-2 text-xs font-bold text-white disabled:opacity-50"
+                  className="rounded-md bg-[#092754] px-3 py-2 text-xs font-bold text-white disabled:opacity-50"
                 >
                   {saving ? "Saving..." : editing ? "Update Skill" : "Create Skill"}
                 </button>
@@ -718,11 +718,11 @@ export default function SkillsTab({ categories = [], onCatalogMutated }) {
       {/* Confirmation Modal */}
       {confirmAction ? (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#092754]/55 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#092754]/55 p-3"
           onClick={() => setConfirmAction(null)}
         >
           <div
-            className="w-full max-w-md rounded-2xl border border-[#e2d2ae] bg-white p-5 shadow-2xl"
+            className="w-full max-w-md rounded-md border border-[#e2d2ae] bg-white p-3 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <h4 className="text-base font-extrabold text-[#092754]">
@@ -742,7 +742,7 @@ export default function SkillsTab({ categories = [], onCatalogMutated }) {
               <button
                 type="button"
                 onClick={() => setConfirmAction(null)}
-                className="rounded-xl border border-[#e2d2ae] bg-[#fff8e9] px-4 py-2 text-xs font-bold text-[#092754]"
+                className="rounded-md border border-[#e2d2ae] bg-[#fff8e9] px-3 py-2 text-xs font-bold text-[#092754]"
               >
                 Cancel
               </button>
@@ -750,7 +750,7 @@ export default function SkillsTab({ categories = [], onCatalogMutated }) {
                 type="button"
                 disabled={actionBusy}
                 onClick={executeConfirmAction}
-                className="rounded-xl bg-[#092754] px-4 py-2 text-xs font-bold text-white disabled:opacity-50"
+                className="rounded-md bg-[#092754] px-3 py-2 text-xs font-bold text-white disabled:opacity-50"
               >
                 {actionBusy ? "Processing..." : "Confirm"}
               </button>

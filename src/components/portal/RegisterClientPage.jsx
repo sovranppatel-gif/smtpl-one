@@ -142,7 +142,7 @@ export default function RegisterClientPage() {
   };
 
   const inputClass =
-    "min-h-[44px] w-full rounded-xl border border-[#d5c5a3] bg-white px-3.5 py-2.5 text-sm text-[#111d36] placeholder-[#7a8496] outline-none transition focus:border-[#092754] focus:ring-2 focus:ring-[#c28b22]/30";
+    "min-h-[44px] w-full rounded-md border border-[#d5c5a3] bg-white px-3.5 py-2.5 text-sm text-[#111d36] placeholder-[#7a8496] outline-none transition focus:border-[#092754] focus:ring-2 focus:ring-[#c28b22]/30";
   const labelClass = "mb-1.5 block text-xs font-bold text-[#092754]";
 
   return (
@@ -168,7 +168,7 @@ export default function RegisterClientPage() {
           <section
             role="status"
             aria-live="polite"
-            className="rounded-[22px] border border-[#e2d2ae] border-t-4 border-t-[#c28b22] bg-[#fffdf8] p-6 text-center shadow-[0_18px_40px_rgba(9,39,84,0.09)] sm:p-9"
+            className="rounded-md border border-[#e2d2ae] border-t-4 border-t-[#c28b22] bg-[#fffdf8] p-4 text-center shadow-[0_18px_40px_rgba(9,39,84,0.09)] sm:p-9"
           >
             <div className="mx-auto inline-flex h-16 w-16 items-center justify-center rounded-full bg-[#fff8e9] text-[#8c5e0f] ring-1 ring-[#e2d2ae]">
               <MailCheck size={32} aria-hidden="true" />
@@ -182,7 +182,7 @@ export default function RegisterClientPage() {
             <p className="mx-auto mt-2 max-w-lg text-sm leading-relaxed text-[#25334a]">
               {result.message}
             </p>
-            <div className="mx-auto mt-5 max-w-md rounded-xl border border-[#ede1c6] bg-[#fff8e9] p-4 text-left text-xs text-[#25334a]">
+            <div className="mx-auto mt-5 max-w-md rounded-md border border-[#ede1c6] bg-[#fff8e9] p-3 text-left text-xs text-[#25334a]">
               <p>
                 <strong>Registered Email:</strong> {result.verification?.email}
               </p>
@@ -196,24 +196,24 @@ export default function RegisterClientPage() {
                 to={`/verify-email?email=${encodeURIComponent(
                   result.verification?.email || ""
                 )}`}
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#092754] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#10376e]"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-md bg-[#092754] px-3 py-2.5 text-sm font-bold text-white transition hover:bg-[#10376e]"
               >
                 Verify Email <ArrowRight size={16} />
               </Link>
               <Link
                 to="/client/login"
-                className="inline-flex min-h-[44px] items-center rounded-xl border border-[#092754] bg-white px-5 py-2.5 text-sm font-bold text-[#092754] transition hover:bg-[#fff8e9]"
+                className="inline-flex min-h-[44px] items-center rounded-md border border-[#092754] bg-white px-3 py-2.5 text-sm font-bold text-[#092754] transition hover:bg-[#fff8e9]"
               >
                 Go to Client Login
               </Link>
             </div>
           </section>
         ) : (
-          <div className="rounded-[22px] border border-[#e2d2ae] border-t-4 border-t-[#c28b22] bg-[#fffdf8] p-5 shadow-[0_18px_40px_rgba(9,39,84,0.09)] sm:p-8">
+          <div className="rounded-md border border-[#e2d2ae] border-t-4 border-t-[#c28b22] bg-[#fffdf8] p-3 shadow-[0_18px_40px_rgba(9,39,84,0.09)] sm:p-5">
             {error && (
               <div
                 role="alert"
-                className="mb-5 flex items-start gap-2.5 rounded-xl border border-[#f0b4b4] bg-[#fef2f2] p-3 text-xs text-[#991b1b]"
+                className="mb-5 flex items-start gap-2.5 rounded-md border border-[#f0b4b4] bg-[#fef2f2] p-3 text-xs text-[#991b1b]"
               >
                 <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
                 <span>{error}</span>
@@ -292,7 +292,7 @@ export default function RegisterClientPage() {
                         aria-label={
                           showPassword ? "Hide password" : "Show password"
                         }
-                        className="absolute right-1.5 top-1/2 inline-flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-lg text-[#455168] hover:bg-[#fff8e9]"
+                        className="absolute right-1.5 top-1/2 inline-flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-md text-[#455168] hover:bg-[#fff8e9]"
                       >
                         {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
                       </button>
@@ -316,7 +316,7 @@ export default function RegisterClientPage() {
                 </div>
               </div>
 
-              <div className="border-t border-[#ede1c6] pt-5">
+              <div className="border-t border-[#ede1c6] pt-3">
                 <h2 className="mb-3 text-xs font-extrabold uppercase tracking-[0.12em] text-[#8c5e0f]">
                   Client Profile
                 </h2>
@@ -334,7 +334,7 @@ export default function RegisterClientPage() {
                         onClick={() =>
                           setForm((prev) => ({ ...prev, clientType: value }))
                         }
-                        className={`flex min-h-[46px] items-center justify-center gap-2 rounded-xl border px-3 py-2 text-xs font-bold transition sm:text-sm ${
+                        className={`flex min-h-[46px] items-center justify-center gap-2 rounded-md border px-3 py-2 text-xs font-bold transition sm:text-sm ${
                           active
                             ? "border-[#092754] bg-[#092754] text-white"
                             : "border-[#d5c5a3] bg-white text-[#092754] hover:bg-[#fff8e9]"
@@ -436,7 +436,7 @@ export default function RegisterClientPage() {
                 </div>
               </div>
 
-              <label className="flex cursor-pointer items-start gap-2.5 rounded-xl border border-[#ede1c6] bg-[#fff8e9]/70 p-3 text-xs leading-relaxed text-[#111d36]">
+              <label className="flex cursor-pointer items-start gap-2.5 rounded-md border border-[#ede1c6] bg-[#fff8e9]/70 p-3 text-xs leading-relaxed text-[#111d36]">
                 <input
                   type="checkbox"
                   checked={form.acceptTerms}
@@ -449,7 +449,7 @@ export default function RegisterClientPage() {
                 </span>
               </label>
 
-              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#ede1c6] pt-5">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#ede1c6] pt-3">
                 <Link
                   to="/client/login"
                   className="text-xs font-bold text-[#8c5e0f] hover:underline"
@@ -459,7 +459,7 @@ export default function RegisterClientPage() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#b57d18] bg-gradient-to-r from-[#f6d56b] to-[#c28b22] px-6 py-2.5 text-sm font-extrabold text-[#092754] shadow-md disabled:opacity-60"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-[#b57d18] bg-gradient-to-r from-[#f6d56b] to-[#c28b22] px-4 py-2.5 text-sm font-extrabold text-[#092754] shadow-md disabled:opacity-60"
                 >
                   {submitting ? (
                     <>

@@ -138,7 +138,7 @@ export default function PortalLoginPage({ role = "freelancer" }) {
           </div>
         </div>
 
-        <div className="rounded-[22px] border border-[#e2d2ae] border-t-4 border-t-[#c28b22] bg-[#fffdf8] p-6 shadow-[0_18px_40px_rgba(9,39,84,0.1)] sm:p-8">
+        <div className="rounded-md border border-[#e2d2ae] border-t-4 border-t-[#c28b22] bg-[#fffdf8] p-4 shadow-[0_18px_40px_rgba(9,39,84,0.1)] sm:p-5">
           <h2
             className="text-2xl font-extrabold text-[#092754]"
             style={{ fontFamily: 'Georgia, "Times New Roman", serif' }}
@@ -153,7 +153,7 @@ export default function PortalLoginPage({ role = "freelancer" }) {
             {error && (
               <div
                 role="alert"
-                className="rounded-xl border border-[#f0b4b4] bg-[#fef2f2] p-3 text-xs text-[#991b1b]"
+                className="rounded-md border border-[#f0b4b4] bg-[#fef2f2] p-3 text-xs text-[#991b1b]"
               >
                 <div className="flex items-start gap-2">
                   <AlertCircle size={16} className="mt-0.5 shrink-0" />
@@ -190,7 +190,7 @@ export default function PortalLoginPage({ role = "freelancer" }) {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@example.com"
-                  className="min-h-[44px] w-full rounded-xl border border-[#d5c5a3] bg-white pl-10 pr-3.5 text-sm text-[#111d36] outline-none focus:border-[#092754] focus:ring-2 focus:ring-[#c28b22]/30"
+                  className="min-h-[44px] w-full rounded-md border border-[#d5c5a3] bg-white pl-10 pr-3.5 text-sm text-[#111d36] outline-none focus:border-[#092754] focus:ring-2 focus:ring-[#c28b22]/30"
                 />
               </div>
             </div>
@@ -223,13 +223,13 @@ export default function PortalLoginPage({ role = "freelancer" }) {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Enter your password"
-                  className="min-h-[44px] w-full rounded-xl border border-[#d5c5a3] bg-white pl-10 pr-11 text-sm text-[#111d36] outline-none focus:border-[#092754] focus:ring-2 focus:ring-[#c28b22]/30"
+                  className="min-h-[44px] w-full rounded-md border border-[#d5c5a3] bg-white pl-10 pr-11 text-sm text-[#111d36] outline-none focus:border-[#092754] focus:ring-2 focus:ring-[#c28b22]/30"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPass((s) => !s)}
                   aria-label={showPass ? "Hide password" : "Show password"}
-                  className="absolute right-1.5 top-1/2 inline-flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-lg text-[#455168] hover:bg-[#fff8e9]"
+                  className="absolute right-1.5 top-1/2 inline-flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-md text-[#455168] hover:bg-[#fff8e9]"
                 >
                   {showPass ? <EyeOff size={16} /> : <Eye size={16} />}
                 </button>
@@ -249,7 +249,7 @@ export default function PortalLoginPage({ role = "freelancer" }) {
             <button
               type="submit"
               disabled={loading}
-              className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#10376e] to-[#061c3d] px-5 py-2.5 text-sm font-bold text-white shadow-[0_6px_16px_rgba(9,39,84,0.22)] hover:opacity-95 disabled:opacity-60"
+              className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-md bg-gradient-to-r from-[#10376e] to-[#061c3d] px-3 py-2.5 text-sm font-bold text-white shadow-[0_6px_16px_rgba(9,39,84,0.22)] hover:opacity-95 disabled:opacity-60"
             >
               {loading ? (
                 <>
@@ -264,7 +264,7 @@ export default function PortalLoginPage({ role = "freelancer" }) {
             </button>
           </form>
 
-          <p className="mt-5 border-t border-[#ede1c6] pt-4 text-center text-xs text-[#455168]">
+          <p className="mt-5 border-t border-[#ede1c6] pt-3 text-center text-xs text-[#455168]">
             New to Scholars Mediatech?{" "}
             <Link
               to={isFreelancer ? "/register/freelancer" : "/register/client"}

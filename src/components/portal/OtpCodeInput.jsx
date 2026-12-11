@@ -111,7 +111,7 @@ export default function OtpCodeInput({
           onChange={(e) => handleChange(index, e.target.value)}
           onKeyDown={(e) => handleKeyDown(index, e)}
           onFocus={(e) => e.target.select()}
-          className="h-12 w-full rounded-xl border-2 border-[#d5c5a3] bg-white text-center font-mono text-xl font-extrabold text-[#092754] outline-none transition focus:border-[#092754] focus:ring-2 focus:ring-[#c28b22]/35 disabled:bg-slate-100 sm:h-14 sm:text-2xl"
+          className="h-12 w-full rounded-md border-2 border-[#d5c5a3] bg-white text-center font-mono text-xl font-extrabold text-[#092754] outline-none transition focus:border-[#092754] focus:ring-2 focus:ring-[#c28b22]/35 disabled:bg-slate-100 sm:h-14 sm:text-2xl"
         />
       ))}
     </div>

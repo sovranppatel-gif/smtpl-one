@@ -211,7 +211,7 @@ export default function ServiceEnquiriesPage({ onUnreadCountChange }) {
             setStatusFilter('')
             setPage(1)
           }}
-          className={`rounded-2xl border p-3 text-left transition ${
+          className={`rounded-md border p-3 text-left transition ${
             statusFilter === ''
               ? 'border-[#092754] bg-[#092754] text-white'
               : 'border-[#e2d2ae] bg-[#fffdf8] text-[#092754] hover:bg-[#fff8e9]'
@@ -235,7 +235,7 @@ export default function ServiceEnquiriesPage({ onUnreadCountChange }) {
                 setStatusFilter(active ? '' : status)
                 setPage(1)
               }}
-              className={`rounded-2xl border p-3 text-left transition ${
+              className={`rounded-md border p-3 text-left transition ${
                 active
                   ? 'border-[#092754] bg-[#092754] text-white'
                   : 'border-[#e2d2ae] bg-[#fffdf8] text-[#092754] hover:bg-[#fff8e9]'
@@ -253,7 +253,7 @@ export default function ServiceEnquiriesPage({ onUnreadCountChange }) {
       </div>
 
       {/* Filters & Search Bar */}
-      <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-[#e2d2ae] bg-[#fffdf8] p-3.5">
+      <div className="flex flex-wrap items-center gap-3 rounded-md border border-[#e2d2ae] bg-[#fffdf8] p-3.5">
         <div className="relative min-w-[220px] flex-1">
           <Search
             size={16}
@@ -265,7 +265,7 @@ export default function ServiceEnquiriesPage({ onUnreadCountChange }) {
             onChange={(e) => setSearchInput(e.target.value)}
             placeholder="Search ref code, client, business, mobile, city, service…"
             aria-label="Search service enquiries"
-            className="w-full rounded-xl border border-[#d5c5a3] bg-white py-2 pr-3 pl-9 text-sm text-[#111d36] outline-none focus:border-[#092754]"
+            className="w-full rounded-md border border-[#d5c5a3] bg-white py-2 pr-3 pl-9 text-sm text-[#111d36] outline-none focus:border-[#092754]"
           />
         </div>
 
@@ -276,7 +276,7 @@ export default function ServiceEnquiriesPage({ onUnreadCountChange }) {
             setPage(1)
           }}
           aria-label="Filter by service"
-          className="rounded-xl border border-[#d5c5a3] bg-white px-3 py-2 text-sm text-[#111d36] outline-none focus:border-[#092754]"
+          className="rounded-md border border-[#d5c5a3] bg-white px-3 py-2 text-sm text-[#111d36] outline-none focus:border-[#092754]"
         >
           <option value="">All Services</option>
           {(liveServices.length > 0 ? liveServices : SERVICES_CATALOG).map((service) => (
@@ -293,7 +293,7 @@ export default function ServiceEnquiriesPage({ onUnreadCountChange }) {
             setPage(1)
           }}
           aria-label="Filter by origin"
-          className="rounded-xl border border-[#d5c5a3] bg-white px-3 py-2 text-sm text-[#111d36] outline-none focus:border-[#092754]"
+          className="rounded-md border border-[#d5c5a3] bg-white px-3 py-2 text-sm text-[#111d36] outline-none focus:border-[#092754]"
         >
           <option value="">
             All Origins ({(summary.realTotal || 0) + (summary.demoTotal || 0)})
@@ -309,7 +309,7 @@ export default function ServiceEnquiriesPage({ onUnreadCountChange }) {
             setPage(1)
           }}
           aria-label="Filter by status"
-          className="rounded-xl border border-[#d5c5a3] bg-white px-3 py-2 text-sm text-[#111d36] outline-none focus:border-[#092754]"
+          className="rounded-md border border-[#d5c5a3] bg-white px-3 py-2 text-sm text-[#111d36] outline-none focus:border-[#092754]"
         >
           <option value="">All Statuses</option>
           {ENQUIRY_STATUSES.map((status) => (
@@ -319,7 +319,7 @@ export default function ServiceEnquiriesPage({ onUnreadCountChange }) {
           ))}
         </select>
 
-        <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-[#e2d2ae] bg-[#fff8e9] px-3 py-2 text-xs font-semibold text-[#092754]">
+        <label className="inline-flex cursor-pointer items-center gap-2 rounded-md border border-[#e2d2ae] bg-[#fff8e9] px-3 py-2 text-xs font-semibold text-[#092754]">
           <input
             type="checkbox"
             checked={unreadOnly}
@@ -335,7 +335,7 @@ export default function ServiceEnquiriesPage({ onUnreadCountChange }) {
         <button
           type="button"
           onClick={loadList}
-          className="inline-flex items-center gap-1.5 rounded-xl border border-[#e2d2ae] bg-[#fff8e9] px-3 py-2 text-xs font-semibold text-[#092754] hover:bg-[#f5e6c4]"
+          className="inline-flex items-center gap-1.5 rounded-md border border-[#e2d2ae] bg-[#fff8e9] px-3 py-2 text-xs font-semibold text-[#092754] hover:bg-[#f5e6c4]"
         >
           <RefreshCw size={14} />
           Refresh
@@ -343,19 +343,19 @@ export default function ServiceEnquiriesPage({ onUnreadCountChange }) {
       </div>
 
       {error ? (
-        <article className="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
+        <article className="rounded-md border border-red-200 bg-red-50 px-3 py-3 text-sm text-red-800">
           {error}
         </article>
       ) : null}
 
       {/* Enquiries Table */}
-      <div className="overflow-hidden rounded-2xl border border-[#e2d2ae] bg-[#fffdf8]">
+      <div className="overflow-hidden rounded-md border border-[#e2d2ae] bg-[#fffdf8]">
         {loading ? (
-          <div className="p-8 text-center text-sm text-[#455168]">
+          <div className="p-5 text-center text-sm text-[#455168]">
             Loading service enquiries…
           </div>
         ) : rows.length === 0 ? (
-          <div className="p-8 text-center text-sm text-[#455168]">
+          <div className="p-5 text-center text-sm text-[#455168]">
             No service enquiries match the current filters.
           </div>
         ) : (
@@ -363,14 +363,14 @@ export default function ServiceEnquiriesPage({ onUnreadCountChange }) {
             <table className="w-full min-w-[820px] border-collapse text-left text-sm">
               <thead className="border-b border-[#e2d2ae] bg-[#fff8e9] text-xs uppercase tracking-wide text-[#092754]">
                 <tr>
-                  <th className="px-4 py-3">Reference</th>
-                  <th className="px-4 py-3">Service</th>
-                  <th className="px-4 py-3">Client</th>
-                  <th className="px-4 py-3">Contact</th>
-                  <th className="px-4 py-3">Status</th>
-                  <th className="px-4 py-3">Assigned</th>
-                  <th className="px-4 py-3">Submitted</th>
-                  <th className="px-4 py-3 text-right">Action</th>
+                  <th className="px-3 py-3">Reference</th>
+                  <th className="px-3 py-3">Service</th>
+                  <th className="px-3 py-3">Client</th>
+                  <th className="px-3 py-3">Contact</th>
+                  <th className="px-3 py-3">Status</th>
+                  <th className="px-3 py-3">Assigned</th>
+                  <th className="px-3 py-3">Submitted</th>
+                  <th className="px-3 py-3 text-right">Action</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
@@ -381,7 +381,7 @@ export default function ServiceEnquiriesPage({ onUnreadCountChange }) {
                       !row.isReadByAdmin ? 'bg-sky-50/40' : ''
                     }`}
                   >
-                    <td className="px-4 py-3 align-top">
+                    <td className="px-3 py-3 align-top">
                       <div className="flex items-center gap-1.5 font-mono text-xs font-semibold text-slate-900">
                         {!row.isReadByAdmin ? (
                           <span
@@ -395,14 +395,14 @@ export default function ServiceEnquiriesPage({ onUnreadCountChange }) {
                         {row.source}
                       </span>
                     </td>
-                    <td className="px-4 py-3 align-top font-semibold text-slate-800">
+                    <td className="px-3 py-3 align-top font-semibold text-slate-800">
                       {row.serviceName}
                     </td>
-                    <td className="px-4 py-3 align-top">
+                    <td className="px-3 py-3 align-top">
                       <div className="flex flex-wrap items-center gap-1.5">
                         <p className="font-semibold text-slate-900">{row.fullName}</p>
                         {row.isDemo ? (
-                          <span className="rounded-full border border-amber-300 bg-amber-50 px-2 py-0.5 text-[10px] font-bold text-amber-800">
+                          <span className="rounded-md border border-amber-300 bg-amber-50 px-2 py-0.5 text-[10px] font-bold text-amber-800">
                             Demo
                           </span>
                         ) : null}
@@ -411,16 +411,16 @@ export default function ServiceEnquiriesPage({ onUnreadCountChange }) {
                         <p className="text-xs text-slate-500">{row.businessName}</p>
                       ) : null}
                     </td>
-                    <td className="px-4 py-3 align-top text-xs text-slate-600">
+                    <td className="px-3 py-3 align-top text-xs text-slate-600">
                       <p>{row.mobile}</p>
                       {row.email ? <p className="truncate max-w-[180px]">{row.email}</p> : null}
                       <p className="text-[11px] text-slate-400">
                         Prefers: {row.contactPreference}
                       </p>
                     </td>
-                    <td className="px-4 py-3 align-top">
+                    <td className="px-3 py-3 align-top">
                       <span
-                        className={`inline-flex rounded-full border px-2.5 py-0.5 text-[11px] font-bold ${
+                        className={`inline-flex rounded-md border px-2.5 py-0.5 text-[11px] font-bold ${
                           STATUS_BADGE_CLASSES[row.status] ||
                           STATUS_BADGE_CLASSES.NEW
                         }`}
@@ -428,17 +428,17 @@ export default function ServiceEnquiriesPage({ onUnreadCountChange }) {
                         {row.status}
                       </span>
                     </td>
-                    <td className="px-4 py-3 align-top text-xs text-slate-600">
+                    <td className="px-3 py-3 align-top text-xs text-slate-600">
                       {row.assignedTo?.name || row.assignedTo?.email || 'Unassigned'}
                     </td>
-                    <td className="px-4 py-3 align-top text-xs text-slate-500">
+                    <td className="px-3 py-3 align-top text-xs text-slate-500">
                       {formatDateTime(row.submittedAt || row.createdAt)}
                     </td>
-                    <td className="px-4 py-3 align-top text-right">
+                    <td className="px-3 py-3 align-top text-right">
                       <button
                         type="button"
                         onClick={() => openDetail(row)}
-                        className="rounded-lg bg-[#092754] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#10376e]"
+                        className="rounded-md bg-[#092754] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#10376e]"
                       >
                         View / Manage
                       </button>
@@ -451,7 +451,7 @@ export default function ServiceEnquiriesPage({ onUnreadCountChange }) {
         )}
 
         {/* Pagination Footer */}
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 bg-slate-50 px-4 py-3 text-xs text-slate-600">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 bg-slate-50 px-3 py-3 text-xs text-slate-600">
           <span>
             Showing {rows.length} of {pagination.total} enquiries (Page{' '}
             {pagination.page} of {pagination.totalPages})
@@ -461,7 +461,7 @@ export default function ServiceEnquiriesPage({ onUnreadCountChange }) {
               type="button"
               disabled={pagination.page <= 1}
               onClick={() => setPage((p) => Math.max(1, p - 1))}
-              className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 font-semibold disabled:opacity-45"
+              className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2.5 py-1.5 font-semibold disabled:opacity-45"
             >
               <ChevronLeft size={14} /> Prev
             </button>
@@ -471,7 +471,7 @@ export default function ServiceEnquiriesPage({ onUnreadCountChange }) {
               onClick={() =>
                 setPage((p) => Math.min(pagination.totalPages, p + 1))
               }
-              className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 font-semibold disabled:opacity-45"
+              className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2.5 py-1.5 font-semibold disabled:opacity-45"
             >
               Next <ChevronRight size={14} />
             </button>
@@ -482,7 +482,7 @@ export default function ServiceEnquiriesPage({ onUnreadCountChange }) {
       {/* Enquiry Detail & Management Modal */}
       {selectedEntry ? (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 p-3 sm:p-5"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 p-3 sm:p-3"
           role="presentation"
           onMouseDown={(e) => {
             if (e.target === e.currentTarget && !saving) setSelectedEntry(null)
@@ -492,9 +492,9 @@ export default function ServiceEnquiriesPage({ onUnreadCountChange }) {
             role="dialog"
             aria-modal="true"
             aria-label={`Enquiry ${selectedEntry.referenceCode}`}
-            className="flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-[#e2d2ae] bg-[#fffdf8] shadow-2xl"
+            className="flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-md border border-[#e2d2ae] bg-[#fffdf8] shadow-2xl"
           >
-            <div className="flex items-center justify-between gap-3 border-b border-[#e2d2ae] bg-[#fff8e9] px-5 py-4">
+            <div className="flex items-center justify-between gap-3 border-b border-[#e2d2ae] bg-[#fff8e9] px-3 py-3">
               <div>
                 <p className="font-mono text-xs font-semibold text-[#8c5e0f]">
                   {selectedEntry.referenceCode}
@@ -507,30 +507,30 @@ export default function ServiceEnquiriesPage({ onUnreadCountChange }) {
                 type="button"
                 aria-label="Close enquiry detail"
                 onClick={() => setSelectedEntry(null)}
-                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
               >
                 <X size={18} />
               </button>
             </div>
 
-            <div className="flex-1 space-y-4 overflow-y-auto p-5 text-sm">
+            <div className="flex-1 space-y-4 overflow-y-auto p-3 text-sm">
               {detailLoading ? (
                 <p className="text-slate-500">Refreshing enquiry details…</p>
               ) : null}
 
               {detailError ? (
-                <p className="rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-800">
+                <p className="rounded-md border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-800">
                   {detailError}
                 </p>
               ) : null}
 
               {detailNotice ? (
-                <p className="rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs text-emerald-800">
+                <p className="rounded-md border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs text-emerald-800">
                   {detailNotice}
                 </p>
               ) : null}
 
-              <div className="grid gap-3 rounded-xl border border-slate-200 bg-slate-50/70 p-4 sm:grid-cols-2">
+              <div className="grid gap-3 rounded-md border border-slate-200 bg-slate-50/70 p-3 sm:grid-cols-2">
                 <div className="flex items-center gap-2 text-slate-700">
                   <Phone size={15} className="text-[#044b47]" />
                   <span>
@@ -588,14 +588,14 @@ export default function ServiceEnquiriesPage({ onUnreadCountChange }) {
                 <h3 className="mb-1 text-xs font-bold uppercase tracking-wide text-slate-500">
                   Project Requirement
                 </h3>
-                <p className="whitespace-pre-wrap rounded-xl border border-slate-200 bg-white p-3.5 text-sm leading-relaxed text-slate-800">
+                <p className="whitespace-pre-wrap rounded-md border border-slate-200 bg-white p-3.5 text-sm leading-relaxed text-slate-800">
                   {selectedEntry.requirement}
                 </p>
               </div>
 
               <form
                 onSubmit={handleSaveChanges}
-                className="space-y-3 rounded-xl border border-[#e2d2ae] bg-[#fff8e9]/70 p-4"
+                className="space-y-3 rounded-md border border-[#e2d2ae] bg-[#fff8e9]/70 p-3"
               >
                 <div className="grid gap-3 sm:grid-cols-2">
                   <div>
@@ -609,7 +609,7 @@ export default function ServiceEnquiriesPage({ onUnreadCountChange }) {
                       id="admin-enq-status"
                       value={editStatus}
                       onChange={(e) => setEditStatus(e.target.value)}
-                      className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-800"
+                      className="w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm text-slate-800"
                     >
                       {ENQUIRY_STATUSES.map((st) => (
                         <option key={st} value={st}>
@@ -630,7 +630,7 @@ export default function ServiceEnquiriesPage({ onUnreadCountChange }) {
                       id="admin-enq-assignee"
                       value={editAssigneeId}
                       onChange={(e) => setEditAssigneeId(e.target.value)}
-                      className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-800"
+                      className="w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm text-slate-800"
                     >
                       <option value="">Unassigned</option>
                       {assignees.map((u) => (
@@ -656,7 +656,7 @@ export default function ServiceEnquiriesPage({ onUnreadCountChange }) {
                     value={noteInput}
                     onChange={(e) => setNoteInput(e.target.value)}
                     placeholder="Record call summary, quote details, or follow-up plan…"
-                    className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-800"
+                    className="w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm text-slate-800"
                   />
                 </div>
 
@@ -664,14 +664,14 @@ export default function ServiceEnquiriesPage({ onUnreadCountChange }) {
                   <button
                     type="button"
                     onClick={() => setSelectedEntry(null)}
-                    className="rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700"
+                    className="rounded-md border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700"
                   >
                     Close
                   </button>
                   <button
                     type="submit"
                     disabled={saving}
-                    className="rounded-xl bg-[#092754] px-4 py-2 text-xs font-semibold text-white hover:bg-[#10376e] disabled:opacity-50"
+                    className="rounded-md bg-[#092754] px-3 py-2 text-xs font-semibold text-white hover:bg-[#10376e] disabled:opacity-50"
                   >
                     {saving ? 'Saving…' : 'Save Update'}
                   </button>
@@ -690,7 +690,7 @@ export default function ServiceEnquiriesPage({ onUnreadCountChange }) {
                       .map((item, idx) => (
                         <li
                           key={item._id || idx}
-                          className="rounded-xl border border-slate-200 bg-white p-3 text-xs"
+                          className="rounded-md border border-slate-200 bg-white p-3 text-xs"
                         >
                           <p className="text-slate-800">{item.note}</p>
                           <p className="mt-1 text-[11px] text-slate-500">

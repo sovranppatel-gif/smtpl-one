@@ -271,7 +271,7 @@ export default function CatalogManagementPage({
     <div className="space-y-5">
       {/* KPI Overview Strip */}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-5">
-        <div className="rounded-2xl border border-[#e2d2ae] bg-white p-3.5">
+        <div className="rounded-md border border-[#e2d2ae] bg-white p-3.5">
           <p className="text-[11px] font-bold uppercase tracking-[0.08em] text-[#8c5e0f]">
             Total Services
           </p>
@@ -284,7 +284,7 @@ export default function CatalogManagementPage({
           </p>
         </div>
 
-        <div className="rounded-2xl border border-[#e2d2ae] bg-white p-3.5">
+        <div className="rounded-md border border-[#e2d2ae] bg-white p-3.5">
           <p className="text-[11px] font-bold uppercase tracking-[0.08em] text-[#8c5e0f]">
             Public Visibility
           </p>
@@ -296,7 +296,7 @@ export default function CatalogManagementPage({
           </p>
         </div>
 
-        <div className="rounded-2xl border border-[#e2d2ae] bg-white p-3.5">
+        <div className="rounded-md border border-[#e2d2ae] bg-white p-3.5">
           <p className="text-[11px] font-bold uppercase tracking-[0.08em] text-[#8c5e0f]">
             Subcategories
           </p>
@@ -308,7 +308,7 @@ export default function CatalogManagementPage({
           </p>
         </div>
 
-        <div className="rounded-2xl border border-[#e2d2ae] bg-white p-3.5">
+        <div className="rounded-md border border-[#e2d2ae] bg-white p-3.5">
           <p className="text-[11px] font-bold uppercase tracking-[0.08em] text-[#8c5e0f]">
             Skills & Tools
           </p>
@@ -320,7 +320,7 @@ export default function CatalogManagementPage({
           </p>
         </div>
 
-        <div className="rounded-2xl border border-[#e2d2ae] bg-white p-3.5 col-span-2 sm:col-span-1">
+        <div className="rounded-md border border-[#e2d2ae] bg-white p-3.5 col-span-2 sm:col-span-1">
           <p className="text-[11px] font-bold uppercase tracking-[0.08em] text-[#8c5e0f]">
             Freelancer Links
           </p>
@@ -334,13 +334,13 @@ export default function CatalogManagementPage({
       </div>
 
       {statsError ? (
-        <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-2.5 text-xs font-semibold text-amber-800">
+        <div className="rounded-md border border-amber-200 bg-amber-50 px-3 py-2.5 text-xs font-semibold text-amber-800">
           {statsError}
         </div>
       ) : null}
 
       {bannerMessage ? (
-        <div className="flex items-center justify-between gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-xs font-semibold text-emerald-800">
+        <div className="flex items-center justify-between gap-2 rounded-md border border-emerald-200 bg-emerald-50 px-3 py-2.5 text-xs font-semibold text-emerald-800">
           <span className="inline-flex items-center gap-1.5">
             <CheckCircle2 size={15} /> {bannerMessage}
           </span>
@@ -355,7 +355,7 @@ export default function CatalogManagementPage({
       ) : null}
 
       {/* Sub-navigation Tabs */}
-      <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-[#e2d2ae] bg-white p-2">
+      <div className="flex flex-wrap items-center gap-2 rounded-md border border-[#e2d2ae] bg-white p-2">
         {TABS.map((tab) => {
           const Icon = tab.icon;
           const active = activeTab === tab.id;
@@ -367,7 +367,7 @@ export default function CatalogManagementPage({
                 setActiveTab(tab.id);
                 onTabChange?.(tab.id);
               }}
-              className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition ${
+              className={`inline-flex items-center gap-2 rounded-md px-3 py-2 text-xs font-bold transition ${
                 active
                   ? "bg-[#092754] text-white shadow-sm"
                   : "text-[#092754] hover:bg-[#fff8e9]"
@@ -383,7 +383,7 @@ export default function CatalogManagementPage({
       {activeTab === "services" ? (
         <div className="space-y-4">
           {/* Toolbar */}
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#e2d2ae] bg-white p-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-[#e2d2ae] bg-white p-3">
             <div className="flex flex-1 flex-wrap items-center gap-2.5">
               <div className="relative min-w-[210px] flex-1">
                 <Search
@@ -398,7 +398,7 @@ export default function CatalogManagementPage({
                     setPage(1);
                   }}
                   placeholder="Search by service name, slug, or code..."
-                  className="h-10 w-full rounded-xl border border-[#e2d2ae] bg-[#fffdf8] pl-9 pr-3 text-sm text-[#092754] outline-none focus:border-[#092754]"
+                  className="h-10 w-full rounded-md border border-[#e2d2ae] bg-[#fffdf8] pl-9 pr-3 text-sm text-[#092754] outline-none focus:border-[#092754]"
                 />
               </div>
 
@@ -408,7 +408,7 @@ export default function CatalogManagementPage({
                   setStatusFilter(e.target.value);
                   setPage(1);
                 }}
-                className="h-10 rounded-xl border border-[#e2d2ae] bg-[#fffdf8] px-3 text-xs font-semibold text-[#092754]"
+                className="h-10 rounded-md border border-[#e2d2ae] bg-[#fffdf8] px-3 text-xs font-semibold text-[#092754]"
               >
                 <option value="active">Active Only</option>
                 <option value="inactive">Inactive</option>
@@ -423,7 +423,7 @@ export default function CatalogManagementPage({
                   setVisibilityFilter(e.target.value);
                   setPage(1);
                 }}
-                className="h-10 rounded-xl border border-[#e2d2ae] bg-[#fffdf8] px-3 text-xs font-semibold text-[#092754]"
+                className="h-10 rounded-md border border-[#e2d2ae] bg-[#fffdf8] px-3 text-xs font-semibold text-[#092754]"
               >
                 <option value="">All Visibility</option>
                 <option value="landing">Landing Visible</option>
@@ -436,7 +436,7 @@ export default function CatalogManagementPage({
                   setFeaturedFilter(e.target.value);
                   setPage(1);
                 }}
-                className="h-10 rounded-xl border border-[#e2d2ae] bg-[#fffdf8] px-3 text-xs font-semibold text-[#092754]"
+                className="h-10 rounded-md border border-[#e2d2ae] bg-[#fffdf8] px-3 text-xs font-semibold text-[#092754]"
               >
                 <option value="">Featured: All</option>
                 <option value="true">Featured Only</option>
@@ -451,7 +451,7 @@ export default function CatalogManagementPage({
                   setSortDir(sd);
                   setPage(1);
                 }}
-                className="h-10 rounded-xl border border-[#e2d2ae] bg-[#fffdf8] px-3 text-xs font-semibold text-[#092754]"
+                className="h-10 rounded-md border border-[#e2d2ae] bg-[#fffdf8] px-3 text-xs font-semibold text-[#092754]"
               >
                 <option value="displayOrder:asc">Order (Ascending)</option>
                 <option value="name:asc">Name (A-Z)</option>
@@ -464,14 +464,14 @@ export default function CatalogManagementPage({
               <button
                 type="button"
                 onClick={refreshAll}
-                className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-[#e2d2ae] bg-[#fff8e9] px-3 text-xs font-bold text-[#092754] hover:bg-[#f6ebd3]"
+                className="inline-flex h-10 items-center gap-1.5 rounded-md border border-[#e2d2ae] bg-[#fff8e9] px-3 text-xs font-bold text-[#092754] hover:bg-[#f6ebd3]"
               >
                 <RefreshCw size={14} /> Refresh
               </button>
               <button
                 type="button"
                 onClick={openCreateModal}
-                className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-[#092754] px-4 text-xs font-bold text-white shadow-sm hover:bg-[#0f3878]"
+                className="inline-flex h-10 items-center gap-1.5 rounded-md bg-[#092754] px-3 text-xs font-bold text-white shadow-sm hover:bg-[#0f3878]"
               >
                 <Plus size={15} /> Add Service
               </button>
@@ -479,48 +479,48 @@ export default function CatalogManagementPage({
           </div>
 
           {listError ? (
-            <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-2.5 text-xs font-semibold text-red-700">
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-red-200 bg-red-50 px-3 py-2.5 text-xs font-semibold text-red-700">
               <span>Failed to load service categories: {listError}</span>
               <button
                 type="button"
                 onClick={refreshAll}
-                className="rounded-lg border border-red-300 bg-white px-2.5 py-1 text-xs font-bold text-red-700 hover:bg-red-100"
+                className="rounded-md border border-red-300 bg-white px-2.5 py-1 text-xs font-bold text-red-700 hover:bg-red-100"
               >
                 Retry
               </button>
             </div>
           ) : null}
 
-          <div className="overflow-hidden rounded-2xl border border-[#e2d2ae] bg-white">
+          <div className="overflow-hidden rounded-md border border-[#e2d2ae] bg-white">
             <div className="overflow-x-auto">
               <table className="w-full min-w-[920px] text-left text-sm">
                 <thead className="border-b border-[#e2d2ae] bg-[#fff8e9] text-[11px] font-bold uppercase tracking-[0.08em] text-[#8c5e0f]">
                   <tr>
-                    <th className="px-4 py-3">Order</th>
-                    <th className="px-4 py-3">Service Category</th>
-                    <th className="px-4 py-3">Visibility</th>
-                    <th className="px-4 py-3">Subcategories / Skills</th>
-                    <th className="px-4 py-3">Freelancers</th>
-                    <th className="px-4 py-3">Status</th>
-                    <th className="px-4 py-3 text-right">Actions</th>
+                    <th className="px-3 py-3">Order</th>
+                    <th className="px-3 py-3">Service Category</th>
+                    <th className="px-3 py-3">Visibility</th>
+                    <th className="px-3 py-3">Subcategories / Skills</th>
+                    <th className="px-3 py-3">Freelancers</th>
+                    <th className="px-3 py-3">Status</th>
+                    <th className="px-3 py-3 text-right">Actions</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#ede1c6]">
                   {loadingList ? (
                     <tr>
-                      <td colSpan={7} className="px-4 py-10 text-center text-xs text-[#5c667d]">
+                      <td colSpan={7} className="px-3 py-10 text-center text-xs text-[#5c667d]">
                         Loading marketplace service catalog...
                       </td>
                     </tr>
                   ) : listError ? (
                     <tr>
-                      <td colSpan={7} className="px-4 py-10 text-center text-xs text-red-700">
+                      <td colSpan={7} className="px-3 py-10 text-center text-xs text-red-700">
                         Unable to retrieve service categories ({listError}).
                       </td>
                     </tr>
                   ) : categories.length === 0 ? (
                     <tr>
-                      <td colSpan={7} className="px-4 py-10 text-center text-xs text-[#5c667d]">
+                      <td colSpan={7} className="px-3 py-10 text-center text-xs text-[#5c667d]">
                         No service categories found for the selected filter.
                       </td>
                     </tr>
@@ -530,15 +530,15 @@ export default function CatalogManagementPage({
                       const archived = Boolean(row.archivedAt);
                       return (
                         <tr key={id} className="hover:bg-[#fffdf8]">
-                          <td className="px-4 py-3 text-xs font-extrabold text-[#8c5e0f]">
+                          <td className="px-3 py-3 text-xs font-extrabold text-[#8c5e0f]">
                             #{row.displayOrder}
                           </td>
-                          <td className="px-4 py-3">
+                          <td className="px-3 py-3">
                             <div className="flex items-center gap-3">
                               <img
                                 src={resolveServiceIcon(row, API_URL)}
                                 alt={row.name}
-                                className="h-10 w-10 shrink-0 rounded-xl border border-[#e2d2ae] bg-[#fff8e9] object-contain p-1"
+                                className="h-10 w-10 shrink-0 rounded-md border border-[#e2d2ae] bg-[#fff8e9] object-contain p-1"
                               />
                               <div className="min-w-0">
                                 <div className="flex items-center gap-1.5">
@@ -546,7 +546,7 @@ export default function CatalogManagementPage({
                                     {row.name}
                                   </p>
                                   {row.isFeatured ? (
-                                    <span className="inline-flex items-center gap-0.5 rounded-full bg-[#fff8e9] px-2 py-0.5 text-[10px] font-bold text-[#8c5e0f] ring-1 ring-[#e2d2ae]">
+                                    <span className="inline-flex items-center gap-0.5 rounded-md bg-[#fff8e9] px-2 py-0.5 text-[10px] font-bold text-[#8c5e0f] ring-1 ring-[#e2d2ae]">
                                       <Sparkles size={10} /> Featured
                                     </span>
                                   ) : null}
@@ -557,10 +557,10 @@ export default function CatalogManagementPage({
                               </div>
                             </div>
                           </td>
-                          <td className="px-4 py-3 text-[11px]">
+                          <td className="px-3 py-3 text-[11px]">
                             <div className="flex flex-wrap gap-1">
                               <span
-                                className={`rounded-full px-2 py-0.5 font-semibold ${
+                                className={`rounded-md px-2 py-0.5 font-semibold ${
                                   row.showOnLandingPage
                                     ? "bg-[#092754]/10 text-[#092754]"
                                     : "bg-slate-100 text-slate-500"
@@ -569,7 +569,7 @@ export default function CatalogManagementPage({
                                 {row.showOnLandingPage ? "Landing ON" : "Landing OFF"}
                               </span>
                               <span
-                                className={`rounded-full px-2 py-0.5 font-semibold ${
+                                className={`rounded-md px-2 py-0.5 font-semibold ${
                                   row.showInNavigation
                                     ? "bg-[#fff8e9] text-[#8c5e0f] ring-1 ring-[#e2d2ae]"
                                     : "bg-slate-100 text-slate-500"
@@ -579,15 +579,15 @@ export default function CatalogManagementPage({
                               </span>
                             </div>
                           </td>
-                          <td className="px-4 py-3 text-xs font-semibold text-[#092754]">
+                          <td className="px-3 py-3 text-xs font-semibold text-[#092754]">
                             {row.subcategoryCount ?? 0} sub · {row.skillCount ?? 0} skills
                           </td>
-                          <td className="px-4 py-3 text-xs font-semibold text-[#455168]">
+                          <td className="px-3 py-3 text-xs font-semibold text-[#455168]">
                             {row.associatedFreelancersCount ?? 0} linked
                           </td>
-                          <td className="px-4 py-3">
+                          <td className="px-3 py-3">
                             <span
-                              className={`inline-flex rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
+                              className={`inline-flex rounded-md px-2.5 py-0.5 text-[11px] font-bold ${
                                 archived
                                   ? "bg-slate-100 text-slate-600"
                                   : row.isActive
@@ -602,12 +602,12 @@ export default function CatalogManagementPage({
                                   : "Inactive"}
                             </span>
                           </td>
-                          <td className="px-4 py-3">
+                          <td className="px-3 py-3">
                             <div className="flex items-center justify-end gap-1.5">
                               <button
                                 type="button"
                                 onClick={() => openViewOrEditModal(row, "view")}
-                                className="inline-flex items-center gap-1 rounded-lg border border-[#e2d2ae] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#092754] hover:bg-[#fff8e9]"
+                                className="inline-flex items-center gap-1 rounded-md border border-[#e2d2ae] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#092754] hover:bg-[#fff8e9]"
                                 title="View details"
                               >
                                 <Eye size={13} /> View
@@ -615,7 +615,7 @@ export default function CatalogManagementPage({
                               <button
                                 type="button"
                                 onClick={() => openViewOrEditModal(row, "edit")}
-                                className="inline-flex items-center gap-1 rounded-lg border border-[#e2d2ae] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#092754] hover:bg-[#fff8e9]"
+                                className="inline-flex items-center gap-1 rounded-md border border-[#e2d2ae] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#092754] hover:bg-[#fff8e9]"
                               >
                                 <Edit3 size={13} /> Edit
                               </button>
@@ -630,7 +630,7 @@ export default function CatalogManagementPage({
                                         nextActive: !row.isActive,
                                       })
                                     }
-                                    className="inline-flex items-center gap-1 rounded-lg border border-[#e2d2ae] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#092754] hover:bg-[#fff8e9]"
+                                    className="inline-flex items-center gap-1 rounded-md border border-[#e2d2ae] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#092754] hover:bg-[#fff8e9]"
                                   >
                                     {row.isActive ? (
                                       <>
@@ -647,7 +647,7 @@ export default function CatalogManagementPage({
                                     onClick={() =>
                                       setConfirmAction({ type: "archive", row })
                                     }
-                                    className="inline-flex items-center gap-1 rounded-lg border border-red-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-red-700 hover:bg-red-50"
+                                    className="inline-flex items-center gap-1 rounded-md border border-red-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-red-700 hover:bg-red-50"
                                   >
                                     <Archive size={13} /> Archive
                                   </button>
@@ -658,7 +658,7 @@ export default function CatalogManagementPage({
                                   onClick={() =>
                                     setConfirmAction({ type: "restore", row })
                                   }
-                                  className="inline-flex items-center gap-1 rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1.5 text-xs font-semibold text-emerald-800 hover:bg-emerald-100"
+                                  className="inline-flex items-center gap-1 rounded-md border border-emerald-200 bg-emerald-50 px-2.5 py-1.5 text-xs font-semibold text-emerald-800 hover:bg-emerald-100"
                                 >
                                   <RotateCcw size={13} /> Restore
                                 </button>
@@ -673,7 +673,7 @@ export default function CatalogManagementPage({
               </table>
             </div>
 
-            <div className="flex items-center justify-between border-t border-[#ede1c6] bg-[#fffdf8] px-4 py-2.5 text-xs text-[#455168]">
+            <div className="flex items-center justify-between border-t border-[#ede1c6] bg-[#fffdf8] px-3 py-2.5 text-xs text-[#455168]">
               <span>
                 Page {page} of {totalPages} ({totalCategories} categories)
               </span>
@@ -682,7 +682,7 @@ export default function CatalogManagementPage({
                   type="button"
                   disabled={page <= 1}
                   onClick={() => setPage((p) => Math.max(1, p - 1))}
-                  className="rounded-lg border border-[#e2d2ae] bg-white px-3 py-1 font-semibold text-[#092754] disabled:opacity-40"
+                  className="rounded-md border border-[#e2d2ae] bg-white px-3 py-1 font-semibold text-[#092754] disabled:opacity-40"
                 >
                   Previous
                 </button>
@@ -690,7 +690,7 @@ export default function CatalogManagementPage({
                   type="button"
                   disabled={page >= totalPages}
                   onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-                  className="rounded-lg border border-[#e2d2ae] bg-white px-3 py-1 font-semibold text-[#092754] disabled:opacity-40"
+                  className="rounded-md border border-[#e2d2ae] bg-white px-3 py-1 font-semibold text-[#092754] disabled:opacity-40"
                 >
                   Next
                 </button>
@@ -709,7 +709,7 @@ export default function CatalogManagementPage({
       ) : null}
 
       {activeTab === "order" ? (
-        <div className="space-y-4 rounded-2xl border border-[#e2d2ae] bg-white p-5">
+        <div className="space-y-4 rounded-md border border-[#e2d2ae] bg-white p-3">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#ede1c6] pb-3">
             <div>
               <h3 className="text-base font-extrabold text-[#092754]">
@@ -727,7 +727,7 @@ export default function CatalogManagementPage({
                   setOrderList(allCategories);
                   setOrderDirty(false);
                 }}
-                className="rounded-xl border border-[#e2d2ae] bg-[#fff8e9] px-3.5 py-2 text-xs font-bold text-[#092754] disabled:opacity-45"
+                className="rounded-md border border-[#e2d2ae] bg-[#fff8e9] px-3.5 py-2 text-xs font-bold text-[#092754] disabled:opacity-45"
               >
                 Reset
               </button>
@@ -735,7 +735,7 @@ export default function CatalogManagementPage({
                 type="button"
                 disabled={!orderDirty || savingOrder}
                 onClick={handleSaveOrder}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-[#092754] px-4 py-2 text-xs font-bold text-white shadow-sm disabled:opacity-45"
+                className="inline-flex items-center gap-1.5 rounded-md bg-[#092754] px-3 py-2 text-xs font-bold text-white shadow-sm disabled:opacity-45"
               >
                 <Save size={14} /> {savingOrder ? "Saving..." : "Save Order"}
               </button>
@@ -744,7 +744,7 @@ export default function CatalogManagementPage({
 
           <div className="space-y-2">
             {orderList.length === 0 ? (
-              <p className="py-8 text-center text-xs text-[#5c667d]">
+              <p className="py-5 text-center text-xs text-[#5c667d]">
                 No service categories available to reorder.
               </p>
             ) : (
@@ -762,7 +762,7 @@ export default function CatalogManagementPage({
                         setDragIndex(null);
                       }
                     }}
-                    className={`flex items-center justify-between gap-3 rounded-xl border px-3.5 py-2.5 transition ${
+                    className={`flex items-center justify-between gap-3 rounded-md border px-3.5 py-2.5 transition ${
                       dragIndex === idx
                         ? "border-[#092754] bg-[#fff8e9]"
                         : "border-[#ede1c6] bg-[#fffdf8] hover:border-[#c28b22]"
@@ -773,13 +773,13 @@ export default function CatalogManagementPage({
                         size={16}
                         className="shrink-0 cursor-grab text-[#8c5e0f]"
                       />
-                      <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#092754] text-xs font-extrabold text-white">
+                      <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-[#092754] text-xs font-extrabold text-white">
                         {idx + 1}
                       </span>
                       <img
                         src={resolveServiceIcon(cat, API_URL)}
                         alt={cat.name}
-                        className="h-8 w-8 shrink-0 rounded-lg bg-white object-contain p-0.5 ring-1 ring-[#e2d2ae]"
+                        className="h-8 w-8 shrink-0 rounded-md bg-white object-contain p-0.5 ring-1 ring-[#e2d2ae]"
                       />
                       <div className="min-w-0">
                         <p className="truncate text-sm font-bold text-[#092754]">
@@ -797,7 +797,7 @@ export default function CatalogManagementPage({
                         type="button"
                         disabled={idx === 0}
                         onClick={() => moveOrderRow(idx, idx - 1)}
-                        className="rounded-lg border border-[#e2d2ae] bg-white p-1.5 text-[#092754] hover:bg-[#fff8e9] disabled:opacity-35"
+                        className="rounded-md border border-[#e2d2ae] bg-white p-1.5 text-[#092754] hover:bg-[#fff8e9] disabled:opacity-35"
                         title="Move up"
                       >
                         <ArrowUp size={14} />
@@ -806,7 +806,7 @@ export default function CatalogManagementPage({
                         type="button"
                         disabled={idx === orderList.length - 1}
                         onClick={() => moveOrderRow(idx, idx + 1)}
-                        className="rounded-lg border border-[#e2d2ae] bg-white p-1.5 text-[#092754] hover:bg-[#fff8e9] disabled:opacity-35"
+                        className="rounded-md border border-[#e2d2ae] bg-white p-1.5 text-[#092754] hover:bg-[#fff8e9] disabled:opacity-35"
                         title="Move down"
                       >
                         <ArrowDown size={14} />
@@ -834,11 +834,11 @@ export default function CatalogManagementPage({
 
       {confirmAction ? (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#092754]/55 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#092754]/55 p-3"
           onClick={() => setConfirmAction(null)}
         >
           <div
-            className="w-full max-w-md rounded-2xl border border-[#e2d2ae] bg-white p-5 shadow-2xl"
+            className="w-full max-w-md rounded-md border border-[#e2d2ae] bg-white p-3 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <h4 className="text-base font-extrabold text-[#092754]">
@@ -863,7 +863,7 @@ export default function CatalogManagementPage({
               <button
                 type="button"
                 onClick={() => setConfirmAction(null)}
-                className="rounded-xl border border-[#e2d2ae] bg-[#fff8e9] px-4 py-2 text-xs font-bold text-[#092754]"
+                className="rounded-md border border-[#e2d2ae] bg-[#fff8e9] px-3 py-2 text-xs font-bold text-[#092754]"
               >
                 Cancel
               </button>
@@ -871,7 +871,7 @@ export default function CatalogManagementPage({
                 type="button"
                 disabled={actionBusy}
                 onClick={executeConfirmAction}
-                className="rounded-xl bg-[#092754] px-4 py-2 text-xs font-bold text-white disabled:opacity-50"
+                className="rounded-md bg-[#092754] px-3 py-2 text-xs font-bold text-white disabled:opacity-50"
               >
                 {actionBusy ? "Processing..." : "Confirm"}
               </button>

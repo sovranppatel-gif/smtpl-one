@@ -3,8 +3,6 @@ import {
   AlertCircle,
   ArrowRight,
   CheckCircle2,
-  ClipboardCheck,
-  FileText,
   Loader2,
   X,
 } from "lucide-react";
@@ -13,12 +11,7 @@ import {
   SERVICES_CATALOG,
   findServiceBySlugOrName,
 } from "../../data/servicesCatalog.js";
-import { resolveServiceIcon } from "../../data/serviceIcons.js";
-import { API_URL } from "../../utils/api.js";
-import {
-  fetchPublicCategories,
-  fetchPublicCategoryBySlug,
-} from "../../utils/marketplaceApi.js";
+import { fetchPublicCategories } from "../../utils/marketplaceApi.js";
 import { submitServiceEnquiry } from "../../utils/serviceEnquiryStorage.js";
 
 function useAccessibleDialog(isOpen, onClose) {
@@ -76,182 +69,6 @@ function useAccessibleDialog(isOpen, onClose) {
   }, [isOpen, onClose]);
 
   return dialogRef;
-}
-
-export function ServiceDetailModal({ service, onClose, onRequestQuote }) {
-  const titleId = useId();
-  const dialogRef = useAccessibleDialog(Boolean(service), onClose);
-  const [detailedService, setDetailedService] = useState(service);
-
-  useEffect(() => {
-    setDetailedService(service || null);
-    if (!service?.slug) return;
-    let active = true;
-    fetchPublicCategoryBySlug(service.slug)
-      .then((res) => {
-        if (active && res?.category) {
-          setDetailedService((prev) =>
-            prev && prev.slug === service.slug ? res.category : prev
-          );
-        }
-      })
-      .catch(() => {
-        // Retain passed category snapshot if detail endpoint is unavailable.
-      });
-    return () => {
-      active = false;
-    };
-  }, [service]);
-
-  const activeDetail = detailedService || service;
-  if (!activeDetail) return null;
-
-  const iconSrc = activeDetail.image || resolveServiceIcon(activeDetail, API_URL);
-  const deliverablesList = Array.isArray(activeDetail.deliverables)
-    ? activeDetail.deliverables
-    : [];
-  const requirementsList = Array.isArray(activeDetail.clientRequirements)
-    ? activeDetail.clientRequirements
-    : Array.isArray(activeDetail.scopeOfWork)
-      ? activeDetail.scopeOfWork
-      : [];
-  const subcategoriesList = Array.isArray(activeDetail.subcategories)
-    ? activeDetail.subcategories
-    : [];
-
-  return (
-    <div
-      className="cc-modal-backdrop"
-      role="presentation"
-      onMouseDown={(event) => {
-        if (event.target === event.currentTarget) onClose();
-      }}
-    >
-      <div
-        ref={dialogRef}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby={titleId}
-        tabIndex={-1}
-        className="cc-modal-panel cc-detail-modal"
-      >
-        <div className="cc-modal-header">
-          <div className="cc-modal-title-group">
-            <span className="cc-modal-service-icon">
-              <img
-                src={iconSrc}
-                alt=""
-                aria-hidden="true"
-                width={38}
-                height={38}
-              />
-            </span>
-            <div>
-              <span className="cc-section-kicker">Service Details</span>
-              <h2 id={titleId} className="cc-modal-title">
-                {activeDetail.name}
-              </h2>
-            </div>
-          </div>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label={`Close ${activeDetail.name} details`}
-            className="cc-modal-close"
-          >
-            <X size={20} aria-hidden="true" />
-          </button>
-        </div>
-
-        <div className="cc-modal-body">
-          <div className="cc-detail-overview">
-            <h3>Service Overview</h3>
-            <p>
-              {activeDetail.overview ||
-                activeDetail.fullDescription ||
-                activeDetail.shortDescription ||
-                activeDetail.description}
-            </p>
-          </div>
-
-          {subcategoriesList.length > 0 ? (
-            <div className="cc-detail-subcategories">
-              <h4>Specializations & Subcategories</h4>
-              <div className="cc-detail-chips">
-                {subcategoriesList.map((sub) => (
-                  <span key={sub.id || sub.slug} className="cc-detail-chip">
-                    {sub.name}
-                  </span>
-                ))}
-              </div>
-            </div>
-          ) : null}
-
-          <div className="cc-detail-columns">
-            <section className="cc-detail-box" aria-label="Example deliverables">
-              <h4>
-                <ClipboardCheck size={17} aria-hidden="true" />
-                Example Deliverables
-              </h4>
-              {deliverablesList.length > 0 ? (
-                <ul>
-                  {deliverablesList.map((item) => (
-                    <li key={item}>
-                      <CheckCircle2 size={15} aria-hidden="true" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              ) : (
-                <p className="cc-detail-empty">
-                  Tailored deliverables aligned during project scoping.
-                </p>
-              )}
-            </section>
-
-            <section className="cc-detail-box" aria-label="Information needed from client">
-              <h4>
-                <FileText size={17} aria-hidden="true" />
-                What Helps Us Scope Your Project
-              </h4>
-              {requirementsList.length > 0 ? (
-                <ul>
-                  {requirementsList.map((item) => (
-                    <li key={item}>
-                      <CheckCircle2 size={15} aria-hidden="true" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              ) : (
-                <p className="cc-detail-empty">
-                  Share your project goals, timeline, and target audience.
-                </p>
-              )}
-            </section>
-          </div>
-
-          <p className="cc-detail-note">
-            Scope, deliverables, and pricing are finalized based on your specific
-            project requirements after our team reviews your brief.
-          </p>
-        </div>
-
-        <div className="cc-modal-footer">
-          <button type="button" onClick={onClose} className="cc-btn cc-btn-outline">
-            Back to Services
-          </button>
-          <button
-            type="button"
-            onClick={() => onRequestQuote(activeDetail)}
-            className="cc-btn cc-btn-gold"
-          >
-            Request Quote <ArrowRight size={16} aria-hidden="true" />
-          </button>
-        </div>
-      </div>
-    </div>
-  );
 }
 
 const initialFormState = (service, fallbackSlug = "") => ({
@@ -360,6 +177,9 @@ export function ServiceEnquiryModal({
     findServiceBySlugOrName(form.serviceSlug) ||
     availableCategories[0] ||
     null;
+
+  // Categories may still be loading; avoid crashing until one is available.
+  if (!activeService) return null;
 
   const handleField = (name) => (event) => {
     const value =

@@ -59,7 +59,7 @@ function DynamicListField({
   };
 
   return (
-    <div className="rounded-xl border border-[#e2d2ae] bg-[#fffdf8] p-3.5">
+    <div className="rounded-md border border-[#e2d2ae] bg-[#fffdf8] p-3.5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <p className="text-xs font-bold uppercase tracking-[0.08em] text-[#092754]">
@@ -67,7 +67,7 @@ function DynamicListField({
           </p>
           {hint ? <p className="text-[11px] text-[#5c667d]">{hint}</p> : null}
         </div>
-        <span className="rounded-full bg-[#fff8e9] px-2 py-0.5 text-[11px] font-semibold text-[#8c5e0f]">
+        <span className="rounded-md bg-[#fff8e9] px-2 py-0.5 text-[11px] font-semibold text-[#8c5e0f]">
           {items.length}/{maxItems}
         </span>
       </div>
@@ -84,13 +84,13 @@ function DynamicListField({
             }
           }}
           placeholder={placeholder}
-          className="h-9 flex-1 rounded-lg border border-[#e2d2ae] bg-white px-3 text-xs text-[#092754] outline-none focus:border-[#092754]"
+          className="h-9 flex-1 rounded-md border border-[#e2d2ae] bg-white px-3 text-xs text-[#092754] outline-none focus:border-[#092754]"
         />
         <button
           type="button"
           onClick={handleAdd}
           disabled={!draft.trim() || items.length >= maxItems}
-          className="inline-flex h-9 items-center gap-1 rounded-lg bg-[#092754] px-3 text-xs font-semibold text-white transition hover:bg-[#0f3878] disabled:opacity-45"
+          className="inline-flex h-9 items-center gap-1 rounded-md bg-[#092754] px-3 text-xs font-semibold text-white transition hover:bg-[#0f3878] disabled:opacity-45"
         >
           <Plus size={14} /> Add
         </button>
@@ -101,7 +101,7 @@ function DynamicListField({
           {items.map((item, idx) => (
             <li
               key={`${idx}-${item}`}
-              className="flex items-center gap-2 rounded-lg border border-[#ede1c6] bg-white px-2.5 py-1.5 text-xs text-[#111d36]"
+              className="flex items-center gap-2 rounded-md border border-[#ede1c6] bg-white px-2.5 py-1.5 text-xs text-[#111d36]"
             >
               <span className="w-5 text-[11px] font-bold text-[#8c5e0f]">
                 {idx + 1}.
@@ -300,14 +300,14 @@ export default function ServiceCategoryFormModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#092754]/55 p-3 sm:p-5"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#092754]/55 p-3 sm:p-3"
       onClick={onClose}
     >
       <div
-        className="flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-[#e2d2ae] bg-[#fff8e9] shadow-2xl"
+        className="flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-md border border-[#e2d2ae] bg-[#fff8e9] shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between border-b border-[#e2d2ae] bg-[#092754] px-5 py-4 text-white">
+        <div className="flex items-center justify-between border-b border-[#e2d2ae] bg-[#092754] px-3 py-3 text-white">
           <div>
             <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#ffd47a]">
               Marketplace Service Catalog
@@ -323,7 +323,7 @@ export default function ServiceCategoryFormModal({
           <button
             type="button"
             onClick={onClose}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/20 bg-white/10 text-white hover:bg-white/20"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-white/20 bg-white/10 text-white hover:bg-white/20"
             aria-label="Close modal"
           >
             <X size={18} />
@@ -331,14 +331,14 @@ export default function ServiceCategoryFormModal({
         </div>
 
         {isView && category ? (
-          <div className="min-h-0 flex-1 space-y-4 overflow-y-auto p-5">
+          <div className="min-h-0 flex-1 space-y-4 overflow-y-auto p-3">
             <div className="grid gap-4 md:grid-cols-[1.2fr_0.8fr]">
-              <div className="rounded-xl border border-[#e2d2ae] bg-white p-4">
+              <div className="rounded-md border border-[#e2d2ae] bg-white p-3">
                 <div className="flex items-center gap-3">
                   <img
                     src={resolveServiceIcon(category, API_URL)}
                     alt={category.name}
-                    className="h-14 w-14 rounded-xl border border-[#e2d2ae] bg-[#fff8e9] object-contain p-1.5"
+                    className="h-14 w-14 rounded-md border border-[#e2d2ae] bg-[#fff8e9] object-contain p-1.5"
                   />
                   <div>
                     <h4 className="text-lg font-extrabold text-[#092754]">
@@ -364,12 +364,12 @@ export default function ServiceCategoryFormModal({
                 </p>
               </div>
 
-              <div className="space-y-3 rounded-xl border border-[#e2d2ae] bg-white p-4 text-xs">
+              <div className="space-y-3 rounded-md border border-[#e2d2ae] bg-white p-3 text-xs">
                 <p className="font-bold uppercase tracking-[0.08em] text-[#092754]">
                   Visibility & Governance
                 </p>
                 <div className="grid grid-cols-2 gap-2">
-                  <div className="rounded-lg bg-[#fff8e9] p-2.5">
+                  <div className="rounded-md bg-[#fff8e9] p-2.5">
                     <span className="text-[#5c667d]">Status</span>
                     <p className="mt-0.5 font-bold text-[#092754]">
                       {category.archivedAt
@@ -379,38 +379,38 @@ export default function ServiceCategoryFormModal({
                           : "Inactive"}
                     </p>
                   </div>
-                  <div className="rounded-lg bg-[#fff8e9] p-2.5">
+                  <div className="rounded-md bg-[#fff8e9] p-2.5">
                     <span className="text-[#5c667d]">Display Order</span>
                     <p className="mt-0.5 font-bold text-[#092754]">
                       #{category.displayOrder}
                     </p>
                   </div>
-                  <div className="rounded-lg bg-[#fff8e9] p-2.5">
+                  <div className="rounded-md bg-[#fff8e9] p-2.5">
                     <span className="text-[#5c667d]">Landing Grid</span>
                     <p className="mt-0.5 font-bold text-[#092754]">
                       {category.showOnLandingPage ? "Visible" : "Hidden"}
                     </p>
                   </div>
-                  <div className="rounded-lg bg-[#fff8e9] p-2.5">
+                  <div className="rounded-md bg-[#fff8e9] p-2.5">
                     <span className="text-[#5c667d]">Navigation</span>
                     <p className="mt-0.5 font-bold text-[#092754]">
                       {category.showInNavigation ? "Visible" : "Hidden"}
                     </p>
                   </div>
-                  <div className="rounded-lg bg-[#fff8e9] p-2.5">
+                  <div className="rounded-md bg-[#fff8e9] p-2.5">
                     <span className="text-[#5c667d]">Subcategories</span>
                     <p className="mt-0.5 font-bold text-[#092754]">
                       {category.subcategoryCount ?? 0}
                     </p>
                   </div>
-                  <div className="rounded-lg bg-[#fff8e9] p-2.5">
+                  <div className="rounded-md bg-[#fff8e9] p-2.5">
                     <span className="text-[#5c667d]">Skills</span>
                     <p className="mt-0.5 font-bold text-[#092754]">
                       {category.skillCount ?? 0}
                     </p>
                   </div>
                 </div>
-                <div className="rounded-lg border border-[#ede1c6] bg-[#fffdf8] p-2.5">
+                <div className="rounded-md border border-[#ede1c6] bg-[#fffdf8] p-2.5">
                   <span className="text-[#5c667d]">Associated Freelancers</span>
                   <p className="mt-0.5 text-sm font-extrabold text-[#092754]">
                     {category.associatedFreelancersCount ?? 0} freelancer listing(s)
@@ -427,13 +427,13 @@ export default function ServiceCategoryFormModal({
               ].map(([heading, list]) => (
                 <div
                   key={heading}
-                  className="rounded-xl border border-[#e2d2ae] bg-white p-3.5"
+                  className="rounded-md border border-[#e2d2ae] bg-white p-3.5"
                 >
                   <p className="text-xs font-bold uppercase tracking-[0.08em] text-[#092754]">
                     {heading}
                   </p>
                   {Array.isArray(list) && list.length > 0 ? (
-                    <ul className="mt-2 list-disc space-y-1 pl-4 text-xs text-[#455168]">
+                    <ul className="mt-2 list-disc space-y-1 pl-3 text-xs text-[#455168]">
                       {list.map((entry, idx) => (
                         <li key={idx}>{entry}</li>
                       ))}
@@ -450,16 +450,16 @@ export default function ServiceCategoryFormModal({
         ) : (
           <form
             onSubmit={handleSubmit}
-            className="min-h-0 flex-1 space-y-4 overflow-y-auto p-5"
+            className="min-h-0 flex-1 space-y-4 overflow-y-auto p-3"
           >
             {localError || error ? (
-              <div className="rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs font-semibold text-red-700">
+              <div className="rounded-md border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs font-semibold text-red-700">
                 {localError || error}
               </div>
             ) : null}
 
             <div className="grid gap-4 lg:grid-cols-[1.35fr_0.65fr]">
-              <div className="space-y-3 rounded-xl border border-[#e2d2ae] bg-white p-4">
+              <div className="space-y-3 rounded-md border border-[#e2d2ae] bg-white p-3">
                 <div className="grid gap-3 sm:grid-cols-2">
                   <label className="block sm:col-span-2">
                     <span className="text-xs font-bold text-[#092754]">
@@ -472,7 +472,7 @@ export default function ServiceCategoryFormModal({
                       value={name}
                       onChange={(e) => handleNameChange(e.target.value)}
                       placeholder="e.g. Video Editing"
-                      className="mt-1 h-10 w-full rounded-xl border border-[#e2d2ae] bg-[#fffdf8] px-3 text-sm text-[#092754] outline-none focus:border-[#092754]"
+                      className="mt-1 h-10 w-full rounded-md border border-[#e2d2ae] bg-[#fffdf8] px-3 text-sm text-[#092754] outline-none focus:border-[#092754]"
                     />
                   </label>
 
@@ -491,7 +491,7 @@ export default function ServiceCategoryFormModal({
                         setSlug(toSlugDraft(e.target.value));
                       }}
                       placeholder="video-editing"
-                      className="mt-1 h-10 w-full rounded-xl border border-[#e2d2ae] bg-[#fffdf8] px-3 text-xs font-mono text-[#092754] outline-none focus:border-[#092754] disabled:bg-slate-100 disabled:text-slate-500"
+                      className="mt-1 h-10 w-full rounded-md border border-[#e2d2ae] bg-[#fffdf8] px-3 text-xs font-mono text-[#092754] outline-none focus:border-[#092754] disabled:bg-slate-100 disabled:text-slate-500"
                     />
                     {isEdit ? (
                       <span className="mt-1 block text-[10px] text-[#5c667d]">
@@ -515,7 +515,7 @@ export default function ServiceCategoryFormModal({
                         setCode(toCodeDraft(e.target.value));
                       }}
                       placeholder="VIDEO_EDITING"
-                      className="mt-1 h-10 w-full rounded-xl border border-[#e2d2ae] bg-[#fffdf8] px-3 text-xs font-mono text-[#092754] outline-none focus:border-[#092754] disabled:bg-slate-100 disabled:text-slate-500"
+                      className="mt-1 h-10 w-full rounded-md border border-[#e2d2ae] bg-[#fffdf8] px-3 text-xs font-mono text-[#092754] outline-none focus:border-[#092754] disabled:bg-slate-100 disabled:text-slate-500"
                     />
                   </label>
                 </div>
@@ -531,7 +531,7 @@ export default function ServiceCategoryFormModal({
                     value={shortDescription}
                     onChange={(e) => setShortDescription(e.target.value)}
                     placeholder="Concise client-friendly description shown inside the service card."
-                    className="mt-1 w-full rounded-xl border border-[#e2d2ae] bg-[#fffdf8] p-3 text-sm text-[#092754] outline-none focus:border-[#092754]"
+                    className="mt-1 w-full rounded-md border border-[#e2d2ae] bg-[#fffdf8] p-3 text-sm text-[#092754] outline-none focus:border-[#092754]"
                   />
                 </label>
 
@@ -545,19 +545,19 @@ export default function ServiceCategoryFormModal({
                     value={fullDescription}
                     onChange={(e) => setFullDescription(e.target.value)}
                     placeholder="Detailed explanation of what clients receive under this managed service category."
-                    className="mt-1 w-full rounded-xl border border-[#e2d2ae] bg-[#fffdf8] p-3 text-sm text-[#092754] outline-none focus:border-[#092754]"
+                    className="mt-1 w-full rounded-md border border-[#e2d2ae] bg-[#fffdf8] p-3 text-sm text-[#092754] outline-none focus:border-[#092754]"
                   />
                 </label>
               </div>
 
               {/* Card Live Preview + Visibility */}
               <div className="space-y-3">
-                <div className="rounded-xl border border-[#e2d2ae] bg-white p-3.5">
+                <div className="rounded-md border border-[#e2d2ae] bg-white p-3.5">
                   <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.08em] text-[#8c5e0f]">
                     <Eye size={13} /> Landing Card Preview
                   </p>
-                  <div className="mt-2.5 flex flex-col items-center rounded-2xl border border-[#e2d2ae] bg-[#fff8e9] p-4 text-center shadow-sm">
-                    <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-white p-2 shadow-sm ring-1 ring-[#e2d2ae]">
+                  <div className="mt-2.5 flex flex-col items-center rounded-md border border-[#e2d2ae] bg-[#fff8e9] p-3 text-center shadow-sm">
+                    <div className="flex h-16 w-16 items-center justify-center rounded-md bg-white p-2 shadow-sm ring-1 ring-[#e2d2ae]">
                       <img
                         src={previewImage}
                         alt={name || "Service preview"}
@@ -572,17 +572,17 @@ export default function ServiceCategoryFormModal({
                         "Short description preview appears here."}
                     </p>
                     <div className="mt-3 grid w-full grid-cols-2 gap-1.5">
-                      <span className="rounded-lg border border-[#092754]/20 bg-white py-1.5 text-[10px] font-bold text-[#092754]">
+                      <span className="rounded-md border border-[#092754]/20 bg-white py-1.5 text-[10px] font-bold text-[#092754]">
                         View Details
                       </span>
-                      <span className="rounded-lg bg-[#092754] py-1.5 text-[10px] font-bold text-white">
+                      <span className="rounded-md bg-[#092754] py-1.5 text-[10px] font-bold text-white">
                         Get Quote
                       </span>
                     </div>
                   </div>
                 </div>
 
-                <div className="space-y-2 rounded-xl border border-[#e2d2ae] bg-white p-3.5 text-xs">
+                <div className="space-y-2 rounded-md border border-[#e2d2ae] bg-white p-3.5 text-xs">
                   <label className="block">
                     <span className="font-bold text-[#092754]">Display Order</span>
                     <input
@@ -591,11 +591,11 @@ export default function ServiceCategoryFormModal({
                       max={9999}
                       value={displayOrder}
                       onChange={(e) => setDisplayOrder(e.target.value)}
-                      className="mt-1 h-9 w-full rounded-lg border border-[#e2d2ae] bg-[#fffdf8] px-3 text-xs font-semibold text-[#092754]"
+                      className="mt-1 h-9 w-full rounded-md border border-[#e2d2ae] bg-[#fffdf8] px-3 text-xs font-semibold text-[#092754]"
                     />
                   </label>
 
-                  <label className="flex items-center justify-between gap-2 rounded-lg bg-[#fffdf8] px-2.5 py-2">
+                  <label className="flex items-center justify-between gap-2 rounded-md bg-[#fffdf8] px-2.5 py-2">
                     <span className="font-semibold text-[#092754]">Active Status</span>
                     <input
                       type="checkbox"
@@ -605,7 +605,7 @@ export default function ServiceCategoryFormModal({
                     />
                   </label>
 
-                  <label className="flex items-center justify-between gap-2 rounded-lg bg-[#fffdf8] px-2.5 py-2">
+                  <label className="flex items-center justify-between gap-2 rounded-md bg-[#fffdf8] px-2.5 py-2">
                     <span className="font-semibold text-[#092754]">
                       Show on Landing Page
                     </span>
@@ -617,7 +617,7 @@ export default function ServiceCategoryFormModal({
                     />
                   </label>
 
-                  <label className="flex items-center justify-between gap-2 rounded-lg bg-[#fffdf8] px-2.5 py-2">
+                  <label className="flex items-center justify-between gap-2 rounded-md bg-[#fffdf8] px-2.5 py-2">
                     <span className="font-semibold text-[#092754]">
                       Show in Header Navigation
                     </span>
@@ -629,7 +629,7 @@ export default function ServiceCategoryFormModal({
                     />
                   </label>
 
-                  <label className="flex items-center justify-between gap-2 rounded-lg bg-[#fffdf8] px-2.5 py-2">
+                  <label className="flex items-center justify-between gap-2 rounded-md bg-[#fffdf8] px-2.5 py-2">
                     <span className="inline-flex items-center gap-1 font-semibold text-[#8c5e0f]">
                       <Sparkles size={13} /> Featured Service
                     </span>
@@ -645,7 +645,7 @@ export default function ServiceCategoryFormModal({
             </div>
 
             {/* Controlled Icon Registry */}
-            <div className="rounded-xl border border-[#e2d2ae] bg-white p-4">
+            <div className="rounded-md border border-[#e2d2ae] bg-white p-3">
               <p className="text-xs font-bold uppercase tracking-[0.08em] text-[#092754]">
                 Approved Brand Icon Selector
               </p>
@@ -660,7 +660,7 @@ export default function ServiceCategoryFormModal({
                       key={opt.key}
                       type="button"
                       onClick={() => setIconKey(opt.key)}
-                      className={`flex items-center gap-2 rounded-xl border px-2 py-2 text-left text-[11px] font-semibold transition ${
+                      className={`flex items-center gap-2 rounded-md border px-2 py-2 text-left text-[11px] font-semibold transition ${
                         selected
                           ? "border-[#092754] bg-[#092754] text-white shadow-sm"
                           : "border-[#e2d2ae] bg-[#fffdf8] text-[#092754] hover:border-[#c28b22]"
@@ -669,7 +669,7 @@ export default function ServiceCategoryFormModal({
                       <img
                         src={opt.image}
                         alt={opt.label}
-                        className="h-7 w-7 shrink-0 rounded-lg bg-white object-contain p-0.5"
+                        className="h-7 w-7 shrink-0 rounded-md bg-white object-contain p-0.5"
                       />
                       <span className="line-clamp-2 leading-tight">{opt.label}</span>
                     </button>
@@ -687,7 +687,7 @@ export default function ServiceCategoryFormModal({
                     value={iconUrl}
                     onChange={(e) => setIconUrl(e.target.value)}
                     placeholder="Leave blank to use selected bundled icon"
-                    className="mt-1 h-9 w-full rounded-lg border border-[#e2d2ae] bg-[#fffdf8] px-3 text-xs text-[#092754] outline-none focus:border-[#092754]"
+                    className="mt-1 h-9 w-full rounded-md border border-[#e2d2ae] bg-[#fffdf8] px-3 text-xs text-[#092754] outline-none focus:border-[#092754]"
                   />
                 </label>
 
@@ -700,7 +700,7 @@ export default function ServiceCategoryFormModal({
                     value={coverImageUrl}
                     onChange={(e) => setCoverImageUrl(e.target.value)}
                     placeholder="Optional safe raster image URL"
-                    className="mt-1 h-9 w-full rounded-lg border border-[#e2d2ae] bg-[#fffdf8] px-3 text-xs text-[#092754] outline-none focus:border-[#092754]"
+                    className="mt-1 h-9 w-full rounded-md border border-[#e2d2ae] bg-[#fffdf8] px-3 text-xs text-[#092754] outline-none focus:border-[#092754]"
                   />
                 </label>
               </div>
@@ -738,14 +738,14 @@ export default function ServiceCategoryFormModal({
                 <button
                   type="button"
                   onClick={onClose}
-                  className="rounded-xl border border-[#e2d2ae] bg-white px-4 py-2 text-xs font-bold text-[#092754] hover:bg-[#fff8e9]"
+                  className="rounded-md border border-[#e2d2ae] bg-white px-3 py-2 text-xs font-bold text-[#092754] hover:bg-[#fff8e9]"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={saving}
-                  className="rounded-xl bg-[#092754] px-5 py-2 text-xs font-bold text-white shadow-sm hover:bg-[#0f3878] disabled:opacity-50"
+                  className="rounded-md bg-[#092754] px-3 py-2 text-xs font-bold text-white shadow-sm hover:bg-[#0f3878] disabled:opacity-50"
                 >
                   {saving
                     ? "Saving..."

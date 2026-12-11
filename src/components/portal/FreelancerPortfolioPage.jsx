@@ -141,7 +141,7 @@ export default function FreelancerPortfolioPage() {
   };
 
   const inputClass =
-    "min-h-[44px] w-full rounded-xl border border-[#d5c5a3] bg-white px-3.5 py-2 text-sm text-[#111d36] outline-none focus:border-[#092754]";
+    "min-h-[44px] w-full rounded-md border border-[#d5c5a3] bg-white px-3.5 py-2 text-sm text-[#111d36] outline-none focus:border-[#092754]";
 
   return (
     <PortalDashboardShell
@@ -151,7 +151,7 @@ export default function FreelancerPortfolioPage() {
       onLogout={logout}
     >
       <section className="space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#e2d2ae] bg-[#fffdf8] p-4 sm:p-5">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-[#e2d2ae] bg-[#fffdf8] p-3 sm:p-3">
           <div>
             <h1
               className="text-2xl font-extrabold text-[#092754]"
@@ -167,13 +167,13 @@ export default function FreelancerPortfolioPage() {
           <button
             type="button"
             onClick={openAdd}
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#092754] px-4 py-2 text-sm font-bold text-white hover:bg-[#10376e]"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-md bg-[#092754] px-3 py-2 text-sm font-bold text-white hover:bg-[#10376e]"
           >
             <Plus size={16} /> Add Project
           </button>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-[#e2d2ae] bg-[#fffdf8] p-3.5">
+        <div className="flex flex-wrap items-center gap-3 rounded-md border border-[#e2d2ae] bg-[#fffdf8] p-3.5">
           <div className="relative min-w-[200px] flex-1">
             <Search
               size={16}
@@ -184,14 +184,14 @@ export default function FreelancerPortfolioPage() {
               value={q}
               onChange={(e) => setQ(e.target.value)}
               placeholder="Search project title, skills, or description…"
-              className="min-h-[42px] w-full rounded-xl border border-[#d5c5a3] bg-white py-2 pr-3 pl-9 text-sm"
+              className="min-h-[42px] w-full rounded-md border border-[#d5c5a3] bg-white py-2 pr-3 pl-9 text-sm"
             />
           </div>
           <select
             value={serviceFilter}
             onChange={(e) => setServiceFilter(e.target.value)}
             aria-label="Filter by service category"
-            className="min-h-[42px] rounded-xl border border-[#d5c5a3] bg-white px-3 text-sm"
+            className="min-h-[42px] rounded-md border border-[#d5c5a3] bg-white px-3 text-sm"
           >
             <option value="">All Categories</option>
             {SERVICES_CATALOG.map((s) => (
@@ -205,7 +205,7 @@ export default function FreelancerPortfolioPage() {
         {error && (
           <div
             role="alert"
-            className="flex items-start gap-2 rounded-xl border border-[#f0b4b4] bg-[#fef2f2] p-3 text-xs text-[#991b1b]"
+            className="flex items-start gap-2 rounded-md border border-[#f0b4b4] bg-[#fef2f2] p-3 text-xs text-[#991b1b]"
           >
             <AlertCircle size={16} className="mt-0.5 shrink-0" />
             <span>{error}</span>
@@ -213,11 +213,11 @@ export default function FreelancerPortfolioPage() {
         )}
 
         {loading ? (
-          <p className="rounded-2xl border border-[#e2d2ae] bg-[#fffdf8] p-8 text-center text-sm text-[#455168]">
+          <p className="rounded-md border border-[#e2d2ae] bg-[#fffdf8] p-5 text-center text-sm text-[#455168]">
             Loading portfolio…
           </p>
         ) : rows.length === 0 ? (
-          <div className="rounded-2xl border border-[#e2d2ae] bg-[#fffdf8] p-10 text-center">
+          <div className="rounded-md border border-[#e2d2ae] bg-[#fffdf8] p-10 text-center">
             <FolderKanban size={30} className="mx-auto text-[#8c5e0f]" />
             <p className="mt-3 text-base font-bold text-[#092754]">
               No portfolio items added yet
@@ -229,7 +229,7 @@ export default function FreelancerPortfolioPage() {
             <button
               type="button"
               onClick={openAdd}
-              className="mt-4 inline-flex min-h-[42px] items-center gap-2 rounded-xl bg-[#092754] px-4 py-2 text-xs font-bold text-white"
+              className="mt-4 inline-flex min-h-[42px] items-center gap-2 rounded-md bg-[#092754] px-3 py-2 text-xs font-bold text-white"
             >
               <Plus size={15} /> Add Portfolio Item
             </button>
@@ -239,11 +239,11 @@ export default function FreelancerPortfolioPage() {
             {rows.map((item) => (
               <article
                 key={item._id}
-                className="flex flex-col rounded-2xl border border-[#e2d2ae] bg-[#fffdf8] p-5 shadow-sm"
+                className="flex flex-col rounded-md border border-[#e2d2ae] bg-[#fffdf8] p-3 shadow-sm"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <span className="inline-block rounded-full border border-[#e2d2ae] bg-[#fff8e9] px-2.5 py-0.5 text-[11px] font-bold text-[#8c5e0f]">
+                    <span className="inline-block rounded-md border border-[#e2d2ae] bg-[#fff8e9] px-2.5 py-0.5 text-[11px] font-bold text-[#8c5e0f]">
                       {item.serviceName}
                     </span>
                     <h2 className="mt-2 text-lg font-extrabold text-[#092754]">
@@ -251,7 +251,7 @@ export default function FreelancerPortfolioPage() {
                     </h2>
                   </div>
                   <span
-                    className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
+                    className={`rounded-md px-2.5 py-0.5 text-[11px] font-bold ${
                       item.isVisible
                         ? "bg-emerald-100 text-emerald-800"
                         : "bg-slate-200 text-slate-700"
@@ -270,7 +270,7 @@ export default function FreelancerPortfolioPage() {
                     {item.skillsUsed.map((sk) => (
                       <span
                         key={sk}
-                        className="rounded-lg border border-[#ede1c6] bg-white px-2 py-0.5 text-[11px] font-semibold text-[#092754]"
+                        className="rounded-md border border-[#ede1c6] bg-white px-2 py-0.5 text-[11px] font-semibold text-[#092754]"
                       >
                         {sk}
                       </span>
@@ -287,21 +287,21 @@ export default function FreelancerPortfolioPage() {
                       href={item.externalUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex min-h-[36px] items-center gap-1 rounded-lg bg-[#fff8e9] border border-[#e2d2ae] px-3 text-xs font-bold text-[#092754]"
+                      className="inline-flex min-h-[36px] items-center gap-1 rounded-md bg-[#fff8e9] border border-[#e2d2ae] px-3 text-xs font-bold text-[#092754]"
                     >
                       Open Link <ExternalLink size={13} />
                     </a>
                     <button
                       type="button"
                       onClick={() => openEdit(item)}
-                      className="inline-flex min-h-[36px] items-center gap-1 rounded-lg border border-[#e2d2ae] bg-white px-3 text-xs font-bold text-[#092754]"
+                      className="inline-flex min-h-[36px] items-center gap-1 rounded-md border border-[#e2d2ae] bg-white px-3 text-xs font-bold text-[#092754]"
                     >
                       <Pencil size={13} /> Edit
                     </button>
                     <button
                       type="button"
                       onClick={() => handleDelete(item)}
-                      className="inline-flex min-h-[36px] items-center gap-1 rounded-lg border border-red-200 bg-red-50 px-3 text-xs font-bold text-red-700"
+                      className="inline-flex min-h-[36px] items-center gap-1 rounded-md border border-red-200 bg-red-50 px-3 text-xs font-bold text-red-700"
                     >
                       <Trash2 size={13} /> Delete
                     </button>
@@ -315,7 +315,7 @@ export default function FreelancerPortfolioPage() {
 
       {modalOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#092754]/50 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#092754]/50 p-3"
           role="presentation"
           onMouseDown={(e) => {
             if (e.target === e.currentTarget && !saving) setModalOpen(false);
@@ -325,9 +325,9 @@ export default function FreelancerPortfolioPage() {
             role="dialog"
             aria-modal="true"
             aria-label={editingItem ? "Edit Portfolio Project" : "Add Portfolio Project"}
-            className="w-full max-w-lg overflow-hidden rounded-2xl border border-[#e2d2ae] bg-[#fffdf8] shadow-2xl"
+            className="w-full max-w-lg overflow-hidden rounded-md border border-[#e2d2ae] bg-[#fffdf8] shadow-2xl"
           >
-            <div className="flex items-center justify-between border-b border-[#e2d2ae] bg-[#fff8e9] px-5 py-4">
+            <div className="flex items-center justify-between border-b border-[#e2d2ae] bg-[#fff8e9] px-3 py-3">
               <h2
                 className="text-lg font-extrabold text-[#092754]"
                 style={{ fontFamily: 'Georgia, "Times New Roman", serif' }}
@@ -338,17 +338,17 @@ export default function FreelancerPortfolioPage() {
                 type="button"
                 aria-label="Close modal"
                 onClick={() => setModalOpen(false)}
-                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#e2d2ae] bg-white text-[#092754]"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-[#e2d2ae] bg-white text-[#092754]"
               >
                 <X size={18} />
               </button>
             </div>
 
-            <form onSubmit={handleSave} className="space-y-4 p-5">
+            <form onSubmit={handleSave} className="space-y-4 p-3">
               {formError && (
                 <div
                   role="alert"
-                  className="flex items-start gap-2 rounded-xl border border-[#f0b4b4] bg-[#fef2f2] p-3 text-xs text-[#991b1b]"
+                  className="flex items-start gap-2 rounded-md border border-[#f0b4b4] bg-[#fef2f2] p-3 text-xs text-[#991b1b]"
                 >
                   <AlertCircle size={16} className="mt-0.5 shrink-0" />
                   <span>{formError}</span>
@@ -488,18 +488,18 @@ export default function FreelancerPortfolioPage() {
                 <span>Visible on portfolio</span>
               </label>
 
-              <div className="flex justify-end gap-2 border-t border-[#ede1c6] pt-4">
+              <div className="flex justify-end gap-2 border-t border-[#ede1c6] pt-3">
                 <button
                   type="button"
                   onClick={() => setModalOpen(false)}
-                  className="min-h-[42px] rounded-xl border border-[#e2d2ae] bg-white px-4 text-xs font-bold text-[#092754]"
+                  className="min-h-[42px] rounded-md border border-[#e2d2ae] bg-white px-3 text-xs font-bold text-[#092754]"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={saving}
-                  className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl bg-[#092754] px-5 text-xs font-bold text-white disabled:opacity-60"
+                  className="inline-flex min-h-[42px] items-center gap-1.5 rounded-md bg-[#092754] px-3 text-xs font-bold text-white disabled:opacity-60"
                 >
                   {saving ? (
                     <>
