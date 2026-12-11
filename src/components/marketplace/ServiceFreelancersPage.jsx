@@ -334,8 +334,8 @@ export default function ServiceFreelancersPage() {
             {/* Category Hero (Matches Landing Light Navy + Gold + Cream Style) */}
             <section className="rounded-2xl border border-[#e2d2ae] bg-gradient-to-br from-[#fffaf0] via-[#fffdf8] to-[#f7ecd6] p-5 text-[#092754] shadow-sm sm:p-7">
               <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
-                <div className="flex items-start gap-4">
-                  <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl border border-[#d8be89] bg-[#fff8e9] p-2.5 shadow-sm sm:h-20 sm:w-20">
+                <div className="flex items-start gap-3 sm:gap-4">
+                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-[#d8be89] bg-[#fff8e9] p-2 shadow-sm sm:h-20 sm:w-20 sm:p-2.5">
                     <img
                       src={categoryIconSrc}
                       alt={category?.name || slug}
@@ -343,11 +343,11 @@ export default function ServiceFreelancersPage() {
                     />
                   </div>
                   <div className="min-w-0">
-                    <span className="inline-flex items-center gap-1 rounded-full border border-[#e2d2ae] bg-[#fff8e9] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.08em] text-[#8c5e0f]">
-                      <Sparkles size={12} /> Managed Freelancer Category
+                    <span className="inline-flex max-w-full items-center gap-1 whitespace-nowrap rounded-full border border-[#e2d2ae] bg-[#fff8e9] px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.04em] text-[#8c5e0f] sm:px-3 sm:text-[11px] sm:tracking-[0.08em]">
+                      <Sparkles size={11} className="shrink-0" /> Managed Freelancer Category
                     </span>
                     <h1
-                      className="mt-2 text-2xl font-extrabold tracking-tight text-[#092754] sm:text-3xl"
+                      className="mt-2 text-xl font-extrabold leading-tight tracking-tight text-[#092754] sm:text-3xl"
                       style={{ fontFamily: 'Georgia, "Times New Roman", serif' }}
                     >
                       Find {category?.name || slug} Freelancers
@@ -359,8 +359,8 @@ export default function ServiceFreelancersPage() {
                   </div>
                 </div>
 
-                <div className="flex shrink-0 flex-wrap items-center gap-3">
-                  <div className="rounded-xl border border-[#e2d2ae] bg-white px-4 py-2.5 text-left shadow-xs">
+                <div className="grid shrink-0 grid-cols-2 items-stretch gap-2.5 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
+                  <div className="rounded-xl border border-[#e2d2ae] bg-white px-3 py-2 text-left shadow-xs sm:px-4 sm:py-2.5">
                     <p className="text-[10px] font-bold uppercase tracking-[0.08em] text-[#8c5e0f]">
                       Eligible Talent
                     </p>
@@ -372,7 +372,7 @@ export default function ServiceFreelancersPage() {
                   <button
                     type="button"
                     onClick={() => setQuoteModalOpen(true)}
-                    className="inline-flex min-h-[46px] items-center gap-2 rounded-full border border-[#b57d18] bg-gradient-to-r from-[#f6d56b] to-[#c28b22] px-5 py-2.5 text-sm font-extrabold text-[#092754] shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+                    className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border border-[#b57d18] bg-gradient-to-r from-[#f6d56b] to-[#c28b22] px-3 py-2.5 text-[13px] font-extrabold text-[#092754] shadow-sm transition hover:-translate-y-0.5 hover:shadow-md sm:px-5 sm:text-sm"
                   >
                     Get Custom Quote <ArrowRight size={15} />
                   </button>
