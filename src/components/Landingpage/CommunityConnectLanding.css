@@ -373,6 +373,11 @@ html {
   border-top: 1px solid var(--cc-border-soft);
   background: var(--cc-paper);
   padding: 12px 18px 18px;
+  max-height: calc(100vh - 72px);
+  max-height: calc(100dvh - 72px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
 }
 
 .cc-mobile-nav {
