@@ -1,5 +1,6 @@
 import { API_URL } from "./api.js";
 import { getMasterAdminToken } from "./masterAdminAuth.js";
+import { fetchInFlightGet } from "./inFlightGet.js";
 
 function baseUrl() {
   return `${API_URL}/api/service-enquiries`;
@@ -51,7 +52,7 @@ export async function getServiceEnquiries({
   if (origin) params.set("origin", origin);
   if (unreadOnly) params.set("unreadOnly", "true");
 
-  const response = await fetch(`${baseUrl()}?${params.toString()}`, {
+  const response = await fetchInFlightGet(`${baseUrl()}?${params.toString()}`, {
     method: "GET",
     headers: adminHeaders(),
   });

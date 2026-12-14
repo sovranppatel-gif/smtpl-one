@@ -1,6 +1,7 @@
 import { API_URL } from "./api.js";
 import { getMasterAdminToken } from "./masterAdminAuth.js";
 import { resolveSafeServiceMediaUrl, resolveServiceIcon } from "../data/serviceIcons.js";
+import { fetchInFlightGet } from "./inFlightGet.js";
 
 const PUBLIC_CATEGORIES_CACHE_KEY = "sm_marketplace_public_categories_v1";
 
@@ -93,9 +94,9 @@ export async function fetchPublicCategories({
   if (includeSubcategories) params.set("includeSubcategories", "true");
 
   try {
-    const response = await fetch(
+    const response = await fetchInFlightGet(
       publicUrl(`/categories?${params.toString()}`),
-      { method: "GET" }
+      { method: "GET", credentials: "omit" }
     );
     const data = await parseJsonResponse(
       response,

@@ -1,5 +1,6 @@
 import { API_URL } from "./api.js";
 import { getMasterAdminToken } from "./masterAdminAuth.js";
+import { fetchInFlightGet } from "./inFlightGet.js";
 
 function buildUrl() {
   return `${API_URL}/api/community-join`;
@@ -19,9 +20,22 @@ export async function addCommunityJoinSubmission(payload) {
   return data.entry;
 }
 
-export async function getCommunityJoinSubmissions() {
+export async function getCommunityJoinSubmissions({
+  page = 1,
+  limit = 10,
+  q = "",
+  dateFrom = "",
+  dateTo = "",
+} = {}) {
   const token = getMasterAdminToken();
-  const response = await fetch(buildUrl(), {
+  const params = new URLSearchParams();
+  params.set("page", String(page));
+  params.set("limit", String(limit));
+  if (q.trim()) params.set("q", q.trim());
+  if (dateFrom) params.set("dateFrom", dateFrom);
+  if (dateTo) params.set("dateTo", dateTo);
+
+  const response = await fetchInFlightGet(`${buildUrl()}?${params.toString()}`, {
     method: "GET",
     headers: {
       "Content-Type": "application/json",
@@ -33,7 +47,10 @@ export async function getCommunityJoinSubmissions() {
   if (!response.ok || !data.success) {
     throw new Error(data.message || "Unable to load submissions");
   }
-  return Array.isArray(data.rows) ? data.rows : [];
+  return {
+    rows: Array.isArray(data.rows) ? data.rows : [],
+    pagination: data.pagination || { page, limit, total: 0, totalPages: 1 },
+  };
 }
 
 function authHeaders() {

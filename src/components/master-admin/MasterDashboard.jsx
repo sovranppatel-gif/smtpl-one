@@ -19,10 +19,9 @@ import {
   Tag,
   Award,
 } from 'lucide-react'
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import logo from '../../assets/icons-opt/logo.webp'
-import LoadingScreen from '../LoadingScreen.jsx'
 import ServiceEnquiriesPage from './landing/ServiceEnquiriesPage.jsx'
 import AccountsManagementPage from './landing/AccountsManagementPage.jsx'
 import SystemIntegrationsPage from './integrations/SystemIntegrationsPage.jsx'
@@ -38,6 +37,10 @@ import ReportsPage from './reports/ReportsPage'
 import SettingsPage from './settings/SettingsPage'
 import { clearMasterAdminSession } from '../../utils/masterAdminAuth.js'
 
+const CommunityJoinEntries = lazy(
+  () => import('./landing/CommunityJoinEntries.jsx')
+)
+
 const sideMenu = [
   {
     group: 'MAIN MENU',
@@ -46,6 +49,7 @@ const sideMenu = [
       'Service enquiries',
       'Freelancer accounts',
       'Client accounts',
+      'Community join entries',
     ],
   },
   {
@@ -61,6 +65,7 @@ const itemIcon = {
   'Service enquiries': MessageSquare,
   'Freelancer accounts': Users,
   'Client accounts': ClipboardList,
+  'Community join entries': ClipboardList,
   'Services & Categories': Layers,
   Subcategories: Tag,
   'Skills Management': Award,
@@ -82,7 +87,7 @@ function formatShortWhen(iso) {
   }
 }
 
-const DASHBOARD_POLL_MS = 10_000
+const DASHBOARD_POLL_MS = 30_000
 
 function DashboardHome({ onNavigate }) {
   const [recentEnquiries, setRecentEnquiries] = useState([])
@@ -96,8 +101,11 @@ function DashboardHome({ onNavigate }) {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [statsUpdatedAt, setStatsUpdatedAt] = useState('')
+  const reloadInFlight = useRef(false)
 
   const reload = useCallback(async () => {
+    if (reloadInFlight.current) return
+    reloadInFlight.current = true
     try {
       setError('')
       const [enquiryData, accountsData] = await Promise.all([
@@ -118,6 +126,7 @@ function DashboardHome({ onNavigate }) {
     } catch (err) {
       setError(err?.message || 'Unable to load dashboard summary')
     } finally {
+      reloadInFlight.current = false
       setLoading(false)
     }
   }, [])
@@ -324,6 +333,7 @@ const SECTION_ROUTES = {
   'Service enquiries': '/master-admin/dashboard?section=Service+enquiries',
   'Freelancer accounts': '/master-admin/dashboard?section=Freelancer+accounts',
   'Client accounts': '/master-admin/dashboard?section=Client+accounts',
+  'Community join entries': '/master-admin/dashboard?section=Community+join+entries',
   'Services & Categories': '/master-admin/services',
   Subcategories: '/master-admin/subcategories',
   'Skills Management': '/master-admin/skills',
@@ -349,7 +359,6 @@ export default function MasterDashboard({ initialSection = 'Dashboard' }) {
   }, [location.pathname, searchParams, initialSection])
 
   const [activeSection, setActiveSection] = useState(resolvedSection)
-  const [sectionLoading, setSectionLoading] = useState(true)
   const [adminEmail, setAdminEmail] = useState('')
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const [unreadEnquiries, setUnreadEnquiries] = useState(0)
@@ -396,10 +405,6 @@ export default function MasterDashboard({ initialSection = 'Dashboard' }) {
 
   useEffect(() => {
     refreshUnreadEnquiries()
-    const id = window.setInterval(() => {
-      if (document.visibilityState === 'visible') refreshUnreadEnquiries()
-    }, DASHBOARD_POLL_MS)
-    return () => window.clearInterval(id)
   }, [refreshUnreadEnquiries])
 
   useEffect(() => {
@@ -413,12 +418,6 @@ export default function MasterDashboard({ initialSection = 'Dashboard' }) {
       setAdminEmail('')
     }
   }, [])
-
-  useEffect(() => {
-    setSectionLoading(true)
-    const timeout = window.setTimeout(() => setSectionLoading(false), 450)
-    return () => window.clearTimeout(timeout)
-  }, [activeSection])
 
   useEffect(() => {
     setSidebarOpen(false)
@@ -452,6 +451,9 @@ export default function MasterDashboard({ initialSection = 'Dashboard' }) {
     if (activeSection === 'Client accounts') {
       return 'View registered client accounts, verification states, and enforce suspension controls if needed.'
     }
+    if (activeSection === 'Community join entries') {
+      return 'Review, search, create, edit, export, and paginate community join applications.'
+    }
     if (
       activeSection === 'Services & Categories' ||
       activeSection === 'Subcategories' ||
@@ -474,6 +476,11 @@ export default function MasterDashboard({ initialSection = 'Dashboard' }) {
     ),
     'Freelancer accounts': <AccountsManagementPage role="freelancer" />,
     'Client accounts': <AccountsManagementPage role="client" />,
+    'Community join entries': (
+      <Suspense fallback={<p className="text-sm text-slate-600">Loading community applications…</p>}>
+        <CommunityJoinEntries />
+      </Suspense>
+    ),
     'Services & Categories': (
       <CatalogManagementPage
         initialTab={catalogServiceTab}
@@ -660,11 +667,7 @@ export default function MasterDashboard({ initialSection = 'Dashboard' }) {
             <p className="mt-1 text-xs leading-relaxed text-[#455168] sm:text-sm">{sectionHeading}</p>
           </div>
 
-          {sectionLoading ? (
-            <LoadingScreen />
-          ) : (
-            sectionComponentMap[activeSection]
-          )}
+          {sectionComponentMap[activeSection]}
         </main>
       </div>
     </section>

@@ -1,6 +1,7 @@
 import { API_URL } from "./api.js";
 import { getMasterAdminToken } from "./masterAdminAuth.js";
 import { getStoredFcmToken, setStoredFcmToken } from "./firebaseClient.js";
+import { fetchInFlightGet } from "./inFlightGet.js";
 
 function authUrl(path) {
   return `${API_URL}/api/auth${path}`;
@@ -21,7 +22,7 @@ async function portalFetch(url, options = {}) {
     ...(options.headers || {}),
   };
 
-  const response = await fetch(url, {
+  const response = await fetchInFlightGet(url, {
     credentials: "include",
     ...options,
     headers,
@@ -192,7 +193,7 @@ export async function getMasterAdminAccounts({
   if (serviceSlug) params.set("serviceSlug", serviceSlug);
   if (q.trim()) params.set("q", q.trim());
 
-  const response = await fetch(`${adminAccountsUrl()}?${params.toString()}`, {
+  const response = await fetchInFlightGet(`${adminAccountsUrl()}?${params.toString()}`, {
     method: "GET",
     headers: masterAdminHeaders(),
   });

@@ -8,10 +8,12 @@ import {
   CheckCircle2,
   FolderKanban,
   Loader2,
+  Plus,
   Save,
   ShieldCheck,
   Sparkles,
   UserRound,
+  X,
 } from "lucide-react";
 import { PortalDashboardShell } from "./PortalLayout.jsx";
 import { usePortalAuth } from "../../context/portalAuth.jsx";
@@ -291,7 +293,10 @@ export function FreelancerDashboardPage() {
 
         {/* Real Metrics Grid */}
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
-          <article className="rounded-md border border-[#e2d2ae] bg-[#fffdf8] p-3">
+          <Link
+            to="/freelancer/profile"
+            className="block rounded-md border border-[#e2d2ae] bg-[#fffdf8] p-3 transition hover:border-[#092754] hover:shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#092754]"
+          >
             <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-[#8c5e0f]">
               <UserRound size={14} /> Completion
             </p>
@@ -304,9 +309,12 @@ export function FreelancerDashboardPage() {
                 style={{ width: `${completion}%` }}
               />
             </div>
-          </article>
+          </Link>
 
-          <article className="rounded-md border border-[#e2d2ae] bg-[#fffdf8] p-3">
+          <Link
+            to="/freelancer/profile"
+            className="block rounded-md border border-[#e2d2ae] bg-[#fffdf8] p-3 transition hover:border-[#092754] hover:shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#092754]"
+          >
             <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-[#8c5e0f]">
               <Briefcase size={14} /> Primary Service
             </p>
@@ -316,9 +324,12 @@ export function FreelancerDashboardPage() {
             <p className="mt-0.5 text-[11px] text-[#455168]">
               {stats.activeServicesCount ?? 0} active offering(s)
             </p>
-          </article>
+          </Link>
 
-          <article className="rounded-md border border-[#e2d2ae] bg-[#fffdf8] p-3">
+          <Link
+            to="/freelancer/profile"
+            className="block rounded-md border border-[#e2d2ae] bg-[#fffdf8] p-3 transition hover:border-[#092754] hover:shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#092754]"
+          >
             <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-[#8c5e0f]">
               <Sparkles size={14} /> Skills
             </p>
@@ -326,9 +337,12 @@ export function FreelancerDashboardPage() {
               {profile.skills?.length ?? 0}
             </p>
             <p className="mt-0.5 text-[11px] text-[#455168]">Listed skills</p>
-          </article>
+          </Link>
 
-          <article className="rounded-md border border-[#e2d2ae] bg-[#fffdf8] p-3">
+          <Link
+            to="/freelancer/portfolio"
+            className="block rounded-md border border-[#e2d2ae] bg-[#fffdf8] p-3 transition hover:border-[#092754] hover:shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#092754]"
+          >
             <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-[#8c5e0f]">
               <FolderKanban size={14} /> Portfolio
             </p>
@@ -338,9 +352,16 @@ export function FreelancerDashboardPage() {
             <p className="mt-0.5 text-[11px] text-[#455168]">
               + {portfolioLinksCount} profile link(s)
             </p>
-          </article>
+          </Link>
 
-          <article className="rounded-md border border-[#e2d2ae] bg-[#fffdf8] p-3">
+          <Link
+            to={
+              account.emailVerified
+                ? "/freelancer/settings"
+                : `/verify-email?email=${encodeURIComponent(account.email || "")}`
+            }
+            className="block rounded-md border border-[#e2d2ae] bg-[#fffdf8] p-3 transition hover:border-[#092754] hover:shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#092754]"
+          >
             <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-[#8c5e0f]">
               <BadgeCheck size={14} /> Verification
             </p>
@@ -350,9 +371,12 @@ export function FreelancerDashboardPage() {
             <p className="mt-0.5 text-[11px] text-[#455168]">
               Status: {account.accountStatus}
             </p>
-          </article>
+          </Link>
 
-          <article className="rounded-md border border-[#e2d2ae] bg-[#fffdf8] p-3">
+          <Link
+            to="/freelancer/profile"
+            className="block rounded-md border border-[#e2d2ae] bg-[#fffdf8] p-3 transition hover:border-[#092754] hover:shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#092754]"
+          >
             <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-[#8c5e0f]">
               <ShieldCheck size={14} /> Visibility
             </p>
@@ -364,7 +388,7 @@ export function FreelancerDashboardPage() {
             <p className="mt-0.5 text-[11px] text-[#455168]">
               {AVAILABILITY_DISPLAY[profile.availability] || "Available"}
             </p>
-          </article>
+          </Link>
         </div>
 
         {/* Checklist & Recent Activity */}
@@ -455,13 +479,14 @@ export function FreelancerProfilePage() {
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [offeredServices, setOfferedServices] = useState([]);
+  const [skillsDraft, setSkillsDraft] = useState("");
 
   const [form, setForm] = useState({
     displayName: "",
     mobile: "",
     headline: "",
     primaryServiceSlug: "",
-    skills: "",
+    skills: [],
     languages: "",
     experienceLevel: "",
     city: "",
@@ -492,7 +517,7 @@ export function FreelancerProfilePage() {
           mobile: user?.mobile || "",
           headline: p.headline || "",
           primaryServiceSlug: p.primaryServiceSlug || liveCategories[0]?.slug || "",
-          skills: Array.isArray(p.skills) ? p.skills.join(", ") : "",
+          skills: Array.isArray(p.skills) ? p.skills : [],
           languages: Array.isArray(p.languages) ? p.languages.join(", ") : "",
           experienceLevel: p.experienceLevel || "",
           city: p.city || "",
@@ -523,6 +548,39 @@ export function FreelancerProfilePage() {
 
   const setField = (key) => (e) => {
     setForm((prev) => ({ ...prev, [key]: e.target.value }));
+    setError("");
+    setNotice("");
+  };
+
+  const addSkills = () => {
+    const newSkills = skillsDraft
+      .split(",")
+      .map((skill) => skill.trim())
+      .filter(Boolean);
+    if (!newSkills.length) return;
+
+    const skills = [...form.skills];
+    for (const skill of newSkills) {
+      if (!skills.some((existing) => existing.toLowerCase() === skill.toLowerCase())) {
+        skills.push(skill);
+      }
+    }
+    if (skills.length > 20) {
+      setError("You can add up to 20 skills.");
+      return;
+    }
+
+    setForm((prev) => ({ ...prev, skills }));
+    setSkillsDraft("");
+    setError("");
+    setNotice("");
+  };
+
+  const removeSkill = (skillToRemove) => {
+    setForm((prev) => ({
+      ...prev,
+      skills: prev.skills.filter((skill) => skill !== skillToRemove),
+    }));
     setError("");
     setNotice("");
   };
@@ -732,14 +790,55 @@ export function FreelancerProfilePage() {
 
                 <div>
                   <label htmlFor="fp-skills" className={labelClass}>
-                    Skills (Comma-separated)
+                    Skills
                   </label>
-                  <input
-                    id="fp-skills"
-                    value={form.skills}
-                    onChange={setField("skills")}
-                    className={inputClass}
-                  />
+                  <div className="flex gap-2">
+                    <input
+                      id="fp-skills"
+                      value={skillsDraft}
+                      onChange={(event) => setSkillsDraft(event.target.value)}
+                      onKeyDown={(event) => {
+                        if (event.key === "Enter" || event.key === ",") {
+                          event.preventDefault();
+                          addSkills();
+                        }
+                      }}
+                      placeholder="Type a skill and press Enter"
+                      className={inputClass}
+                    />
+                    <button
+                      type="button"
+                      onClick={addSkills}
+                      aria-label="Add skill"
+                      className="inline-flex min-h-[44px] shrink-0 items-center gap-1 rounded-md bg-[#092754] px-3 text-xs font-bold text-white"
+                    >
+                      <Plus size={16} />
+                      Add
+                    </button>
+                  </div>
+                  {form.skills.length > 0 && (
+                    <ul className="mt-2 flex flex-wrap gap-2" aria-label="Added skills">
+                      {form.skills.map((skill) => (
+                        <li
+                          key={skill}
+                          className="inline-flex items-center gap-1 rounded-full border border-[#d5c5a3] bg-[#fff8e9] py-1 pl-3 pr-1 text-xs font-medium text-[#092754]"
+                        >
+                          {skill}
+                          <button
+                            type="button"
+                            onClick={() => removeSkill(skill)}
+                            aria-label={`Remove ${skill}`}
+                            className="rounded-full p-1 hover:bg-[#ede1c6]"
+                          >
+                            <X size={14} />
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  <p className="mt-1 text-[11px] text-[#455168]">
+                    Add up to 20 skills. Use commas to add several at once.
+                  </p>
                 </div>
 
                 <div>

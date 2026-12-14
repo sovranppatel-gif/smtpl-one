@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import {
   ClipboardList,
   RefreshCw,
@@ -28,8 +28,6 @@ import {
 } from '../../../utils/communityJoinStorage.js'
 
 const PAGE_SIZE = 10
-const POLL_MS = 10_000
-
 function formatWhen(iso) {
   if (!iso) return '—'
   try {
@@ -87,46 +85,6 @@ function rowToForm(row) {
     allowUpdates: Boolean(row.allowUpdates),
     submittedAt: toDatetimeLocalValue(row.submittedAt || row.createdAt),
   }
-}
-
-function matchesSearch(row, q) {
-  if (!q.trim()) return true
-  const needle = q.trim().toLowerCase()
-  const blob = [
-    row.fullName,
-    row.workEmail,
-    row.mobile,
-    row.city,
-    row.state,
-    row.primaryRole,
-    row.experienceLevel,
-    row.whyJoin,
-    row.projectIdea,
-    row.source,
-    rowId(row),
-    formatWhen(row.submittedAt),
-  ]
-    .filter(Boolean)
-    .join(' ')
-    .toLowerCase()
-  return blob.includes(needle)
-}
-
-function matchesDateRange(row, dateFrom, dateTo) {
-  if (!dateFrom && !dateTo) return true
-  const raw = row.submittedAt || row.createdAt
-  if (!raw) return false
-  const t = new Date(raw).getTime()
-  if (Number.isNaN(t)) return false
-  if (dateFrom) {
-    const start = new Date(`${dateFrom}T00:00:00`).getTime()
-    if (t < start) return false
-  }
-  if (dateTo) {
-    const end = new Date(`${dateTo}T23:59:59.999`).getTime()
-    if (t > end) return false
-  }
-  return true
 }
 
 function sourceLabel(source) {
@@ -492,6 +450,8 @@ export default function CommunityJoinEntries() {
   const [dateFrom, setDateFrom] = useState('')
   const [dateTo, setDateTo] = useState('')
   const [page, setPage] = useState(1)
+  const [total, setTotal] = useState(0)
+  const [totalPages, setTotalPages] = useState(1)
 
   const [modalOpen, setModalOpen] = useState(false)
   const [modalMode, setModalMode] = useState('create')
@@ -500,55 +460,38 @@ export default function CommunityJoinEntries() {
   const reload = useCallback(async () => {
     try {
       setError('')
-      const data = await getCommunityJoinSubmissions()
-      setRows(data)
+      const data = await getCommunityJoinSubmissions({
+        page,
+        limit: PAGE_SIZE,
+        q: searchQuery,
+        dateFrom,
+        dateTo,
+      })
+      setRows(data.rows)
+      setTotal(data.pagination.total)
+      setTotalPages(Math.max(1, data.pagination.totalPages))
       setLastUpdatedAt(new Date().toISOString())
     } catch (err) {
       setError(err?.message || 'Unable to load submissions')
     } finally {
       setLoading(false)
     }
-  }, [])
+  }, [page, searchQuery, dateFrom, dateTo])
 
   useEffect(() => {
-    reload()
-
-    const poll = () => {
-      if (document.visibilityState === 'visible') reload()
-    }
-    const id = setInterval(poll, POLL_MS)
-    document.addEventListener('visibilitychange', poll)
-
-    return () => {
-      clearInterval(id)
-      document.removeEventListener('visibilitychange', poll)
-    }
+    const timeout = window.setTimeout(reload, 300)
+    return () => window.clearTimeout(timeout)
   }, [reload])
 
   useEffect(() => {
     setPage(1)
   }, [searchQuery, dateFrom, dateTo])
 
-  const filteredRows = useMemo(
-    () =>
-      rows.filter(
-        (row) => matchesSearch(row, searchQuery) && matchesDateRange(row, dateFrom, dateTo)
-      ),
-    [rows, searchQuery, dateFrom, dateTo]
-  )
-
   const hasActiveFilters = Boolean(searchQuery.trim() || dateFrom || dateTo)
-
-  const totalPages = Math.max(1, Math.ceil(filteredRows.length / PAGE_SIZE))
 
   useEffect(() => {
     setPage((p) => Math.min(p, totalPages))
   }, [totalPages])
-
-  const paginatedRows = useMemo(() => {
-    const start = (page - 1) * PAGE_SIZE
-    return filteredRows.slice(start, start + PAGE_SIZE)
-  }, [filteredRows, page])
 
   const openCreate = () => {
     setModalMode('create')
@@ -580,9 +523,9 @@ export default function CommunityJoinEntries() {
   }
 
   const rangeLabel =
-    filteredRows.length === 0
+    rows.length === 0
       ? '0 entries'
-      : `${(page - 1) * PAGE_SIZE + 1}–${Math.min(page * PAGE_SIZE, filteredRows.length)} of ${filteredRows.length}`
+      : `${(page - 1) * PAGE_SIZE + 1}–${Math.min(page * PAGE_SIZE, total)} of ${total}`
 
   return (
     <section className="space-y-4">
@@ -671,8 +614,8 @@ export default function CommunityJoinEntries() {
           <div className="flex flex-wrap items-center gap-2 xl:shrink-0">
             <button
               type="button"
-              disabled={filteredRows.length === 0}
-              onClick={() => downloadExcel(filteredRows)}
+              disabled={rows.length === 0}
+              onClick={() => downloadExcel(rows)}
               className="inline-flex items-center gap-2 rounded-md border border-[#d5e9e6] bg-white px-3 py-2.5 text-xs font-medium text-[#044b47] hover:bg-[#eef7f6] disabled:cursor-not-allowed disabled:opacity-40"
             >
               <FileSpreadsheet size={15} />
@@ -680,8 +623,8 @@ export default function CommunityJoinEntries() {
             </button>
             <button
               type="button"
-              disabled={filteredRows.length === 0}
-              onClick={() => downloadPdf(filteredRows)}
+              disabled={rows.length === 0}
+              onClick={() => downloadPdf(rows)}
               className="inline-flex items-center gap-2 rounded-md border border-[#d5e9e6] bg-white px-3 py-2.5 text-xs font-medium text-[#044b47] hover:bg-[#eef7f6] disabled:cursor-not-allowed disabled:opacity-40"
             >
               <FileText size={15} />
@@ -712,7 +655,7 @@ export default function CommunityJoinEntries() {
         <article className="rounded-md border border-amber-200 bg-amber-50 p-5 text-center text-sm text-amber-900">
           {error}
         </article>
-      ) : filteredRows.length === 0 ? (
+      ) : rows.length === 0 ? (
         <article className="rounded-md border border-dashed border-[#c5ddd9] bg-white/80 p-5 text-center text-sm text-slate-600">
           {rows.length === 0
             ? 'No submissions yet. Use New entry or wait for public form submissions.'
@@ -721,7 +664,7 @@ export default function CommunityJoinEntries() {
       ) : (
         <>
           <div className="space-y-3">
-            {paginatedRows.map((row) => (
+            {rows.map((row) => (
               <article
                 key={rowId(row)}
                 className="rounded-md border border-[#d5e9e6] bg-white p-3 sm:p-3 shadow-sm"
@@ -794,7 +737,7 @@ export default function CommunityJoinEntries() {
             <p className="text-sm text-slate-600">
               Showing <span className="font-semibold text-slate-900">{rangeLabel}</span>
               {hasActiveFilters ? (
-                <span className="text-slate-500"> (filtered from {rows.length} total)</span>
+                <span className="text-slate-500"> (filtered)</span>
               ) : null}
             </p>
             <div className="flex flex-wrap items-center justify-center gap-2 sm:justify-end">
