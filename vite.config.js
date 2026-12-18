@@ -32,6 +32,7 @@ const ALLOWED_NOTIFICATION_PREFIXES = [
   "/client/",
   "/master-admin",
   "/notifications",
+  "/services/",
 ];
 
 function sanitizeTargetRoute(rawUrl) {
@@ -46,9 +47,17 @@ function sanitizeTargetRoute(rawUrl) {
   return ok ? normalized : "/";
 }
 
+self.addEventListener("install", () => {
+  self.skipWaiting();
+});
+
+self.addEventListener("activate", (event) => {
+  event.waitUntil(self.clients.claim());
+});
+
 if (SMT_PUSH_ENABLED) {
-  importScripts("https://www.gstatic.com/firebasejs/11.10.0/firebase-app-compat.js");
-  importScripts("https://www.gstatic.com/firebasejs/11.10.0/firebase-messaging-compat.js");
+  importScripts("https://www.gstatic.com/firebasejs/13.4.0/firebase-app-compat.js");
+  importScripts("https://www.gstatic.com/firebasejs/13.4.0/firebase-messaging-compat.js");
 
   if (typeof firebase !== "undefined" && !firebase.apps.length) {
     firebase.initializeApp(SMT_PUSH_CONFIG);
@@ -57,23 +66,25 @@ if (SMT_PUSH_ENABLED) {
   if (typeof firebase !== "undefined" && firebase.messaging) {
     const messaging = firebase.messaging();
     messaging.onBackgroundMessage((payload) => {
-      const notification = payload && payload.notification ? payload.notification : {};
+      // If FCM SDK already auto-displayed a top-level notification payload, skip duplicate display.
+      if (payload && payload.notification && payload.notification.title) {
+        return undefined;
+      }
+
       const data = payload && payload.data ? payload.data : {};
-      const title = notification.title || data.title || "Scholars Mediatech";
+      const title = data.title || "Scholars Mediatech";
       const body =
-        notification.body ||
-        data.body ||
-        "Open your dashboard to view this update.";
-      const actionUrl = sanitizeTargetRoute(data.actionUrl || "/");
+        data.body || "Open your dashboard to view this update.";
+      const actionUrl = sanitizeTargetRoute(data.actionUrl || "/client/notifications");
       const tag = data.notificationId || data.type || "smt-push-notification";
 
-      self.registration.showNotification(title, {
+      return self.registration.showNotification(title, {
         body,
         icon: "/favicon.png",
         badge: "/favicon.png",
         tag,
-        renotify: false,
-        data: { actionUrl },
+        renotify: true,
+        data: { actionUrl, recipientRole: data.recipientRole || "" },
       });
     });
   }
@@ -81,11 +92,10 @@ if (SMT_PUSH_ENABLED) {
 
 self.addEventListener("notificationclick", (event) => {
   event.notification.close();
-  const targetPath = sanitizeTargetRoute(
-    event.notification &&
-      event.notification.data &&
-      event.notification.data.actionUrl
-  );
+  const rawData = (event.notification && event.notification.data) || {};
+  const fallbackFcmUrl =
+    rawData.FCM_MSG && rawData.FCM_MSG.data && rawData.FCM_MSG.data.actionUrl;
+  const targetPath = sanitizeTargetRoute(rawData.actionUrl || fallbackFcmUrl || "/");
   const fullUrl = new URL(targetPath, self.location.origin).href;
 
   event.waitUntil(
@@ -95,8 +105,18 @@ self.addEventListener("notificationclick", (event) => {
         for (const client of windowClients) {
           if (client.url.startsWith(self.location.origin) && "focus" in client) {
             return client.focus().then((focused) => {
+              if (focused && "postMessage" in focused) {
+                try {
+                  focused.postMessage({
+                    type: "SMT_NOTIFICATION_CLICK",
+                    actionUrl: targetPath,
+                  });
+                } catch {
+                  // ignore postMessage errors
+                }
+              }
               if (focused && "navigate" in focused) {
-                return focused.navigate(fullUrl);
+                return focused.navigate(fullUrl).catch(() => focused);
               }
               return focused;
             });
@@ -121,9 +141,11 @@ function firebaseMessagingSwPlugin() {
     },
     configureServer(server) {
       server.middlewares.use((req, res, next) => {
-        if (req.url === "/firebase-messaging-sw.js") {
+        const reqPath = String(req.url || "").split("?")[0];
+        if (reqPath === "/firebase-messaging-sw.js") {
           res.statusCode = 200;
           res.setHeader("Content-Type", "application/javascript; charset=utf-8");
+          res.setHeader("Service-Worker-Allowed", "/");
           res.setHeader("Cache-Control", "no-store");
           res.end(buildFirebaseMessagingSwSource(resolvedEnv));
           return;

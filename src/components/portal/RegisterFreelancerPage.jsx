@@ -182,6 +182,7 @@ export default function RegisterFreelancerPage() {
             role: "freelancer",
             message: data.message,
             resendCooldownSeconds: data.verification?.resendCooldownSeconds || 60,
+            resendAvailableAt: data.verification?.resendAvailableAt || null,
             expiryMinutes: data.verification?.expiryMinutes || 5,
             emailSent: Boolean(data.verification?.emailSent),
           })
@@ -189,7 +190,9 @@ export default function RegisterFreelancerPage() {
       } catch {
         // ignore storage restrictions
       }
-      navigate(`/verify-email?email=${encodeURIComponent(verifiedEmail)}`, {
+      navigate(
+        `/verify-email?email=${encodeURIComponent(verifiedEmail)}&role=freelancer`,
+        {
         state: {
           email: verifiedEmail,
           role: "freelancer",

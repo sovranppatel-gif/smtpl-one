@@ -189,6 +189,167 @@ export function detectBrowserMetadata() {
   return { deviceType, browser, platform };
 }
 
+async function waitForServiceWorkerReady(registration, timeoutMs = 8000) {
+  if (!registration) {
+    throw new Error("Push service worker registration failed.");
+  }
+  if (registration.active && registration.active.state === "activated") {
+    return registration;
+  }
+
+  return new Promise((resolve, reject) => {
+    let settled = false;
+    const finish = (err, res) => {
+      if (settled) return;
+      settled = true;
+      window.clearTimeout(timer);
+      if (err) reject(err);
+      else resolve(res);
+    };
+
+    const timer = window.setTimeout(() => {
+      finish(
+        new Error(
+          "Push service worker took too long to activate. Reload the page and verify service workers are allowed."
+        )
+      );
+    }, timeoutMs);
+
+    const watchWorker = (worker) => {
+      if (!worker) return;
+      if (worker.state === "activated") {
+        finish(null, registration);
+        return;
+      }
+      if (worker.state === "redundant") {
+        finish(
+          new Error(
+            "Push service worker failed to install cleanly. Clear site data or check browser console."
+          )
+        );
+        return;
+      }
+      worker.addEventListener("statechange", () => {
+        if (worker.state === "activated" || registration.active?.state === "activated") {
+          finish(null, registration);
+        } else if (worker.state === "redundant") {
+          finish(
+            new Error(
+              "Push service worker became redundant during activation."
+            )
+          );
+        }
+      });
+    };
+
+    watchWorker(registration.installing || registration.waiting || registration.active);
+
+    navigator.serviceWorker.ready
+      .then((readyReg) => {
+        if (readyReg?.active) finish(null, readyReg);
+      })
+      .catch((err) => finish(err));
+  });
+}
+
+function normalizeFirebasePushError(err) {
+  const code = String(err?.code || "").trim();
+  const msg = String(err?.message || "Unable to enable push notifications.");
+  if (code === "messaging/permission-blocked") {
+    return new Error(
+      "Notifications are blocked by your browser. Click the site settings icon beside the URL bar, set Notifications to Allow, and reload."
+    );
+  }
+  if (
+    code === "messaging/invalid-vapid-key" ||
+    /applicationServerKey|vapid/i.test(msg)
+  ) {
+    return new Error(
+      "Invalid Web Push VAPID public key configuration. Verify VITE_FIREBASE_VAPID_KEY matches Firebase Cloud Messaging Web Push certificates."
+    );
+  }
+  if (code === "messaging/token-subscribe-failed" || /push service error|registration failed|push service not available/i.test(msg)) {
+    return new Error(
+      "Browser push subscription failed. Web Push is unavailable in Incognito/Guest windows; open in a regular Chrome profile and ensure fcm.googleapis.com & Chrome Windows notifications are allowed."
+    );
+  }
+  if (code === "messaging/failed-service-worker-registration") {
+    return new Error(
+      "Could not register /firebase-messaging-sw.js. Ensure the site is served on HTTPS or localhost and service workers are enabled."
+    );
+  }
+  return new Error(msg);
+}
+
+export async function registerPushServiceWorker() {
+  if (typeof navigator === "undefined" || !("serviceWorker" in navigator)) {
+    throw new Error("Service workers are not supported in this browser.");
+  }
+  let registration;
+  try {
+    registration = await navigator.serviceWorker.register(
+      "/firebase-messaging-sw.js",
+      { scope: "/" }
+    );
+  } catch (err) {
+    throw new Error(
+      err?.message || "Failed to register Firebase push service worker."
+    );
+  }
+  registration.update().catch(() => {});
+  return waitForServiceWorkerReady(registration);
+}
+
+async function fetchRegisteredDeviceToken() {
+  const registration = await registerPushServiceWorker();
+  const messaging = await getFirebaseMessagingInstance();
+  if (!messaging) {
+    throw new Error("Unable to initialize Firebase Messaging.");
+  }
+
+  const { vapidKey } = getFirebaseWebConfig();
+  let fcmToken = "";
+  let timeoutId;
+  try {
+    const tokenPromise = getToken(messaging, {
+      vapidKey,
+      serviceWorkerRegistration: registration,
+    });
+    const timeoutPromise = new Promise((_, reject) => {
+      timeoutId = window.setTimeout(() => {
+        reject(
+          new Error(
+            "Timed out waiting for Chrome Push Service (fcm.googleapis.com / GCM). Make sure you are in a regular (non-Incognito) Chrome window with internet access and browser notifications enabled."
+          )
+        );
+      }, 15000);
+    });
+    fcmToken = await Promise.race([tokenPromise, timeoutPromise]);
+  } catch (err) {
+    throw normalizeFirebasePushError(err);
+  } finally {
+    window.clearTimeout(timeoutId);
+  }
+
+  if (!fcmToken) {
+    throw new Error("Firebase did not return a push token for this browser.");
+  }
+
+  setStoredFcmToken(fcmToken);
+  return {
+    token: fcmToken,
+    deviceId: getOrCreateDeviceId(),
+    ...detectBrowserMetadata(),
+  };
+}
+
+export async function syncGrantedFcmToken() {
+  const support = await checkPushMessagingSupport();
+  if (!support.supported || !support.fcmWebReady) return null;
+  if (getBrowserNotificationPermission() !== "granted") return null;
+  return fetchRegisteredDeviceToken();
+}
+
 export async function requestPermissionAndFetchFcmToken() {
   const support = await checkPushMessagingSupport();
   if (!support.supported) {
@@ -206,40 +367,14 @@ export async function requestPermissionAndFetchFcmToken() {
   }
   if (permission === "denied") {
     throw new Error(
-      "Notifications are blocked by your browser. Open browser site settings for this site and allow Notifications to enable push alerts."
+      "Notifications are blocked by your browser. Open site settings beside the URL bar, set Notifications to Allow, and reload."
     );
   }
   if (permission !== "granted") {
     throw new Error("Notification permission was dismissed.");
   }
 
-  const registration = await navigator.serviceWorker.register(
-    "/firebase-messaging-sw.js",
-    { scope: "/" }
-  );
-  await navigator.serviceWorker.ready;
-
-  const messaging = await getFirebaseMessagingInstance();
-  if (!messaging) {
-    throw new Error("Unable to initialize Firebase Messaging.");
-  }
-
-  const { vapidKey } = getFirebaseWebConfig();
-  const fcmToken = await getToken(messaging, {
-    vapidKey,
-    serviceWorkerRegistration: registration,
-  });
-
-  if (!fcmToken) {
-    throw new Error("Firebase did not return a push token for this browser.");
-  }
-
-  setStoredFcmToken(fcmToken);
-  return {
-    token: fcmToken,
-    deviceId: getOrCreateDeviceId(),
-    ...detectBrowserMetadata(),
-  };
+  return fetchRegisteredDeviceToken();
 }
 
 export async function revokeLocalFcmToken() {

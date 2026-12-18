@@ -9,12 +9,18 @@ import {
   ChevronLeft,
   ChevronRight,
   ClipboardList,
+  CreditCard,
+  FileSpreadsheet,
   FolderKanban,
   LayoutDashboard,
   LogOut,
   Menu,
+  MessageSquare,
+  Receipt,
   Settings,
+  Star,
   UserRound,
+  Users,
 } from "lucide-react";
 import logo from "../../assets/icons-opt/logo.webp";
 import {
@@ -67,27 +73,61 @@ export function PortalPublicShell({
   );
 }
 
-const FREELANCER_NAV = [
-  { key: "Dashboard", label: "Dashboard", icon: LayoutDashboard, to: "/freelancer/dashboard" },
-  { key: "Services", label: "Services", icon: Briefcase, to: "/freelancer/services" },
-  { key: "Portfolio", label: "Portfolio", icon: FolderKanban, to: "/freelancer/portfolio" },
-  { key: "My Profile", label: "My Profile", icon: UserRound, to: "/freelancer/profile" },
-  { key: "Notifications", label: "Notifications", icon: Bell, to: "/freelancer/notifications" },
-  { key: "Settings", label: "Settings", icon: Settings, to: "/freelancer/settings" },
+const FREELANCER_NAV_GROUPS = [
+  {
+    title: "",
+    items: [
+      { key: "Dashboard", label: "Dashboard", icon: LayoutDashboard, to: "/freelancer/dashboard" },
+      { key: "Services", label: "Services", icon: Briefcase, to: "/freelancer/services" },
+      { key: "Portfolio", label: "Portfolio", icon: FolderKanban, to: "/freelancer/portfolio" },
+      { key: "My Profile", label: "My Profile", icon: UserRound, to: "/freelancer/profile" },
+      { key: "Notifications", label: "Notifications", icon: Bell, to: "/freelancer/notifications" },
+      { key: "Settings", label: "Settings", icon: Settings, to: "/freelancer/settings" },
+    ],
+  },
 ];
 
-const CLIENT_NAV = [
-  { key: "Dashboard", label: "Dashboard", icon: LayoutDashboard, to: "/client/dashboard" },
-  { key: "My Enquiries", label: "My Enquiries", icon: ClipboardList, to: "/client/enquiries" },
-  { key: "My Profile", label: "My Profile", icon: UserRound, to: "/client/profile" },
-  { key: "Notifications", label: "Notifications", icon: Bell, to: "/client/notifications" },
-  { key: "Settings", label: "Settings", icon: Settings, to: "/client/settings" },
+const CLIENT_NAV_GROUPS = [
+  {
+    title: "OVERVIEW",
+    items: [
+      { key: "Dashboard", label: "Dashboard", icon: LayoutDashboard, to: "/client/dashboard" },
+      { key: "My Enquiries", label: "My Enquiries", icon: ClipboardList, to: "/client/enquiries" },
+    ],
+  },
+  {
+    title: "MARKETPLACE",
+    items: [
+      { key: "Find Freelancers", label: "Find Freelancers", icon: Users, to: "/client/find-freelancers" },
+      { key: "My Hires", label: "My Hires", icon: Briefcase, to: "/client/hires" },
+      { key: "My Projects", label: "My Projects", icon: FolderKanban, to: "/client/projects" },
+      { key: "My Quotations", label: "My Quotations", icon: FileSpreadsheet, to: "/client/quotations" },
+      { key: "Messages", label: "Messages", icon: MessageSquare, to: "/client/messages" },
+    ],
+  },
+  {
+    title: "FINANCIAL",
+    items: [
+      { key: "Payments", label: "Payments", icon: CreditCard, to: "/client/payments" },
+      { key: "Invoices", label: "Invoices", icon: Receipt, to: "/client/invoices" },
+    ],
+  },
+  {
+    title: "ACCOUNT",
+    items: [
+      { key: "My Profile", label: "My Profile", icon: UserRound, to: "/client/profile" },
+      { key: "Reviews & Ratings", label: "Reviews & Ratings", icon: Star, to: "/client/reviews" },
+      { key: "Notifications", label: "Notifications", icon: Bell, to: "/client/notifications" },
+      { key: "Settings", label: "Settings", icon: Settings, to: "/client/settings" },
+    ],
+  },
 ];
 
 export function PortalDashboardShell({
   roleLabel,
   user,
   activeSection,
+  pageTitle,
   breadcrumbs,
   unreadCountOverride,
   onLogout,
@@ -104,13 +144,22 @@ export function PortalDashboardShell({
   const notifRef = useRef(null);
   const navigate = useNavigate();
 
-  const { lastForegroundMessage } = usePushNotifications({
+  const isFreelancer = user?.role === "freelancer" || roleLabel === "Freelancer Portal";
+  const portalRole = user?.role || (isFreelancer ? "freelancer" : "client");
+
+  const {
+    lastForegroundMessage,
+    permission,
+    currentDeviceTokenPresent,
+    activeDevicesCount,
+  } = usePushNotifications({
     authMode: "portal",
+    portalRole,
+    userId: user?.id || "",
     enabled: Boolean(user?.id),
   });
 
-  const isFreelancer = user?.role === "freelancer";
-  const navItems = isFreelancer ? FREELANCER_NAV : CLIENT_NAV;
+  const navGroups = isFreelancer ? FREELANCER_NAV_GROUPS : CLIENT_NAV_GROUPS;
   const dashboardPath = isFreelancer ? "/freelancer/dashboard" : "/client/dashboard";
   const profilePath = isFreelancer ? "/freelancer/profile" : "/client/profile";
   const notificationsPath = isFreelancer
@@ -153,12 +202,36 @@ export function PortalDashboardShell({
 
   useEffect(() => {
     if (!lastForegroundMessage) return undefined;
+    if (
+      lastForegroundMessage.recipientRole &&
+      lastForegroundMessage.recipientRole !== portalRole
+    ) {
+      return undefined;
+    }
     setForegroundBanner(lastForegroundMessage);
     refreshBell();
     const timer = window.setTimeout(() => setForegroundBanner(null), 6500);
     return () => window.clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [lastForegroundMessage?.receivedAt]);
+  }, [lastForegroundMessage?.receivedAt, portalRole]);
+
+  useEffect(() => {
+    if (typeof navigator === "undefined" || !("serviceWorker" in navigator)) {
+      return undefined;
+    }
+    const handleSwMessage = (event) => {
+      if (event?.data?.type === "SMT_NOTIFICATION_CLICK" && event?.data?.actionUrl) {
+        const dest = String(event.data.actionUrl);
+        if (dest.startsWith("/")) {
+          navigate(dest);
+        }
+      }
+    };
+    navigator.serviceWorker.addEventListener("message", handleSwMessage);
+    return () => {
+      navigator.serviceWorker.removeEventListener("message", handleSwMessage);
+    };
+  }, [navigate]);
 
   useEffect(() => {
     if (!profileMenuOpen && !notifMenuOpen) return undefined;
@@ -244,33 +317,42 @@ export function PortalDashboardShell({
             </button>
           </div>
 
-          <nav className="mt-5 flex-1 space-y-1.5 overflow-y-auto" aria-label={`${roleLabel} navigation`}>
-            {navItems.map((item) => {
-              const Icon = item.icon;
-              return (
-                <NavLink
-                  key={item.key}
-                  to={item.to}
-                  end={item.key === "Dashboard"}
-                  onClick={() => setSidebarOpen(false)}
-                  className={({ isActive }) =>
-                    `flex min-h-[44px] w-full items-center gap-2.5 rounded-md px-3.5 py-2.5 text-sm font-semibold transition ${
-                      isActive || activeSection === item.key
-                        ? "bg-[#092754] text-white shadow-sm"
-                        : "text-[#111d36] hover:bg-[#fff8e9]"
-                    }`
-                  }
-                >
-                  <Icon size={17} aria-hidden="true" />
-                  <span className="flex-1 truncate">{item.label}</span>
-                  {item.key === "Notifications" && unreadCount > 0 ? (
-                    <span className="rounded-md bg-[#c28b22] px-2 py-0.5 text-[10px] font-extrabold text-[#092754]">
-                      {unreadCount}
-                    </span>
-                  ) : null}
-                </NavLink>
-              );
-            })}
+          <nav className="mt-4 flex-1 space-y-4 overflow-y-auto pr-1" aria-label={`${roleLabel} navigation`}>
+            {navGroups.map((group, gIdx) => (
+              <div key={group.title || `group-${gIdx}`} className="space-y-1">
+                {group.title ? (
+                  <p className="px-3 pb-1 text-[10px] font-extrabold uppercase tracking-[0.12em] text-[#8c5e0f]">
+                    {group.title}
+                  </p>
+                ) : null}
+                {group.items.map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <NavLink
+                      key={item.key}
+                      to={item.to}
+                      end={item.key === "Dashboard"}
+                      onClick={() => setSidebarOpen(false)}
+                      className={({ isActive }) =>
+                        `flex min-h-[40px] w-full items-center gap-2.5 rounded-lg px-3 py-2 text-[13px] font-semibold transition ${
+                          isActive || activeSection === item.key
+                            ? "bg-[#092754] text-white shadow-sm"
+                            : "text-[#111d36] hover:bg-[#fff8e9]"
+                        }`
+                      }
+                    >
+                      <Icon size={16} aria-hidden="true" />
+                      <span className="flex-1 truncate">{item.label}</span>
+                      {item.key === "Notifications" && unreadCount > 0 ? (
+                        <span className="rounded-md bg-[#c28b22] px-2 py-0.5 text-[10px] font-extrabold text-[#092754]">
+                          {unreadCount}
+                        </span>
+                      ) : null}
+                    </NavLink>
+                  );
+                })}
+              </div>
+            ))}
           </nav>
 
           <div className="mt-4 space-y-2 border-t border-[#ede1c6] pt-3">
@@ -311,33 +393,38 @@ export function PortalDashboardShell({
               >
                 <Menu size={18} />
               </button>
-              <nav aria-label="Breadcrumb" className="min-w-0">
-                <ol className="flex flex-wrap items-center gap-1 text-xs sm:text-sm">
-                  {crumbs.map((c, idx) => (
-                    <li key={c.label} className="flex items-center gap-1 min-w-0">
-                      {idx > 0 && (
-                        <ChevronRight
-                          size={14}
-                          className="shrink-0 text-[#8c5e0f]"
-                          aria-hidden="true"
-                        />
-                      )}
-                      {c.to && idx < crumbs.length - 1 ? (
-                        <Link
-                          to={c.to}
-                          className="truncate font-semibold text-[#8c5e0f] hover:underline"
-                        >
-                          {c.label}
-                        </Link>
-                      ) : (
-                        <span className="truncate font-extrabold text-[#092754]">
-                          {c.label}
-                        </span>
-                      )}
-                    </li>
-                  ))}
-                </ol>
-              </nav>
+              <div className="min-w-0">
+                <nav aria-label="Breadcrumb" className="min-w-0">
+                  <ol className="flex flex-wrap items-center gap-1 text-[11px] sm:text-xs">
+                    {crumbs.map((c, idx) => (
+                      <li key={c.label} className="flex items-center gap-1 min-w-0">
+                        {idx > 0 && (
+                          <ChevronRight
+                            size={12}
+                            className="shrink-0 text-[#8c5e0f]"
+                            aria-hidden="true"
+                          />
+                        )}
+                        {c.to && idx < crumbs.length - 1 ? (
+                          <Link
+                            to={c.to}
+                            className="truncate font-semibold text-[#8c5e0f] hover:underline"
+                          >
+                            {c.label}
+                          </Link>
+                        ) : (
+                          <span className="truncate font-bold text-[#092754]">
+                            {c.label}
+                          </span>
+                        )}
+                      </li>
+                    ))}
+                  </ol>
+                </nav>
+                <p className="truncate text-sm font-extrabold text-[#092754] sm:text-base">
+                  {pageTitle || activeSection}
+                </p>
+              </div>
             </div>
 
             <div className="flex shrink-0 items-center gap-2">
@@ -434,13 +521,24 @@ export function PortalDashboardShell({
                       )}
                     </div>
 
-                    <Link
-                      to={notificationsPath}
-                      onClick={() => setNotifMenuOpen(false)}
-                      className="mt-2.5 block rounded-md bg-[#092754] py-2 text-center text-xs font-bold text-white hover:bg-[#10376e]"
-                    >
-                      View All Notifications
-                    </Link>
+                    <div className="mt-2.5 space-y-1.5">
+                      {!(currentDeviceTokenPresent && permission === "granted" && activeDevicesCount > 0) && (
+                        <Link
+                          to={notificationsPath}
+                          onClick={() => setNotifMenuOpen(false)}
+                          className="block rounded-md border border-[#e2d2ae] bg-[#fff8e9] py-1.5 text-center text-[11px] font-bold text-[#8c5e0f] hover:bg-[#f6ead0]"
+                        >
+                          Enable Desktop Push Alerts →
+                        </Link>
+                      )}
+                      <Link
+                        to={notificationsPath}
+                        onClick={() => setNotifMenuOpen(false)}
+                        className="block rounded-md bg-[#092754] py-2 text-center text-xs font-bold text-white hover:bg-[#10376e]"
+                      >
+                        View All Notifications
+                      </Link>
+                    </div>
                   </div>
                 )}
               </div>
@@ -522,9 +620,9 @@ export function PortalDashboardShell({
               <div
                 role="status"
                 aria-live="polite"
-                className="mb-4 flex items-start justify-between gap-3 rounded-md border border-[#c28b22] bg-[#fffdf8] px-3 py-3 shadow-md"
+                className="mb-4 flex items-center justify-between gap-3 rounded-xl border border-[#c28b22] bg-white px-4 py-3 shadow-md"
               >
-                <div className="text-xs">
+                <div className="min-w-0 flex-1 text-xs">
                   <p className="font-extrabold text-[#092754]">
                     {foregroundBanner.title}
                   </p>
@@ -532,13 +630,25 @@ export function PortalDashboardShell({
                     {foregroundBanner.body}
                   </p>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => setForegroundBanner(null)}
-                  className="text-xs font-bold text-[#8c5e0f] hover:underline"
-                >
-                  Dismiss
-                </button>
+                <div className="flex shrink-0 items-center gap-2">
+                  {foregroundBanner.actionUrl &&
+                    foregroundBanner.actionUrl.startsWith("/") && (
+                      <Link
+                        to={foregroundBanner.actionUrl}
+                        onClick={() => setForegroundBanner(null)}
+                        className="rounded-md bg-[#092754] px-2.5 py-1 text-[11px] font-bold text-white hover:bg-[#10376e]"
+                      >
+                        Open
+                      </Link>
+                    )}
+                  <button
+                    type="button"
+                    onClick={() => setForegroundBanner(null)}
+                    className="text-xs font-bold text-[#8c5e0f] hover:underline"
+                  >
+                    Dismiss
+                  </button>
+                </div>
               </div>
             )}
             {children}

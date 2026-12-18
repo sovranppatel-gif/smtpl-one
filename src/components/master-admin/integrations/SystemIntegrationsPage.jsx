@@ -28,6 +28,7 @@ import {
 } from "../../../utils/portalAuthApi.js";
 import { getFirebaseWebConfig } from "../../../utils/firebaseClient.js";
 import { usePushNotifications } from "../../../hooks/usePushNotifications.js";
+import { BRAND_NAME } from "../../../config/brand.js";
 
 const STATUS_BADGE = {
   Verified: "border-emerald-200 bg-emerald-50 text-emerald-800",
@@ -430,7 +431,7 @@ export default function SystemIntegrationsPage() {
               {[
                 ["Email Provider", statusData?.smtp?.provider || "NOT_CONFIGURED"],
                 ["SMTP Status", statusData?.smtp?.status || "Not Configured"],
-                ["Sender Name", statusData?.smtp?.senderName || "Scholers Mediatech"],
+                ["Sender Name", statusData?.smtp?.senderName || BRAND_NAME],
                 ["Masked Sender", statusData?.smtp?.maskedSenderEmail || "Not configured"],
                 ["Verification Mode", statusData?.emailOtp?.mode || "otp"],
                 ["OTP Length", `${statusData?.emailOtp?.otpLength || 6} digits`],

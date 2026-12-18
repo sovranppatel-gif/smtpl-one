@@ -3,9 +3,10 @@
  * Shown when the API is unreachable (offline / server down).
  * Live /active responses replace these when available.
  */
+import { BRAND_NAME } from "../config/brand.js";
 
 export const FALLBACK_ABOUT = {
-  sectionLabel: "About Scholars Mediatech",
+  sectionLabel: `About ${BRAND_NAME}`,
   heading: "A product-minded partner, not just another agency.",
   descriptionOne:
     "We blend strategy, design and engineering to help ambitious brands launch and scale digital experiences that feel sharp, fast and effortless to use. Every project is handled by a compact senior team - no unnecessary layers, no copy-paste templates.",
@@ -29,10 +30,10 @@ export const FALLBACK_HERO_LEFT = {
   headlineLine1: "Building Your Creativity",
   headlineLine2: "Connect Your Community",
   bodyParagraph1:
-    "Scholars Media Tech is a collaborative digital platform designed to bring aspiring creators, students, and early-career professionals together under one community. We connect fresh talent with industry-relevant skills, expert guidance, practical projects, and a growing digital workforce. Our aim is to help individuals transform their creativity and potential into meaningful professional opportunities.",
-  highlightPhrase: "Scholars Media Tech",
+    `${BRAND_NAME} is a collaborative digital platform designed to bring aspiring creators, students, and early-career professionals together under one community. We connect fresh talent with industry-relevant skills, expert guidance, practical projects, and a growing digital workforce. Our aim is to help individuals transform their creativity and potential into meaningful professional opportunities.`,
+  highlightPhrase: BRAND_NAME,
   bodyParagraph2:
-    "Whether you are beginning your journey in technology, digital marketing, content creation, design, or social media, Scholars Media Tech provides a clear path to learn, practice, collaborate, and grow. Through our structured student internship programs, participants gain hands-on experience through live assignments, collaborative projects, mentor feedback, and community engagement. This helps them develop practical skills, create a strong portfolio, build a professional network, and become career-ready.",
+    `Whether you are beginning your journey in technology, digital marketing, content creation, design, or social media, ${BRAND_NAME} provides a clear path to learn, practice, collaborate, and grow. Through our structured student internship programs, participants gain hands-on experience through live assignments, collaborative projects, mentor feedback, and community engagement. This helps them develop practical skills, create a strong portfolio, build a professional network, and become career-ready.`,
   bulletPoints: [
     "Skill development and mentorship",
     "Internship and live-project experience",
@@ -46,7 +47,7 @@ export const FALLBACK_HERO_LEFT = {
   secondaryCtaLabel: "Apply for Internship",
   secondaryCtaPath: "#join-community",
   socialProofText:
-    "At Scholars Media Tech, we believe that talent grows faster when it is supported by the right skills, the right community, and real opportunities.",
+    `At ${BRAND_NAME}, we believe that talent grows faster when it is supported by the right skills, the right community, and real opportunities.`,
   socialProofAvatarUrls: [],
   isVisible: true,
   publishStatus: "published",

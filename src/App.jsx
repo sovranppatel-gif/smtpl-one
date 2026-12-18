@@ -81,6 +81,16 @@ const ClientProfilePage = lazy(() =>
     default: m.ClientProfilePage,
   }))
 );
+const ClientFindFreelancersPage = lazy(() =>
+  import("./components/portal/ClientMarketplacePages.jsx").then((m) => ({
+    default: m.ClientFindFreelancersPage,
+  }))
+);
+const ClientComingSoonPage = lazy(() =>
+  import("./components/portal/ClientMarketplacePages.jsx").then((m) => ({
+    default: m.ClientComingSoonPage,
+  }))
+);
 const NotificationsPage = lazy(
   () => import("./components/portal/NotificationsPage.jsx")
 );
@@ -253,10 +263,137 @@ const router = createBrowserRouter([
         ),
       },
       {
+        path: "/client/find-freelancers",
+        element: withRouteFallback(
+          <RequirePortalRole allowedRole="client" loginPath="/client/login">
+            <ClientFindFreelancersPage />
+          </RequirePortalRole>
+        ),
+      },
+      {
+        path: "/client/hires",
+        element: withRouteFallback(
+          <RequirePortalRole allowedRole="client" loginPath="/client/login">
+            <ClientComingSoonPage
+              sectionKey="My Hires"
+              title="My Hires & Contracts"
+              subtitle="Track hired freelancers, onboarding agreements, and active engagement terms once hiring workflows launch."
+              highlights={[
+                { title: "Offer & Hiring Records", description: "Manage accepted freelancer proposals and scope terms in one place." },
+                { title: "Managed Coordination", description: "Scholars Mediatech verifies every freelancer before onboarding." },
+                { title: "Direct Project Link", description: "Jump straight from an active hire into deliverables and milestones." },
+              ]}
+            />
+          </RequirePortalRole>
+        ),
+      },
+      {
+        path: "/client/projects",
+        element: withRouteFallback(
+          <RequirePortalRole allowedRole="client" loginPath="/client/login">
+            <ClientComingSoonPage
+              sectionKey="My Projects"
+              title="My Projects Workspace"
+              subtitle="Structured milestone tracking, file submissions, revision reviews, and delivery sign-offs will appear here."
+              highlights={[
+                { title: "Milestone Checkpoints", description: "Follow every stage from kickoff to final creative delivery." },
+                { title: "Revision Requests", description: "Keep feedback organized against each project deliverable." },
+                { title: "Completion History", description: "Archive delivered assets and completed work securely." },
+              ]}
+            />
+          </RequirePortalRole>
+        ),
+      },
+      {
+        path: "/client/quotations",
+        element: withRouteFallback(
+          <RequirePortalRole allowedRole="client" loginPath="/client/login">
+            <ClientComingSoonPage
+              sectionKey="My Quotations"
+              title="My Quotations & Proposals"
+              subtitle="Compare managed service quotes, timeline estimates, and scope breakdowns prepared against your enquiries."
+              highlights={[
+                { title: "Scope Breakdown", description: "Review deliverables, pricing tiers, and turnaround times clearly." },
+                { title: "Compare & Approve", description: "Accept or request revisions before a project begins." },
+                { title: "Linked to Enquiries", description: "Every quote links directly to your submitted service enquiry." },
+              ]}
+            />
+          </RequirePortalRole>
+        ),
+      },
+      {
+        path: "/client/messages",
+        element: withRouteFallback(
+          <RequirePortalRole allowedRole="client" loginPath="/client/login">
+            <ClientComingSoonPage
+              sectionKey="Messages"
+              title="Client Messages"
+              subtitle="Real-time managed conversations with project coordinators and hired freelancers are coming in the next phase."
+              highlights={[
+                { title: "Enquiry & Project Threads", description: "Organized conversations tied to each enquiry or active work." },
+                { title: "Desktop Push Alerts", description: "Receive instant desktop push alerts when new replies arrive." },
+                { title: "File Sharing", description: "Share briefs, references, and review feedback cleanly." },
+              ]}
+            />
+          </RequirePortalRole>
+        ),
+      },
+      {
+        path: "/client/payments",
+        element: withRouteFallback(
+          <RequirePortalRole allowedRole="client" loginPath="/client/login">
+            <ClientComingSoonPage
+              sectionKey="Payments"
+              title="Payments & Milestones"
+              subtitle="View milestone payment schedules, transaction receipts, and upcoming dues once marketplace billing is activated."
+              highlights={[
+                { title: "Milestone Tracking", description: "Track upcoming and completed stage payments cleanly." },
+                { title: "Secure Gateway", description: "Verified payment processing with instant receipt generation." },
+                { title: "Audit History", description: "Download payment records whenever your team needs them." },
+              ]}
+            />
+          </RequirePortalRole>
+        ),
+      },
+      {
+        path: "/client/invoices",
+        element: withRouteFallback(
+          <RequirePortalRole allowedRole="client" loginPath="/client/login">
+            <ClientComingSoonPage
+              sectionKey="Invoices"
+              title="GST Invoices & Billing Statements"
+              subtitle="Download GST-ready PDF invoices and billing summaries for your completed services and retainers."
+              highlights={[
+                { title: "PDF Downloads", description: "Clean downloadable tax invoices for your finance records." },
+                { title: "Business Details Sync", description: "Automatically uses your verified Client Profile details." },
+                { title: "Enquiry & Project Ref", description: "Every invoice references its service code cleanly." },
+              ]}
+            />
+          </RequirePortalRole>
+        ),
+      },
+      {
         path: "/client/profile",
         element: withRouteFallback(
           <RequirePortalRole allowedRole="client" loginPath="/client/login">
             <ClientProfilePage />
+          </RequirePortalRole>
+        ),
+      },
+      {
+        path: "/client/reviews",
+        element: withRouteFallback(
+          <RequirePortalRole allowedRole="client" loginPath="/client/login">
+            <ClientComingSoonPage
+              sectionKey="Reviews & Ratings"
+              title="Reviews & Ratings"
+              subtitle="Share verified feedback and ratings for freelancers after project completion."
+              highlights={[
+                { title: "Verified Work Reviews", description: "Only completed engagements can be rated for authenticity." },
+                { title: "Pending Feedback Queue", description: "Quickly rate recently delivered work in one place." },
+                { title: "Published History", description: "View and manage the reviews you have submitted." },
+              ]}
+            />
           </RequirePortalRole>
         ),
       },

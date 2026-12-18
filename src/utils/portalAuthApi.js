@@ -15,16 +15,27 @@ function adminAccountsUrl(path = "") {
   return `${API_URL}/api/master-admin/accounts${path}`;
 }
 
+function inferPortalRoleFromPath() {
+  if (typeof window === "undefined") return "";
+  const pathname = window.location?.pathname || "";
+  if (pathname.startsWith("/freelancer")) return "freelancer";
+  if (pathname.startsWith("/client")) return "client";
+  return "";
+}
+
 async function portalFetch(url, options = {}) {
+  const { portalRole: explicitRole, ...fetchOptions } = options;
+  const resolvedRole = explicitRole || inferPortalRoleFromPath();
   const headers = {
     "Content-Type": "application/json",
     "X-Requested-With": "XMLHttpRequest",
-    ...(options.headers || {}),
+    ...(resolvedRole ? { "X-Portal-Role": resolvedRole } : {}),
+    ...(fetchOptions.headers || {}),
   };
 
   const response = await fetchInFlightGet(url, {
     credentials: "include",
-    ...options,
+    ...fetchOptions,
     headers,
   });
 
@@ -113,20 +124,34 @@ export async function loginPortalAccount(payload) {
   });
 }
 
-export async function logoutPortalAccount() {
+export async function logoutPortalAccount(role = "") {
+  const resolvedRole = role || inferPortalRoleFromPath();
   const deviceToken = getStoredFcmToken();
   try {
     return await portalFetch(authUrl("/logout"), {
       method: "POST",
-      body: JSON.stringify(deviceToken ? { deviceToken } : {}),
+      portalRole: resolvedRole,
+      body: JSON.stringify({
+        ...(resolvedRole ? { role: resolvedRole } : {}),
+        ...(deviceToken ? { deviceToken } : {}),
+      }),
     });
   } finally {
     setStoredFcmToken("");
   }
 }
 
-export async function getPortalMe() {
-  return portalFetch(authUrl("/me"), { method: "GET" });
+export async function getPortalSessions() {
+  return portalFetch(authUrl("/sessions"), { method: "GET" });
+}
+
+export async function getPortalMe(role = "") {
+  const resolvedRole = role || inferPortalRoleFromPath();
+  const qs = resolvedRole ? `?role=${encodeURIComponent(resolvedRole)}` : "";
+  return portalFetch(authUrl(`/me${qs}`), {
+    method: "GET",
+    portalRole: resolvedRole,
+  });
 }
 
 export async function requestPasswordReset(email) {
@@ -431,7 +456,11 @@ function notificationsUrl(path = "") {
   return `${API_URL}/api/notifications${path}`;
 }
 
-function authModeFetch(url, options = {}, { useMasterAdmin = false } = {}) {
+function authModeFetch(
+  url,
+  options = {},
+  { useMasterAdmin = false, portalRole = "" } = {}
+) {
   if (useMasterAdmin) {
     return portalFetch(url, {
       ...options,
@@ -441,7 +470,21 @@ function authModeFetch(url, options = {}, { useMasterAdmin = false } = {}) {
       },
     });
   }
-  return portalFetch(url, options);
+  return portalFetch(url, {
+    ...options,
+    ...(portalRole ? { portalRole } : {}),
+  });
+}
+
+export async function sendDevTestPushNotification(payload = {}, opts = {}) {
+  return authModeFetch(
+    notificationsUrl("/dev/test-push"),
+    {
+      method: "POST",
+      body: JSON.stringify(payload),
+    },
+    opts
+  );
 }
 
 export async function registerNotificationDevice(payload, opts = {}) {

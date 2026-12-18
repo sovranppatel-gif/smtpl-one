@@ -15,10 +15,16 @@ function adminHeaders() {
 }
 
 export async function submitServiceEnquiry(payload) {
+  const pathname =
+    typeof window !== "undefined" ? window.location?.pathname || "" : "";
+  const portalRole = pathname.startsWith("/client") ? "client" : "";
   const response = await fetch(baseUrl(), {
     method: "POST",
     credentials: "include",
-    headers: { "Content-Type": "application/json" },
+    headers: {
+      "Content-Type": "application/json",
+      ...(portalRole ? { "X-Portal-Role": portalRole } : {}),
+    },
     body: JSON.stringify(payload),
   });
 

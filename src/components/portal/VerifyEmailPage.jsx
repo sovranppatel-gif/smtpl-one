@@ -37,6 +37,7 @@ export default function VerifyEmailPage() {
   const modeParam = searchParams.get("mode") || "";
   const oobCodeParam = searchParams.get("oobCode") || "";
   const emailParam = searchParams.get("email") || "";
+  const roleParam = searchParams.get("role") || "";
 
   const savedPending = loadPendingSession();
   const stateVerification = location.state?.verification || null;
@@ -60,14 +61,16 @@ export default function VerifyEmailPage() {
     location.state?.message || savedPending?.message || ""
   );
   const [verifiedRole, setVerifiedRole] = useState(
-    location.state?.role || savedPending?.role || ""
+    location.state?.role || roleParam || savedPending?.role || ""
   );
   const [firebaseEmailConfirm, setFirebaseEmailConfirm] = useState(emailParam);
   const [resendLoading, setResendLoading] = useState(false);
   const [resendNotice, setResendNotice] = useState("");
   const [cooldown, setCooldown] = useState(() => {
-    if (stateVerification?.resendAvailableAt) {
-      const ms = new Date(stateVerification.resendAvailableAt).getTime() - Date.now();
+    const raw =
+      stateVerification?.resendAvailableAt || savedPending?.resendAvailableAt;
+    if (raw) {
+      const ms = new Date(raw).getTime() - Date.now();
       return ms > 0 ? Math.ceil(ms / 1000) : 0;
     }
     return 0;
@@ -191,7 +194,11 @@ export default function VerifyEmailPage() {
         data.message ||
           "If an unverified account exists for that email, a new 6-digit OTP has been prepared."
       );
-      setCooldown(data.resendCooldownSeconds || 60);
+      const nextCooldown = data.resendCooldownSeconds || 60;
+      const resendAvailableAt =
+        data.resendAvailableAt ||
+        new Date(Date.now() + nextCooldown * 1000).toISOString();
+      setCooldown(nextCooldown);
       try {
         sessionStorage.setItem(
           PENDING_STORAGE_KEY,
@@ -199,6 +206,7 @@ export default function VerifyEmailPage() {
             email: cleanEmail,
             role: verifiedRole,
             message: data.message,
+            resendAvailableAt,
           })
         );
       } catch {

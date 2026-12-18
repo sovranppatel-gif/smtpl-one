@@ -35,7 +35,7 @@ function formatWhen(iso) {
 }
 
 export default function NotificationsPage({ role = "freelancer" }) {
-  const { user, logout } = usePortalAuth();
+  const { user, logout } = usePortalAuth(role);
   const isFreelancer = role === "freelancer";
   const roleLabel = isFreelancer ? "Freelancer Portal" : "Client Portal";
 
@@ -45,13 +45,23 @@ export default function NotificationsPage({ role = "freelancer" }) {
     preferences,
     activeDevicesCount,
     currentDeviceTokenPresent,
+    lastRegisteredAt,
+    registrationStatusLabel,
     busy: pushBusy,
+    testing: pushTesting,
     error: pushError,
     notice: pushNotice,
+    testResult,
     enablePush,
     disablePush,
     savePreferences,
-  } = usePushNotifications({ authMode: "portal", enabled: Boolean(user?.id) });
+    sendTestPush,
+  } = usePushNotifications({
+    authMode: "portal",
+    portalRole: role,
+    userId: user?.id || "",
+    enabled: Boolean(user?.id),
+  });
 
   const [rows, setRows] = useState([]);
   const [unreadCount, setUnreadCount] = useState(0);
@@ -88,6 +98,14 @@ export default function NotificationsPage({ role = "freelancer" }) {
 
   useEffect(() => {
     loadNotifications();
+  }, [loadNotifications]);
+
+  useEffect(() => {
+    const handlePush = () => {
+      loadNotifications();
+    };
+    window.addEventListener("smt:push-received", handlePush);
+    return () => window.removeEventListener("smt:push-received", handlePush);
   }, [loadNotifications]);
 
   const handleMarkRead = async (id) => {
@@ -197,17 +215,24 @@ export default function NotificationsPage({ role = "freelancer" }) {
                 </h2>
                 <p className="mt-1 text-xs text-[#455168]">
                   Permission Status:{" "}
-                  <strong className="text-[#092754]">{permissionLabel}</strong>
+                  <strong className="text-[#092754]">{permissionLabel}</strong>{" "}
+                  · Registration:{" "}
+                  <strong className="text-[#092754]">{registrationStatusLabel}</strong>
                 </p>
+                {lastRegisteredAt && (
+                  <p className="mt-0.5 text-[11px] text-[#455168]">
+                    Last synced: {formatWhen(lastRegisteredAt)}
+                  </p>
+                )}
               </div>
               <span
                 className={`rounded-md border px-2.5 py-0.5 text-[10px] font-bold ${
-                  currentDeviceTokenPresent && permission === "granted"
+                  currentDeviceTokenPresent && permission === "granted" && activeDevicesCount > 0
                     ? "border-emerald-200 bg-emerald-50 text-emerald-800"
                     : "border-[#e2d2ae] bg-[#fff8e9] text-[#8c5e0f]"
                 }`}
               >
-                {currentDeviceTokenPresent && permission === "granted"
+                {currentDeviceTokenPresent && permission === "granted" && activeDevicesCount > 0
                   ? "Device Active"
                   : "Inactive"}
               </span>
@@ -246,6 +271,13 @@ export default function NotificationsPage({ role = "freelancer" }) {
                 {pushNotice}
               </p>
             )}
+            {testResult && (
+              <p className="mt-2 rounded-md border border-slate-200 bg-slate-50 p-2 text-[11px] text-slate-700">
+                FCM status: <strong>{testResult.pushStatus}</strong> (accepted{" "}
+                {testResult.pushSuccessCount}/{testResult.activeDevicesCount})
+                {testResult.errorReason ? ` · ${testResult.errorReason}` : ""}
+              </p>
+            )}
 
             <div className="mt-4 flex flex-wrap gap-2">
               <button
@@ -260,7 +292,7 @@ export default function NotificationsPage({ role = "freelancer" }) {
                 className="inline-flex min-h-[40px] items-center gap-1.5 rounded-md bg-[#092754] px-3 py-2 text-xs font-bold text-white hover:bg-[#10376e] disabled:opacity-50"
               >
                 <Bell size={14} />
-                {currentDeviceTokenPresent && permission === "granted"
+                {currentDeviceTokenPresent && permission === "granted" && activeDevicesCount > 0
                   ? "Refresh Push Registration"
                   : "Enable Push Notifications"}
               </button>
@@ -272,6 +304,27 @@ export default function NotificationsPage({ role = "freelancer" }) {
                   className="inline-flex min-h-[40px] items-center gap-1.5 rounded-md border border-[#e2d2ae] bg-white px-3.5 py-2 text-xs font-bold text-[#092754] hover:bg-[#fff8e9] disabled:opacity-50"
                 >
                   <BellOff size={14} /> Disable Push Notifications
+                </button>
+              )}
+              {import.meta.env.DEV && (
+                <button
+                  type="button"
+                  disabled={
+                    pushTesting ||
+                    pushBusy ||
+                    !(currentDeviceTokenPresent && permission === "granted" && activeDevicesCount > 0)
+                  }
+                  onClick={async () => {
+                    await sendTestPush({
+                      actionUrl: isFreelancer
+                        ? "/freelancer/notifications"
+                        : "/client/notifications",
+                    });
+                    await loadNotifications();
+                  }}
+                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-md border border-[#c28b22] bg-[#fff8e9] px-3 py-2 text-xs font-bold text-[#8c5e0f] hover:bg-[#f6ead0] disabled:opacity-50"
+                >
+                  Send Test Push
                 </button>
               )}
             </div>

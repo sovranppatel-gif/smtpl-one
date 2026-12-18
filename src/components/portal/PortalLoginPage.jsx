@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import {
   AlertCircle,
   ArrowRight,
@@ -17,24 +17,41 @@ import { usePortalAuth } from "../../context/portalAuth.jsx";
 export default function PortalLoginPage({ role = "freelancer" }) {
   const isFreelancer = role === "freelancer";
   const navigate = useNavigate();
-  const { user, setAuthenticatedUser } = usePortalAuth();
+  const location = useLocation();
+  const [searchParams] = useSearchParams();
+  const { sessions, setAuthenticatedUser } = usePortalAuth(role);
+  const currentRoleUser = sessions?.[role] || null;
+  const otherRole = isFreelancer ? "client" : "freelancer";
+  const otherRoleActive = Boolean(sessions?.[otherRole]);
 
-  const [email, setEmail] = useState("");
+  const [email, setEmail] = useState(
+    () => location.state?.email || searchParams.get("email") || ""
+  );
   const [password, setPassword] = useState("");
   const [showPass, setShowPass] = useState(false);
   const [rememberMe, setRememberMe] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [notice, setNotice] = useState(() => location.state?.notice || "");
   const [error, setError] = useState("");
   const [errorCode, setErrorCode] = useState("");
 
   useEffect(() => {
-    if (!user) return;
-    if (user.role === "freelancer") {
-      navigate("/freelancer/dashboard", { replace: true });
-    } else if (user.role === "client") {
-      navigate("/client/dashboard", { replace: true });
+    const incomingEmail = location.state?.email || searchParams.get("email") || "";
+    if (incomingEmail) {
+      setEmail((prev) => prev || incomingEmail);
     }
-  }, [user, navigate]);
+    if (location.state?.notice) {
+      setNotice(location.state.notice);
+    }
+  }, [location.state, searchParams]);
+
+  useEffect(() => {
+    if (!currentRoleUser) return;
+    navigate(
+      role === "client" ? "/client/dashboard" : "/freelancer/dashboard",
+      { replace: true }
+    );
+  }, [currentRoleUser, role, navigate]);
 
   const handleSubmit = async (event) => {
     event.preventDefault();
@@ -47,6 +64,7 @@ export default function PortalLoginPage({ role = "freelancer" }) {
     setLoading(true);
     setError("");
     setErrorCode("");
+    setNotice("");
     try {
       const data = await loginPortalAccount({
         email: email.trim(),
@@ -149,7 +167,36 @@ export default function PortalLoginPage({ role = "freelancer" }) {
             Enter your verified email and password.
           </p>
 
+          {otherRoleActive && (
+            <div className="mt-3 rounded-md border border-[#e2d2ae] bg-[#fff8e9] px-3 py-2 text-[11.5px] text-[#092754]">
+              A{" "}
+              <strong className="font-bold">
+                {isFreelancer ? "Client" : "Freelancer"}
+              </strong>{" "}
+              session is active in this browser. You can sign in here without
+              closing it{" "}
+              <Link
+                to={isFreelancer ? "/client/dashboard" : "/freelancer/dashboard"}
+                className="font-bold text-[#8c5e0f] underline"
+              >
+                (Open {isFreelancer ? "Client" : "Freelancer"} Dashboard)
+              </Link>
+              .
+            </div>
+          )}
+
           <form onSubmit={handleSubmit} noValidate className="mt-5 grid gap-4">
+            {notice && !error && (
+              <div
+                role="status"
+                aria-live="polite"
+                className="flex items-start gap-2 rounded-md border border-emerald-200 bg-emerald-50 p-3 text-xs font-semibold text-emerald-900"
+              >
+                <CheckCircle2 size={16} className="mt-0.5 shrink-0 text-emerald-700" />
+                <span>{notice}</span>
+              </div>
+            )}
+
             {error && (
               <div
                 role="alert"
@@ -161,7 +208,7 @@ export default function PortalLoginPage({ role = "freelancer" }) {
                 </div>
                 {errorCode === "EMAIL_NOT_VERIFIED" && (
                   <Link
-                    to={`/verify-email?email=${encodeURIComponent(email.trim())}`}
+                    to={`/verify-email?email=${encodeURIComponent(email.trim())}&role=${encodeURIComponent(role)}`}
                     className="mt-2 inline-block font-bold text-[#092754] underline"
                   >
                     Go to Email Verification →
@@ -204,7 +251,11 @@ export default function PortalLoginPage({ role = "freelancer" }) {
                   Password
                 </label>
                 <Link
-                  to="/forgot-password"
+                  to={
+                    email.trim()
+                      ? `/forgot-password?email=${encodeURIComponent(email.trim())}&role=${encodeURIComponent(role)}`
+                      : `/forgot-password?role=${encodeURIComponent(role)}`
+                  }
                   className="text-xs font-bold text-[#8c5e0f] hover:underline"
                 >
                   Forgot password?

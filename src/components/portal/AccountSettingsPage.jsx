@@ -12,11 +12,12 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { PortalDashboardShell } from "./PortalLayout.jsx";
+import PushNotificationCard from "./PushNotificationCard.jsx";
 import { usePortalAuth } from "../../context/portalAuth.jsx";
 import { changePortalPassword } from "../../utils/portalAuthApi.js";
 
 export default function AccountSettingsPage({ role = "freelancer" }) {
-  const { user, logout, setAuthenticatedUser } = usePortalAuth();
+  const { user, logout, setAuthenticatedUser } = usePortalAuth(role);
   const navigate = useNavigate();
   const isFreelancer = role === "freelancer";
   const roleLabel = isFreelancer ? "Freelancer Portal" : "Client Portal";
@@ -269,6 +270,8 @@ export default function AccountSettingsPage({ role = "freelancer" }) {
             </button>
           </form>
         </section>
+
+        <PushNotificationCard user={user} role={role} />
 
         <section className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-[#e2d2ae] bg-[#fffdf8] p-3">
           <div>

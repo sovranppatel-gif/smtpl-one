@@ -1,9 +1,10 @@
 import { API_URL } from "./api.js";
 import { getMasterAdminToken } from "./masterAdminAuth.js";
+import { BRAND_NAME, BRAND_TAGLINE } from "../config/brand.js";
 
 export const defaultLandingSettings = {
-  companyName: "Scholars Mediatech",
-  tagline: "Building Your Creativity - Connect Your Community",
+  companyName: BRAND_NAME,
+  tagline: BRAND_TAGLINE,
   contactPhone: "+919340065550",
   contactEmail: "scholarsmediatech@gmail.com",
   socialLinks: {

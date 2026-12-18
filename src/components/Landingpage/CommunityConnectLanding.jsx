@@ -12,6 +12,7 @@ import clientIcon from "../../assets/icons-opt/3.webp";
 import secureIcon from "../../assets/icons-opt/4.webp";
 import { usePublicServicesCatalog } from "../../hooks/usePublicServicesCatalog.js";
 import { ServiceEnquiryModal } from "./ServiceModals.jsx";
+import { BRAND_NAME } from "../../config/brand.js";
 import {
   ArrowLeft,
   ArrowRight,
@@ -157,7 +158,7 @@ function formatWhatsAppHref(phone = "") {
 }
 
 function splitCompanyBrand(rawName) {
-  const clean = (rawName || "Scholars Mediatech")
+  const clean = (rawName || BRAND_NAME)
     .replace(/\s+pvt\.?\s*ltd\.?$/i, "")
     .trim();
   const match = clean.match(/^(.*?)(mediatech)(.*)$/i);

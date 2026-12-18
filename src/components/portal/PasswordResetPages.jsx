@@ -20,10 +20,40 @@ import {
 } from "../../utils/portalAuthApi.js";
 
 const PENDING_RESET_KEY = "smt_pending_reset_email";
+const PENDING_RESET_COOLDOWN_KEY = "smt_pending_reset_cooldown_until";
+
+function saveResetCooldown(seconds) {
+  const sec = Number(seconds) || 0;
+  if (sec <= 0) return;
+  try {
+    sessionStorage.setItem(
+      PENDING_RESET_COOLDOWN_KEY,
+      String(Date.now() + sec * 1000)
+    );
+  } catch {
+    // ignore
+  }
+}
+
+function loadResetCooldownRemaining(fallbackSeconds = 0) {
+  try {
+    const raw = sessionStorage.getItem(PENDING_RESET_COOLDOWN_KEY);
+    if (raw) {
+      const ms = Number(raw) - Date.now();
+      if (ms > 0) return Math.ceil(ms / 1000);
+    }
+  } catch {
+    // ignore
+  }
+  return Number(fallbackSeconds) || 0;
+}
 
 export function ForgotPasswordPage() {
+  const [searchParams] = useSearchParams();
   const navigate = useNavigate();
-  const [email, setEmail] = useState("");
+  const initialEmail = searchParams.get("email") || "";
+  const initialRole = searchParams.get("role") || "";
+  const [email, setEmail] = useState(initialEmail);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
@@ -46,11 +76,15 @@ export function ForgotPasswordPage() {
       } catch {
         // ignore
       }
-      navigate(`/reset-password?email=${encodeURIComponent(cleanEmail)}`, {
+      const cooldownSec = data.resendCooldownSeconds || 60;
+      saveResetCooldown(cooldownSec);
+      const roleQuery = initialRole ? `&role=${encodeURIComponent(initialRole)}` : "";
+      navigate(`/reset-password?email=${encodeURIComponent(cleanEmail)}${roleQuery}`, {
         state: {
           email: cleanEmail,
+          role: initialRole,
           notice: msg,
-          resendCooldownSeconds: data.resendCooldownSeconds || 60,
+          resendCooldownSeconds: cooldownSec,
         },
       });
     } catch (err) {
@@ -148,10 +182,12 @@ export function ForgotPasswordPage() {
 }
 
 export function ResetPasswordPage() {
+  const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const location = useLocation();
   const tokenParam = searchParams.get("token") || "";
   const emailParam = searchParams.get("email") || "";
+  const roleParam = searchParams.get("role") || location.state?.role || "";
 
   let fallbackEmail = "";
   try {
@@ -170,7 +206,9 @@ export function ResetPasswordPage() {
   const [showPass, setShowPass] = useState(false);
   const [loading, setLoading] = useState(false);
   const [resendLoading, setResendLoading] = useState(false);
-  const [cooldown, setCooldown] = useState(location.state?.resendCooldownSeconds || 0);
+  const [cooldown, setCooldown] = useState(() =>
+    loadResetCooldownRemaining(location.state?.resendCooldownSeconds || 0)
+  );
   const [notice, setNotice] = useState(location.state?.notice || "");
   const [error, setError] = useState("");
   const [doneRole, setDoneRole] = useState("");
@@ -222,7 +260,9 @@ export function ResetPasswordPage() {
       setNotice(
         res.message || "If an account exists, a fresh reset OTP has been sent."
       );
-      setCooldown(res.resendCooldownSeconds || 60);
+      const nextCooldown = res.resendCooldownSeconds || 60;
+      saveResetCooldown(nextCooldown);
+      setCooldown(nextCooldown);
     } catch (err) {
       setError(err?.message || "Unable to resend OTP.");
     } finally {
@@ -261,13 +301,29 @@ export function ResetPasswordPage() {
         password,
         confirmPassword,
       });
-      setDoneRole(data.role || "freelancer");
-      setDoneMsg(data.message || "Password updated successfully.");
+      const targetRole = data.role || roleParam || "freelancer";
+      const targetLoginPath =
+        targetRole === "client" ? "/client/login" : "/freelancer/login";
+      const successNotice = "Password reset successful. You can now log in.";
+      setDoneRole(targetRole);
+      setDoneMsg(successNotice);
       try {
         sessionStorage.removeItem(PENDING_RESET_KEY);
+        sessionStorage.removeItem(PENDING_RESET_COOLDOWN_KEY);
+        sessionStorage.removeItem("smt_pending_verify");
       } catch {
         // ignore
       }
+      navigate(
+        `${targetLoginPath}${email.trim() ? `?email=${encodeURIComponent(email.trim())}` : ""}`,
+        {
+          replace: true,
+          state: {
+            email: email.trim(),
+            notice: successNotice,
+          },
+        }
+      );
     } catch (err) {
       setError(err?.message || "Unable to reset password.");
     } finally {
