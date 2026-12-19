@@ -188,6 +188,8 @@ export async function fetchCategoryFreelancers(
   slug,
   {
     page = 1,
+    primaryPage,
+    additionalPage,
     limit = 12,
     search = "",
     subcategory = "",
@@ -202,6 +204,8 @@ export async function fetchCategoryFreelancers(
 ) {
   const params = new URLSearchParams();
   params.set("page", String(page));
+  if (primaryPage) params.set("primaryPage", String(primaryPage));
+  if (additionalPage) params.set("additionalPage", String(additionalPage));
   params.set("limit", String(limit));
   if (search.trim()) params.set("search", search.trim());
   if (subcategory) params.set("subcategory", subcategory);
@@ -229,10 +233,29 @@ export async function fetchCategoryFreelancers(
     response,
     "Unable to load category freelancers."
   );
+  const freelancers = Array.isArray(data.freelancers) ? data.freelancers : [];
+  const primaryFreelancers = Array.isArray(data.primaryFreelancers)
+    ? data.primaryFreelancers
+    : freelancers.filter((f) => f.isPrimaryService !== false);
+  const primaryIds = new Set(primaryFreelancers.map((f) => f.publicId));
+  const additionalFreelancers = (
+    Array.isArray(data.additionalFreelancers)
+      ? data.additionalFreelancers
+      : freelancers.filter((f) => f.isPrimaryService === false)
+  ).filter((f) => !primaryIds.has(f.publicId));
+
   return {
     ...data,
     category: data.category ? formatPublicCategoryForUi(data.category) : null,
-    freelancers: Array.isArray(data.freelancers) ? data.freelancers : [],
+    primaryFreelancers,
+    additionalFreelancers,
+    freelancers,
+    primaryTotal:
+      data.primaryTotal ?? data.primaryPagination?.total ?? primaryFreelancers.length,
+    additionalTotal:
+      data.additionalTotal ??
+      data.additionalPagination?.total ??
+      additionalFreelancers.length,
   };
 }
 

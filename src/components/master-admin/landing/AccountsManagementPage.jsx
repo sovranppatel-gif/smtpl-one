@@ -316,6 +316,7 @@ export default function AccountsManagementPage({ role }) {
                     {isFreelancer ? 'Profession & Services' : 'Client Type'}
                   </th>
                   {isFreelancer ? <th className="px-3 py-3">Profile</th> : null}
+                  {isFreelancer ? <th className="px-3 py-3">Portfolio &amp; Storage</th> : null}
                   <th className="px-3 py-3">Email Verified</th>
                   {isFreelancer ? <th className="px-3 py-3">Approval</th> : null}
                   <th className="px-3 py-3">Status</th>
@@ -369,6 +370,18 @@ export default function AccountsManagementPage({ role }) {
                     {isFreelancer ? (
                       <td className="px-3 py-3 text-xs font-semibold text-[#092754]">
                         {row.profile?.profileCompletion ?? 0}%
+                      </td>
+                    ) : null}
+                    {isFreelancer ? (
+                      <td className="px-3 py-3 text-xs text-[#25334a]">
+                        <p className="font-bold text-[#092754]">
+                          {row.portfolioSummary?.projectCount ?? 0}/5 projects ·{' '}
+                          {row.portfolioSummary?.usedMb ?? 0} / 100 MB
+                        </p>
+                        <p className="text-[11px] text-[#5c667d]">
+                          {row.portfolioSummary?.imageCount ?? 0} img ·{' '}
+                          {row.portfolioSummary?.videoCount ?? 0} vid
+                        </p>
                       </td>
                     ) : null}
                     <td className="px-3 py-3 text-xs">
@@ -602,13 +615,15 @@ export default function AccountsManagementPage({ role }) {
                   </div>
                   <div className="rounded-md border border-[#ede1c6] bg-white p-3.5 text-xs">
                     <p className="font-bold text-[#092754]">
-                      Portfolio Items ({selected.portfolio?.length || 0})
+                      Portfolio Items ({selected.portfolio?.length || 0}/5 ·{' '}
+                      {selected.portfolioQuota?.usedMb ?? 0} / 100 MB)
                     </p>
                     {selected.portfolio?.length ? (
                       <ul className="mt-2 space-y-1.5">
                         {selected.portfolio.map((p) => (
                           <li key={p._id} className="truncate text-[#25334a]">
-                            • <strong>{p.title}</strong> ({p.serviceName})
+                            • <strong>{p.title}</strong> ({p.serviceName} ·{' '}
+                            {p.status === 'DRAFT' || p.isVisible === false ? 'Draft' : 'Published'})
                           </li>
                         ))}
                       </ul>

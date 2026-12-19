@@ -56,6 +56,9 @@ const FreelancerServicesPage = lazy(
 const FreelancerPortfolioPage = lazy(
   () => import("./components/portal/FreelancerPortfolioPage.jsx")
 );
+const FreelancerPortfolioEditorPage = lazy(
+  () => import("./components/portal/FreelancerPortfolioEditorPage.jsx")
+);
 const FreelancerProfilePage = lazy(() =>
   import("./components/portal/FreelancerPages.jsx").then((m) => ({
     default: m.FreelancerProfilePage,
@@ -200,6 +203,28 @@ const router = createBrowserRouter([
             loginPath="/freelancer/login"
           >
             <FreelancerPortfolioPage />
+          </RequirePortalRole>
+        ),
+      },
+      {
+        path: "/freelancer/portfolio/new",
+        element: withRouteFallback(
+          <RequirePortalRole
+            allowedRole="freelancer"
+            loginPath="/freelancer/login"
+          >
+            <FreelancerPortfolioEditorPage />
+          </RequirePortalRole>
+        ),
+      },
+      {
+        path: "/freelancer/portfolio/edit/:projectId",
+        element: withRouteFallback(
+          <RequirePortalRole
+            allowedRole="freelancer"
+            loginPath="/freelancer/login"
+          >
+            <FreelancerPortfolioEditorPage />
           </RequirePortalRole>
         ),
       },

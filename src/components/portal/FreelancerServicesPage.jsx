@@ -257,7 +257,10 @@ export default function FreelancerServicesPage() {
       };
 
       if (editingItem) {
-        await updateFreelancerService(editingItem._id, payload);
+        await updateFreelancerService(editingItem._id, {
+          ...payload,
+          ...(editingItem.approvalStatus === "REJECTED" ? { resubmit: true } : {}),
+        });
         setBannerMessage("Updated your service offering successfully.");
       } else {
         await createFreelancerService(payload);
@@ -472,6 +475,19 @@ export default function FreelancerServicesPage() {
                             <span className="inline-flex items-center gap-1 rounded-md bg-[#c28b22] px-2.5 py-0.5 text-[10px] font-bold text-white">
                               <Star size={11} className="fill-current" /> Primary
                             </span>
+                          ) : (
+                            <span className="rounded-md border border-[#d5c5a3] bg-[#fffdf8] px-2 py-0.5 text-[10px] font-bold text-[#092754]">
+                              Additional
+                            </span>
+                          )}
+                          {item.approvalStatus === "PENDING_APPROVAL" ? (
+                            <span className="rounded-md border border-amber-300 bg-amber-50 px-2 py-0.5 text-[10px] font-bold text-amber-800">
+                              Pending Approval
+                            </span>
+                          ) : item.approvalStatus === "REJECTED" ? (
+                            <span className="rounded-md border border-red-200 bg-red-50 px-2 py-0.5 text-[10px] font-bold text-red-700">
+                              Rejected
+                            </span>
                           ) : null}
                         </div>
                         <div className="mt-1 flex flex-wrap gap-1.5 text-[11px] font-bold">
@@ -509,6 +525,16 @@ export default function FreelancerServicesPage() {
                   {catInactive ? (
                     <div className="mt-3 rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-[11px] font-semibold text-amber-800">
                       Notice: This category is currently inactive/archived by administration. Preserved for your history; choose an active category for new offerings.
+                    </div>
+                  ) : null}
+
+                  {item.approvalStatus === "PENDING_APPROVAL" ? (
+                    <div className="mt-3 rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-[11px] font-semibold text-amber-800">
+                      Pending Master Admin approval before appearing in public category listings.
+                    </div>
+                  ) : item.approvalStatus === "REJECTED" ? (
+                    <div className="mt-3 rounded-md border border-red-200 bg-red-50 px-3 py-2 text-[11px] font-semibold text-red-800">
+                      Not approved{item.rejectionReason ? `: ${item.rejectionReason}` : "."} Edit and save to request another review.
                     </div>
                   ) : null}
 
@@ -553,7 +579,9 @@ export default function FreelancerServicesPage() {
                   ) : null}
 
                   <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#ede1c6] pt-3">
-                    {!item.isPrimary && !catInactive ? (
+                    {!item.isPrimary &&
+                    !catInactive &&
+                    !["PENDING_APPROVAL", "REJECTED"].includes(item.approvalStatus) ? (
                       <button
                         type="button"
                         onClick={() => handleSetPrimary(item)}

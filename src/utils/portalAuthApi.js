@@ -289,6 +289,28 @@ export async function reviewMasterAdminFreelancerApproval(id, payload) {
   return data;
 }
 
+export async function reviewMasterAdminFreelancerServiceApproval(
+  id,
+  serviceId,
+  payload
+) {
+  const response = await fetch(
+    adminAccountsUrl(
+      `/${encodeURIComponent(id)}/services/${encodeURIComponent(serviceId)}/approval`
+    ),
+    {
+      method: "POST",
+      headers: masterAdminHeaders(),
+      body: JSON.stringify(payload),
+    }
+  );
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok || !data.success) {
+    throw new Error(data.message || "Unable to update service category approval.");
+  }
+  return data;
+}
+
 export async function getMasterAdminAccountDetail(id) {
   const response = await fetch(
     adminAccountsUrl(`/${encodeURIComponent(id)}`),
@@ -370,6 +392,8 @@ export async function deleteFreelancerService(id) {
 export async function getFreelancerPortfolio({
   q = "",
   serviceSlug = "",
+  status = "",
+  sort = "newest",
   page = 1,
   limit = 20,
 } = {}) {
@@ -378,7 +402,25 @@ export async function getFreelancerPortfolio({
   params.set("limit", String(limit));
   if (q.trim()) params.set("q", q.trim());
   if (serviceSlug) params.set("serviceSlug", serviceSlug);
+  if (status) params.set("status", status);
+  if (sort) params.set("sort", sort);
   return portalFetch(freelancerUrl(`/portfolio?${params.toString()}`), {
+    method: "GET",
+  });
+}
+
+export async function getFreelancerPortfolioQuota() {
+  return portalFetch(freelancerUrl("/portfolio/quota"), { method: "GET" });
+}
+
+export async function reconcileFreelancerPortfolioStorage() {
+  return portalFetch(freelancerUrl("/portfolio/reconcile-storage"), {
+    method: "POST",
+  });
+}
+
+export async function getFreelancerPortfolioById(id) {
+  return portalFetch(freelancerUrl(`/portfolio/${encodeURIComponent(id)}`), {
     method: "GET",
   });
 }
@@ -401,6 +443,106 @@ export async function deleteFreelancerPortfolio(id) {
   return portalFetch(freelancerUrl(`/portfolio/${encodeURIComponent(id)}`), {
     method: "DELETE",
   });
+}
+
+function xhrPortfolioUpload({ url, method = "POST", file, onProgress }) {
+  return new Promise((resolve, reject) => {
+    const xhr = new XMLHttpRequest();
+    xhr.open(method, url, true);
+    xhr.withCredentials = true;
+    xhr.setRequestHeader("X-Requested-With", "XMLHttpRequest");
+    xhr.setRequestHeader("X-Portal-Role", "freelancer");
+
+    if (typeof onProgress === "function") {
+      xhr.upload.onprogress = (evt) => {
+        if (evt.lengthComputable && evt.total > 0) {
+          onProgress(Math.min(100, Math.round((evt.loaded / evt.total) * 100)));
+        }
+      };
+    }
+
+    xhr.onload = () => {
+      let data = {};
+      try {
+        data = JSON.parse(xhr.responseText || "{}");
+      } catch {
+        data = {};
+      }
+      if (xhr.status >= 200 && xhr.status < 300 && data.success) {
+        if (typeof onProgress === "function") onProgress(100);
+        resolve(data);
+      } else {
+        const err = new Error(data.message || "Media upload failed.");
+        err.status = xhr.status;
+        err.quota = data.quota || null;
+        reject(err);
+      }
+    };
+
+    xhr.onerror = () => {
+      const err = new Error("Network error occurred during media upload.");
+      err.status = 0;
+      reject(err);
+    };
+
+    const formData = new FormData();
+    formData.append("file", file);
+    xhr.send(formData);
+  });
+}
+
+export function uploadFreelancerPortfolioImage(
+  projectId,
+  file,
+  { onProgress, replaceImageId = "" } = {}
+) {
+  const path = replaceImageId
+    ? `/portfolio/${encodeURIComponent(projectId)}/images/${encodeURIComponent(replaceImageId)}`
+    : `/portfolio/${encodeURIComponent(projectId)}/images`;
+  return xhrPortfolioUpload({
+    url: freelancerUrl(path),
+    method: replaceImageId ? "PUT" : "POST",
+    file,
+    onProgress,
+  });
+}
+
+export async function deleteFreelancerPortfolioImage(projectId, imageId) {
+  return portalFetch(
+    freelancerUrl(
+      `/portfolio/${encodeURIComponent(projectId)}/images/${encodeURIComponent(imageId)}`
+    ),
+    { method: "DELETE" }
+  );
+}
+
+export async function setFreelancerPortfolioThumbnail(projectId, imageId) {
+  return portalFetch(
+    freelancerUrl(
+      `/portfolio/${encodeURIComponent(projectId)}/images/${encodeURIComponent(imageId)}/thumbnail`
+    ),
+    { method: "PATCH" }
+  );
+}
+
+export function uploadFreelancerPortfolioVideo(
+  projectId,
+  file,
+  { onProgress, replace = false } = {}
+) {
+  return xhrPortfolioUpload({
+    url: freelancerUrl(`/portfolio/${encodeURIComponent(projectId)}/video`),
+    method: replace ? "PUT" : "POST",
+    file,
+    onProgress,
+  });
+}
+
+export async function deleteFreelancerPortfolioVideo(projectId) {
+  return portalFetch(
+    freelancerUrl(`/portfolio/${encodeURIComponent(projectId)}/video`),
+    { method: "DELETE" }
+  );
 }
 
 /* ---------- Phase 3B: Client Workspace APIs ---------- */

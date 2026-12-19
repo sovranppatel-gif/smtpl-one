@@ -17,6 +17,7 @@ import {
   RefreshCw,
   Search,
   Sparkles,
+  Star,
   Tag,
   UserRound,
   X,
@@ -29,6 +30,7 @@ import { ServiceEnquiryModal } from "../Landingpage/ServiceModals.jsx";
 import { usePublicServicesCatalog } from "../../hooks/usePublicServicesCatalog.js";
 import { resolveServiceIcon } from "../../data/serviceIcons.js";
 import { API_URL } from "../../utils/api.js";
+import UserAvatar from "../portal/UserAvatar.jsx";
 import {
   fetchCategoryFreelancerFilters,
   fetchCategoryFreelancers,
@@ -53,13 +55,177 @@ const PRICING_LABELS = {
   CUSTOM_QUOTE: "Custom Quote",
 };
 
-function getInitials(name = "") {
-  return String(name || "FL")
-    .trim()
-    .split(/\s+/)
-    .slice(0, 2)
-    .map((p) => p[0]?.toUpperCase() || "")
-    .join("");
+function FreelancerListingCard({ fl, variant = "primary" }) {
+  const isPrimary = variant === "primary" && fl.isPrimaryService !== false;
+  const shownSkills = (fl.skillTags || []).slice(0, 4);
+  const extraSkills = Math.max(0, (fl.skillTags || []).length - shownSkills.length);
+  const primaryLabel = fl.primaryServiceName || fl.categoryName || "Other";
+
+  return (
+    <article
+      data-listing-section={isPrimary ? "primary" : "additional"}
+      data-public-id={fl.publicId}
+      className="flex flex-col justify-between rounded-2xl border border-[#e2d2ae] bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-[#c28b22] hover:shadow-md"
+    >
+      <div>
+        <div className="flex items-start justify-between gap-3">
+          <div className="flex min-w-0 items-center gap-3">
+            <UserAvatar
+              user={fl}
+              size="lg"
+              className="!h-12 !w-12 text-white"
+            />
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-1.5">
+                <h3 className="truncate text-base font-extrabold text-[#092754]">
+                  {fl.displayName}
+                </h3>
+                {isPrimary ? (
+                  <span className="inline-flex items-center gap-1 rounded-full bg-[#c28b22] px-2 py-0.5 text-[10px] font-bold text-white">
+                    <Star size={10} className="fill-current" /> Primary
+                  </span>
+                ) : (
+                  <span className="inline-flex items-center rounded-full border border-[#092754]/20 bg-[#092754]/10 px-2 py-0.5 text-[10px] font-bold text-[#092754]">
+                    Additional
+                  </span>
+                )}
+                {fl.isDemo ? (
+                  <span className="rounded-full border border-amber-300 bg-amber-50 px-2 py-0.5 text-[10px] font-bold text-amber-800">
+                    Demo Profile
+                  </span>
+                ) : null}
+              </div>
+              <p className="line-clamp-1 text-xs font-semibold text-[#8c5e0f]">
+                {fl.headline}
+              </p>
+            </div>
+          </div>
+          <span className="shrink-0 rounded-full bg-emerald-50 px-2.5 py-0.5 text-[10px] font-bold text-emerald-700 ring-1 ring-emerald-200">
+            {AVAILABILITY_LABELS[fl.availability] || fl.availability}
+          </span>
+        </div>
+
+        <div className="mt-3 flex flex-wrap gap-2 text-[11px] font-semibold text-[#455168]">
+          {isPrimary ? (
+            <span className="rounded-full bg-[#fff8e9] px-2.5 py-0.5 text-[#092754] ring-1 ring-[#e2d2ae]">
+              {fl.categoryName}
+            </span>
+          ) : (
+            <>
+              <span className="rounded-full bg-[#092754]/5 px-2.5 py-0.5 text-[#092754] ring-1 ring-[#092754]/15">
+                Primary: {primaryLabel}
+              </span>
+              <span className="rounded-full bg-[#fff8e9] px-2.5 py-0.5 text-[#8c5e0f] ring-1 ring-[#e2d2ae]">
+                Additional: {fl.categoryName}
+              </span>
+            </>
+          )}
+          <span className="inline-flex items-center gap-1 rounded-full bg-[#fffdf8] px-2.5 py-0.5 ring-1 ring-[#ede1c6]">
+            <Award size={12} className="text-[#8c5e0f]" />
+            {fl.experienceLevel}
+          </span>
+          {fl.city ? (
+            <span className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-0.5 ring-1 ring-[#ede1c6]">
+              <MapPin size={11} className="text-[#8c5e0f]" />
+              {fl.city}
+            </span>
+          ) : null}
+        </div>
+
+        <p className="mt-3 line-clamp-2 text-xs leading-relaxed text-[#25334a]">
+          {fl.shortBio}
+        </p>
+
+        {fl.subcategories?.length > 0 ? (
+          <div className="mt-2.5 flex flex-wrap gap-1">
+            {fl.subcategories.slice(0, 3).map((sub) => (
+              <span
+                key={sub.id}
+                className="rounded-md bg-[#fff8e9] px-2 py-0.5 text-[10px] font-bold text-[#8c5e0f]"
+              >
+                {sub.name}
+              </span>
+            ))}
+          </div>
+        ) : null}
+
+        {shownSkills.length > 0 ? (
+          <div className="mt-2.5 flex flex-wrap gap-1.5">
+            {shownSkills.map((skill) => (
+              <span
+                key={skill}
+                className="rounded-full border border-[#d5c5a3] bg-[#fffdf8] px-2.5 py-0.5 text-[11px] font-semibold text-[#092754]"
+              >
+                {skill}
+              </span>
+            ))}
+            {extraSkills > 0 ? (
+              <span className="rounded-full border border-[#e2d2ae] bg-[#fff8e9] px-2.5 py-0.5 text-[11px] font-bold text-[#8c5e0f]">
+                +{extraSkills} more
+              </span>
+            ) : null}
+          </div>
+        ) : null}
+      </div>
+
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[#ede1c6] pt-3">
+        <div>
+          <p className="text-[10px] font-bold uppercase tracking-[0.06em] text-[#5c667d]">
+            {PRICING_LABELS[fl.pricingType] || "Starting Rate"}
+          </p>
+          <p className="inline-flex items-center text-sm font-extrabold text-[#092754]">
+            {typeof fl.startingPrice === "number" ? (
+              <>
+                <IndianRupee size={13} />
+                {fl.startingPrice.toLocaleString("en-IN")}
+              </>
+            ) : (
+              "Custom Quote"
+            )}
+          </p>
+        </div>
+
+        <Link
+          to={`/freelancers/${encodeURIComponent(fl.publicId)}`}
+          className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl bg-[#092754] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#10376e]"
+        >
+          View Profile <ArrowRight size={13} />
+        </Link>
+      </div>
+    </article>
+  );
+}
+
+function SectionPagination({ pagination, onPageChange }) {
+  if (!pagination || pagination.totalPages <= 1) return null;
+  return (
+    <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#e2d2ae] bg-white px-4 py-3 text-xs text-[#455168]">
+      <span>
+        Page <strong>{pagination.page}</strong> of{" "}
+        <strong>{pagination.totalPages}</strong> ({pagination.total} freelancers)
+      </span>
+      <div className="flex gap-2">
+        <button
+          type="button"
+          disabled={pagination.page <= 1}
+          onClick={() => onPageChange(Math.max(1, pagination.page - 1))}
+          className="inline-flex items-center gap-1 rounded-lg border border-[#e2d2ae] bg-[#fff8e9] px-3 py-1.5 font-bold text-[#092754] disabled:opacity-40"
+        >
+          <ChevronLeft size={14} /> Previous
+        </button>
+        <button
+          type="button"
+          disabled={pagination.page >= pagination.totalPages}
+          onClick={() =>
+            onPageChange(Math.min(pagination.totalPages, pagination.page + 1))
+          }
+          className="inline-flex items-center gap-1 rounded-lg border border-[#e2d2ae] bg-[#fff8e9] px-3 py-1.5 font-bold text-[#092754] disabled:opacity-40"
+        >
+          Next <ChevronRight size={14} />
+        </button>
+      </div>
+    </div>
+  );
 }
 
 export default function ServiceFreelancersPage() {
@@ -79,8 +245,23 @@ export default function ServiceFreelancersPage() {
 
   const [category, setCategory] = useState(null);
   const [filterMeta, setFilterMeta] = useState(null);
-  const [freelancers, setFreelancers] = useState([]);
+  const [primaryFreelancers, setPrimaryFreelancers] = useState([]);
+  const [additionalFreelancers, setAdditionalFreelancers] = useState([]);
   const [pagination, setPagination] = useState({
+    page: 1,
+    limit: 12,
+    total: 0,
+    primaryTotal: 0,
+    additionalTotal: 0,
+    totalPages: 1,
+  });
+  const [primaryPagination, setPrimaryPagination] = useState({
+    page: 1,
+    limit: 12,
+    total: 0,
+    totalPages: 1,
+  });
+  const [additionalPagination, setAdditionalPagination] = useState({
     page: 1,
     limit: 12,
     total: 0,
@@ -107,6 +288,20 @@ export default function ServiceFreelancersPage() {
     language: searchParams.get("language") || "",
     sort: searchParams.get("sort") || "recommended",
     page: Math.max(1, Number.parseInt(searchParams.get("page") || "1", 10) || 1),
+    primaryPage: Math.max(
+      1,
+      Number.parseInt(
+        searchParams.get("primaryPage") || searchParams.get("page") || "1",
+        10
+      ) || 1
+    ),
+    additionalPage: Math.max(
+      1,
+      Number.parseInt(
+        searchParams.get("additionalPage") || searchParams.get("page") || "1",
+        10
+      ) || 1
+    ),
   }));
 
   // Draft controls before pressing Apply Filters
@@ -126,6 +321,10 @@ export default function ServiceFreelancersPage() {
 
   // Reset filters when navigating between service categories
   useEffect(() => {
+    const basePage = Math.max(
+      1,
+      Number.parseInt(searchParams.get("page") || "1", 10) || 1
+    );
     const cleanInitial = {
       search: searchParams.get("search") || "",
       subcategory: searchParams.get("subcategory") || "",
@@ -138,7 +337,15 @@ export default function ServiceFreelancersPage() {
       availability: searchParams.get("availability") || "",
       language: searchParams.get("language") || "",
       sort: searchParams.get("sort") || "recommended",
-      page: Math.max(1, Number.parseInt(searchParams.get("page") || "1", 10) || 1),
+      page: basePage,
+      primaryPage: Math.max(
+        1,
+        Number.parseInt(searchParams.get("primaryPage") || String(basePage), 10) || 1
+      ),
+      additionalPage: Math.max(
+        1,
+        Number.parseInt(searchParams.get("additionalPage") || String(basePage), 10) || 1
+      ),
     };
     setApplied(cleanInitial);
     setDraft(cleanInitial);
@@ -172,20 +379,48 @@ export default function ServiceFreelancersPage() {
         ...applied,
         limit: 12,
       });
+      const primary = Array.isArray(res.primaryFreelancers)
+        ? res.primaryFreelancers
+        : [];
+      const primaryIds = new Set(primary.map((f) => f.publicId));
+      const additional = (
+        Array.isArray(res.additionalFreelancers) ? res.additionalFreelancers : []
+      ).filter((f) => !primaryIds.has(f.publicId));
+
       setCategory(res.category || null);
-      setFreelancers(res.freelancers || []);
+      setPrimaryFreelancers(primary);
+      setAdditionalFreelancers(additional);
       setPagination(
         res.pagination || {
           page: applied.page,
           limit: 12,
-          total: res.total || 0,
+          total: res.total ?? primary.length + additional.length,
+          primaryTotal: res.primaryTotal ?? primary.length,
+          additionalTotal: res.additionalTotal ?? additional.length,
+          totalPages: 1,
+        }
+      );
+      setPrimaryPagination(
+        res.primaryPagination || {
+          page: applied.primaryPage || 1,
+          limit: 12,
+          total: res.primaryTotal ?? primary.length,
+          totalPages: 1,
+        }
+      );
+      setAdditionalPagination(
+        res.additionalPagination || {
+          page: applied.additionalPage || 1,
+          limit: 12,
+          total: res.additionalTotal ?? additional.length,
           totalPages: 1,
         }
       );
     } catch (err) {
       setErrorStatus(err?.status || 500);
       setErrorMessage(err?.message || "Unable to load freelancers right now.");
-      setFreelancers([]);
+      setPrimaryFreelancers([]);
+      setAdditionalFreelancers([]);
     } finally {
       setLoading(false);
     }
@@ -214,13 +449,24 @@ export default function ServiceFreelancersPage() {
       nextParams.set("sort", cleaned.sort);
     }
     if (cleaned.page > 1) nextParams.set("page", String(cleaned.page));
+    if (cleaned.primaryPage > 1) {
+      nextParams.set("primaryPage", String(cleaned.primaryPage));
+    }
+    if (cleaned.additionalPage > 1) {
+      nextParams.set("additionalPage", String(cleaned.additionalPage));
+    }
     setSearchParams(nextParams, { replace: true });
     setMobileFiltersOpen(false);
   };
 
   const handleApplyFilters = (e) => {
     e?.preventDefault();
-    syncParamsAndApply({ ...draft, page: 1 });
+    syncParamsAndApply({
+      ...draft,
+      page: 1,
+      primaryPage: 1,
+      additionalPage: 1,
+    });
   };
 
   const handleClearFilters = () => {
@@ -235,6 +481,8 @@ export default function ServiceFreelancersPage() {
       language: "",
       sort: "recommended",
       page: 1,
+      primaryPage: 1,
+      additionalPage: 1,
     };
     syncParamsAndApply(empty);
   };
@@ -465,13 +713,15 @@ export default function ServiceFreelancersPage() {
                             <button
                               key={sub.id}
                               type="button"
-                              onClick={() =>
-                                syncParamsAndApply({
-                                  ...draft,
-                                  subcategory: sub.slug,
-                                  page: 1,
-                                })
-                              }
+                                onClick={() =>
+                                  syncParamsAndApply({
+                                    ...draft,
+                                    subcategory: sub.slug,
+                                    page: 1,
+                                    primaryPage: 1,
+                                    additionalPage: 1,
+                                  })
+                                }
                               className="rounded-full border border-[#e2d2ae] bg-[#fff8e9] px-2.5 py-1 text-[11px] font-semibold text-[#092754] hover:border-[#092754]"
                             >
                               {sub.name}
@@ -532,6 +782,8 @@ export default function ServiceFreelancersPage() {
                         ...applied,
                         sort: e.target.value,
                         page: 1,
+                        primaryPage: 1,
+                        additionalPage: 1,
                       })
                     }
                     className="h-10 rounded-xl border border-[#e2d2ae] bg-[#fffdf8] px-3 text-xs font-semibold text-[#092754]"
@@ -765,7 +1017,8 @@ export default function ServiceFreelancersPage() {
                       <RefreshCw size={14} /> Retry
                     </button>
                   </div>
-                ) : freelancers.length === 0 ? (
+                ) : primaryFreelancers.length === 0 &&
+                  additionalFreelancers.length === 0 ? (
                   <div className="rounded-2xl border border-[#e2d2ae] bg-white p-10 text-center shadow-sm">
                     <UserRound size={34} className="mx-auto text-[#8c5e0f]" />
                     <h2 className="mt-3 text-lg font-extrabold text-[#092754]">
@@ -798,181 +1051,121 @@ export default function ServiceFreelancersPage() {
                     </div>
                   </div>
                 ) : (
-                  <>
-                    <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-                      {freelancers.map((fl) => {
-                        const shownSkills = (fl.skillTags || []).slice(0, 4);
-                        const extraSkills = Math.max(
-                          0,
-                          (fl.skillTags || []).length - shownSkills.length
-                        );
-                        return (
-                          <article
-                            key={fl.publicId}
-                            className="flex flex-col justify-between rounded-2xl border border-[#e2d2ae] bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-[#c28b22] hover:shadow-md"
-                          >
-                            <div>
-                              <div className="flex items-start justify-between gap-3">
-                                <div className="flex min-w-0 items-center gap-3">
-                                  {fl.avatarUrl ? (
-                                    <img
-                                      src={fl.avatarUrl}
-                                      alt={fl.displayName}
-                                      className="h-12 w-12 shrink-0 rounded-full border border-[#e2d2ae] bg-[#fff8e9] object-cover"
-                                    />
-                                  ) : (
-                                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#e2d2ae] bg-[#092754] text-sm font-extrabold text-white">
-                                      {getInitials(fl.displayName)}
-                                    </div>
-                                  )}
-                                  <div className="min-w-0">
-                                    <div className="flex flex-wrap items-center gap-1.5">
-                                      <h3 className="truncate text-base font-extrabold text-[#092754]">
-                                        {fl.displayName}
-                                      </h3>
-                                      {fl.isDemo ? (
-                                        <span className="rounded-full border border-amber-300 bg-amber-50 px-2 py-0.5 text-[10px] font-bold text-amber-800">
-                                          Demo Profile
-                                        </span>
-                                      ) : null}
-                                    </div>
-                                    <p className="line-clamp-1 text-xs font-semibold text-[#8c5e0f]">
-                                      {fl.headline}
-                                    </p>
-                                  </div>
-                                </div>
-                                <span className="shrink-0 rounded-full bg-emerald-50 px-2.5 py-0.5 text-[10px] font-bold text-emerald-700 ring-1 ring-emerald-200">
-                                  {AVAILABILITY_LABELS[fl.availability] ||
-                                    fl.availability}
-                                </span>
-                              </div>
-
-                              <div className="mt-3 flex flex-wrap gap-2 text-[11px] font-semibold text-[#455168]">
-                                <span className="rounded-full bg-[#fff8e9] px-2.5 py-0.5 text-[#092754] ring-1 ring-[#e2d2ae]">
-                                  {fl.categoryName}
-                                </span>
-                                <span className="inline-flex items-center gap-1 rounded-full bg-[#fffdf8] px-2.5 py-0.5 ring-1 ring-[#ede1c6]">
-                                  <Award size={12} className="text-[#8c5e0f]" />
-                                  {fl.experienceLevel}
-                                </span>
-                                <span className="rounded-full bg-[#092754]/5 px-2.5 py-0.5 text-[#092754]">
-                                  New Freelancer
-                                </span>
-                                {fl.city ? (
-                                  <span className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-0.5 ring-1 ring-[#ede1c6]">
-                                    <MapPin size={11} className="text-[#8c5e0f]" />
-                                    {fl.city}
-                                  </span>
-                                ) : null}
-                              </div>
-
-                              <p className="mt-3 line-clamp-2 text-xs leading-relaxed text-[#25334a]">
-                                {fl.shortBio}
-                              </p>
-
-                              {fl.subcategories?.length > 0 ? (
-                                <div className="mt-2.5 flex flex-wrap gap-1">
-                                  {fl.subcategories.slice(0, 3).map((sub) => (
-                                    <span
-                                      key={sub.id}
-                                      className="rounded-md bg-[#fff8e9] px-2 py-0.5 text-[10px] font-bold text-[#8c5e0f]"
-                                    >
-                                      {sub.name}
-                                    </span>
-                                  ))}
-                                </div>
-                              ) : null}
-
-                              {shownSkills.length > 0 ? (
-                                <div className="mt-2.5 flex flex-wrap gap-1.5">
-                                  {shownSkills.map((skill) => (
-                                    <span
-                                      key={skill}
-                                      className="rounded-full border border-[#d5c5a3] bg-[#fffdf8] px-2.5 py-0.5 text-[11px] font-semibold text-[#092754]"
-                                    >
-                                      {skill}
-                                    </span>
-                                  ))}
-                                  {extraSkills > 0 ? (
-                                    <span className="rounded-full border border-[#e2d2ae] bg-[#fff8e9] px-2.5 py-0.5 text-[11px] font-bold text-[#8c5e0f]">
-                                      +{extraSkills} more
-                                    </span>
-                                  ) : null}
-                                </div>
-                              ) : null}
-                            </div>
-
-                            <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[#ede1c6] pt-3">
-                              <div>
-                                <p className="text-[10px] font-bold uppercase tracking-[0.06em] text-[#5c667d]">
-                                  {PRICING_LABELS[fl.pricingType] || "Starting Rate"}
-                                </p>
-                                <p className="inline-flex items-center text-sm font-extrabold text-[#092754]">
-                                  {typeof fl.startingPrice === "number" ? (
-                                    <>
-                                      <IndianRupee size={13} />
-                                      {fl.startingPrice.toLocaleString("en-IN")}
-                                    </>
-                                  ) : (
-                                    "Custom Quote"
-                                  )}
-                                </p>
-                              </div>
-
-                              <Link
-                                to={`/freelancers/${encodeURIComponent(fl.publicId)}`}
-                                className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl bg-[#092754] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#10376e]"
-                              >
-                                View Profile <ArrowRight size={13} />
-                              </Link>
-                            </div>
-                          </article>
-                        );
-                      })}
-                    </div>
-
-                    {/* Pagination */}
-                    {pagination.totalPages > 1 ? (
-                      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#e2d2ae] bg-white px-4 py-3 text-xs text-[#455168]">
-                        <span>
-                          Page <strong>{pagination.page}</strong> of{" "}
-                          <strong>{pagination.totalPages}</strong> ({pagination.total}{" "}
-                          freelancers)
-                        </span>
-                        <div className="flex gap-2">
-                          <button
-                            type="button"
-                            disabled={pagination.page <= 1}
-                            onClick={() =>
-                              syncParamsAndApply({
-                                ...applied,
-                                page: Math.max(1, pagination.page - 1),
-                              })
-                            }
-                            className="inline-flex items-center gap-1 rounded-lg border border-[#e2d2ae] bg-[#fff8e9] px-3 py-1.5 font-bold text-[#092754] disabled:opacity-40"
-                          >
-                            <ChevronLeft size={14} /> Previous
-                          </button>
-                          <button
-                            type="button"
-                            disabled={pagination.page >= pagination.totalPages}
-                            onClick={() =>
-                              syncParamsAndApply({
-                                ...applied,
-                                page: Math.min(
-                                  pagination.totalPages,
-                                  pagination.page + 1
-                                ),
-                              })
-                            }
-                            className="inline-flex items-center gap-1 rounded-lg border border-[#e2d2ae] bg-[#fff8e9] px-3 py-1.5 font-bold text-[#092754] disabled:opacity-40"
-                          >
-                            Next <ChevronRight size={14} />
-                          </button>
+                  <div className="space-y-8">
+                    {/* SECTION 1 — PRIMARY FREELANCERS */}
+                    <section aria-labelledby="primary-freelancers-heading" className="space-y-4">
+                      <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#e2d2ae] bg-white px-4 py-3.5 shadow-xs">
+                        <div>
+                          <div className="flex flex-wrap items-center gap-2">
+                            <h2
+                              id="primary-freelancers-heading"
+                              className="text-lg font-extrabold text-[#092754]"
+                              style={{ fontFamily: 'Georgia, "Times New Roman", serif' }}
+                            >
+                              Primary {category?.name || slug} Freelancers
+                            </h2>
+                            <span className="inline-flex items-center gap-1 rounded-full bg-[#c28b22] px-2.5 py-0.5 text-[10px] font-bold text-white">
+                              <Star size={10} className="fill-current" /> Primary
+                            </span>
+                          </div>
+                          <p className="mt-0.5 text-xs text-[#455168]">
+                            Freelancers whose approved primary specialization is{" "}
+                            <strong>{category?.name || slug}</strong>.
+                          </p>
                         </div>
+                        <span className="rounded-full bg-[#fff8e9] px-3 py-1 text-xs font-bold text-[#8c5e0f] ring-1 ring-[#e2d2ae]">
+                          {primaryPagination.total}{" "}
+                          {primaryPagination.total === 1 ? "Freelancer" : "Freelancers"}
+                        </span>
                       </div>
-                    ) : null}
-                  </>
+
+                      {primaryFreelancers.length === 0 ? (
+                        <div className="rounded-2xl border border-dashed border-[#e2d2ae] bg-white/80 p-6 text-center text-xs text-[#455168]">
+                          {hasActiveFilters
+                            ? `No primary ${category?.name || slug} freelancers match the selected filters.`
+                            : `No freelancers currently list ${category?.name || slug} as their approved primary category. See approved freelancers from other categories below.`}
+                        </div>
+                      ) : (
+                        <>
+                          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+                            {primaryFreelancers.map((fl) => (
+                              <FreelancerListingCard
+                                key={fl.publicId}
+                                fl={fl}
+                                variant="primary"
+                              />
+                            ))}
+                          </div>
+                          <SectionPagination
+                            pagination={primaryPagination}
+                            onPageChange={(nextPage) =>
+                              syncParamsAndApply({
+                                ...applied,
+                                primaryPage: nextPage,
+                              })
+                            }
+                          />
+                        </>
+                      )}
+                    </section>
+
+                    {/* SECTION 2 — OTHER CATEGORY (ADDITIONAL) FREELANCERS */}
+                    <section aria-labelledby="additional-freelancers-heading" className="space-y-4">
+                      <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#e2d2ae] bg-white px-4 py-3.5 shadow-xs">
+                        <div>
+                          <div className="flex flex-wrap items-center gap-2">
+                            <h2
+                              id="additional-freelancers-heading"
+                              className="text-lg font-extrabold text-[#092754]"
+                              style={{ fontFamily: 'Georgia, "Times New Roman", serif' }}
+                            >
+                              Other Category Freelancers
+                            </h2>
+                            <span className="inline-flex items-center rounded-full border border-[#092754]/20 bg-[#092754]/10 px-2.5 py-0.5 text-[10px] font-bold text-[#092754]">
+                              Additional
+                            </span>
+                          </div>
+                          <p className="mt-0.5 text-xs text-[#455168]">
+                            Freelancers from other primary categories who have an approved, active{" "}
+                            <strong>{category?.name || slug}</strong> skill association.
+                          </p>
+                        </div>
+                        <span className="rounded-full bg-[#fff8e9] px-3 py-1 text-xs font-bold text-[#092754] ring-1 ring-[#e2d2ae]">
+                          {additionalPagination.total}{" "}
+                          {additionalPagination.total === 1 ? "Freelancer" : "Freelancers"}
+                        </span>
+                      </div>
+
+                      {additionalFreelancers.length === 0 ? (
+                        <div className="rounded-2xl border border-dashed border-[#e2d2ae] bg-white/80 p-6 text-center text-xs text-[#455168]">
+                          {hasActiveFilters
+                            ? `No freelancers from other primary categories match the selected filters for ${category?.name || slug}.`
+                            : `No approved freelancers from other primary categories are listed under ${category?.name || slug} yet.`}
+                        </div>
+                      ) : (
+                        <>
+                          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+                            {additionalFreelancers.map((fl) => (
+                              <FreelancerListingCard
+                                key={fl.publicId}
+                                fl={fl}
+                                variant="additional"
+                              />
+                            ))}
+                          </div>
+                          <SectionPagination
+                            pagination={additionalPagination}
+                            onPageChange={(nextPage) =>
+                              syncParamsAndApply({
+                                ...applied,
+                                additionalPage: nextPage,
+                              })
+                            }
+                          />
+                        </>
+                      )}
+                    </section>
+                  </div>
                 )}
               </div>
             </div>

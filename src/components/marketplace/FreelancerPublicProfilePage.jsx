@@ -20,6 +20,8 @@ import {
 } from "../Landingpage/CommunityConnectLanding.jsx";
 import { ServiceEnquiryModal } from "../Landingpage/ServiceModals.jsx";
 import { usePublicServicesCatalog } from "../../hooks/usePublicServicesCatalog.js";
+import PortfolioShowcaseSection from "./PortfolioShowcaseSection.jsx";
+import UserAvatar from "../portal/UserAvatar.jsx";
 import { resolveServiceIcon } from "../../data/serviceIcons.js";
 import { API_URL } from "../../utils/api.js";
 import { fetchPublicFreelancerProfile } from "../../utils/marketplaceApi.js";
@@ -184,17 +186,11 @@ export default function FreelancerPublicProfilePage() {
             <section className="rounded-2xl border border-[#e2d2ae] bg-white p-5 shadow-sm sm:p-7">
               <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
-                  {freelancer.avatarUrl ? (
-                    <img
-                      src={freelancer.avatarUrl}
-                      alt={freelancer.displayName}
-                      className="h-20 w-20 shrink-0 rounded-2xl border border-[#e2d2ae] bg-[#fff8e9] object-cover"
-                    />
-                  ) : (
-                    <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl bg-[#092754] text-2xl font-extrabold text-white">
-                      {getInitials(freelancer.displayName)}
-                    </div>
-                  )}
+                  <UserAvatar
+                    user={freelancer}
+                    size="xl"
+                    className="!h-20 !w-20 !rounded-2xl !text-2xl text-white"
+                  />
 
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
@@ -369,73 +365,10 @@ export default function FreelancerPublicProfilePage() {
             </section>
 
             {/* Public Portfolio Samples */}
-            <section className="rounded-2xl border border-[#e2d2ae] bg-white p-5 shadow-sm sm:p-6">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <h2 className="flex items-center gap-2 text-lg font-extrabold text-[#092754]">
-                  <FolderKanban size={18} className="text-[#8c5e0f]" /> Portfolio Showcase
-                </h2>
-                {freelancer.isDemo ? (
-                  <span className="text-[11px] font-semibold text-[#8c5e0f]">
-                    Synthetic placeholder portfolio samples for discovery preview
-                  </span>
-                ) : null}
-              </div>
-
-              {(freelancer.portfolio || []).length === 0 ? (
-                <p className="mt-3 text-xs text-[#5c667d]">
-                  No public portfolio samples uploaded yet.
-                </p>
-              ) : (
-                <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                  {freelancer.portfolio.map((item) => (
-                    <article
-                      key={item.id}
-                      className="flex flex-col overflow-hidden rounded-xl border border-[#e2d2ae] bg-[#fffdf8]"
-                    >
-                      <div className="relative h-36 w-full overflow-hidden border-b border-[#ede1c6] bg-[#fff8e9]">
-                        <img
-                          src={
-                            item.thumbnailUrl ||
-                            resolveServiceIcon({ slug: item.serviceSlug }, API_URL)
-                          }
-                          alt={item.title}
-                          className="h-full w-full object-cover"
-                        />
-                        {item.isDemo ? (
-                          <span className="absolute right-2 top-2 rounded-full bg-[#092754]/85 px-2 py-0.5 text-[10px] font-bold text-[#ffd47a]">
-                            Sample Placeholder
-                          </span>
-                        ) : null}
-                      </div>
-                      <div className="flex flex-1 flex-col p-3.5">
-                        <p className="text-[10px] font-bold uppercase tracking-[0.06em] text-[#8c5e0f]">
-                          {item.categoryTag || item.serviceName}
-                          {item.completionDate ? ` · ${item.completionDate}` : ""}
-                        </p>
-                        <h3 className="mt-1 text-sm font-extrabold text-[#092754]">
-                          {item.title}
-                        </h3>
-                        <p className="mt-1 line-clamp-2 text-xs text-[#455168]">
-                          {item.description}
-                        </p>
-                        {item.skillsUsed?.length > 0 ? (
-                          <div className="mt-auto flex flex-wrap gap-1 pt-2.5">
-                            {item.skillsUsed.slice(0, 3).map((sk) => (
-                              <span
-                                key={sk}
-                                className="rounded-full bg-[#092754]/5 px-2 py-0.5 text-[10px] font-semibold text-[#092754]"
-                              >
-                                {sk}
-                              </span>
-                            ))}
-                          </div>
-                        ) : null}
-                      </div>
-                    </article>
-                  ))}
-                </div>
-              )}
-            </section>
+            <PortfolioShowcaseSection
+              items={freelancer.portfolio || []}
+              isDemoProfile={freelancer.isDemo}
+            />
 
             {/* Related Services */}
             {freelancer.relatedServices?.length > 0 ? (

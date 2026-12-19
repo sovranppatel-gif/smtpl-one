@@ -4,9 +4,12 @@ import { ArrowLeft, Ban, CheckCircle2, RefreshCw, ShieldCheck, XCircle } from 'l
 import {
   getMasterAdminAccountDetail,
   reviewMasterAdminFreelancerApproval,
+  reviewMasterAdminFreelancerServiceApproval,
   updateMasterAdminAccountStatus,
 } from '../../../utils/portalAuthApi.js'
 import { APPROVAL_BADGE, APPROVAL_LABEL, formatDateTime } from './freelancerApprovalUi.js'
+import { API_URL } from '../../../utils/api.js'
+import { formatBytesHuman, isValidHttpUrl, resolvePortfolioMediaUrl } from '../../../utils/portfolioMedia.js'
 
 const VIDEO_RE = /\.(mp4|webm|mov|m4v)(\?|$)|youtube\.com|youtu\.be|vimeo\.com/i
 
@@ -93,18 +96,23 @@ export default function FreelancerDetailPage() {
 
   const submitConfirm = async () => {
     if (!confirm || busy) return
-    if (confirm === 'REJECT' && !reason.trim()) {
+    const action = typeof confirm === 'string' ? confirm : confirm.action
+    if (action === 'REJECT' && !reason.trim()) {
       setError('A rejection reason is required.')
       return
     }
     setBusy(true)
     setError('')
     try {
-      const payload = { action: confirm, reason: reason.trim() }
-      const data =
-        confirm === 'APPROVE' || confirm === 'REJECT'
-          ? await reviewMasterAdminFreelancerApproval(id, payload)
-          : await updateMasterAdminAccountStatus(id, payload)
+      const payload = { action, reason: reason.trim() }
+      let data
+      if (typeof confirm === 'object' && confirm.type === 'SERVICE') {
+        data = await reviewMasterAdminFreelancerServiceApproval(id, confirm.serviceId, payload)
+      } else if (action === 'APPROVE' || action === 'REJECT') {
+        data = await reviewMasterAdminFreelancerApproval(id, payload)
+      } else {
+        data = await updateMasterAdminAccountStatus(id, payload)
+      }
       setNotice(data.message || 'Updated.')
       setConfirm(null)
       setReason('')
@@ -265,25 +273,86 @@ export default function FreelancerDetailPage() {
                 <p className="text-sm text-[#455168]">No services added.</p>
               ) : (
                 <div className="grid gap-3 md:grid-cols-2">
-                  {services.map((s) => (
-                    <div key={s._id} className="rounded-md border border-[#ede1c6] bg-white p-3.5 text-sm">
-                      <p className="font-bold text-[#092754]">
-                        {s.serviceName}
-                        {s.isPrimary ? (
-                          <span className="ml-2 text-[10px] font-bold text-[#8c5e0f]">PRIMARY</span>
+                  {services.map((s) => {
+                    const svcApproval = s.approvalStatus || 'APPROVED'
+                    return (
+                      <div key={s._id} className="rounded-md border border-[#ede1c6] bg-white p-3.5 text-sm">
+                        <div className="flex flex-wrap items-start justify-between gap-2">
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            <p className="font-bold text-[#092754]">{s.serviceName}</p>
+                            {s.isPrimary ? (
+                              <span className="rounded bg-[#fff8e9] px-1.5 py-0.5 text-[10px] font-bold text-[#8c5e0f]">
+                                PRIMARY
+                              </span>
+                            ) : (
+                              <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-bold text-slate-600">
+                                ADDITIONAL
+                              </span>
+                            )}
+                            <span
+                              className={`rounded border px-1.5 py-0.5 text-[10px] font-bold ${
+                                APPROVAL_BADGE[svcApproval] || APPROVAL_BADGE.APPROVED
+                              }`}
+                            >
+                              {APPROVAL_LABEL[svcApproval] || 'Approved'}
+                            </span>
+                            {s.isActive ? null : (
+                              <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-bold text-slate-500">
+                                INACTIVE
+                              </span>
+                            )}
+                          </div>
+                          {!s.isPrimary ? (
+                            <div className="flex gap-1.5">
+                              {svcApproval !== 'APPROVED' ? (
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    setConfirm({
+                                      type: 'SERVICE',
+                                      action: 'APPROVE',
+                                      serviceId: s._id,
+                                      serviceName: s.serviceName,
+                                    })
+                                  }
+                                  className="rounded border border-emerald-300 bg-emerald-50 px-2 py-0.5 text-[11px] font-bold text-emerald-800 hover:bg-emerald-100"
+                                >
+                                  Approve
+                                </button>
+                              ) : null}
+                              {svcApproval !== 'REJECTED' ? (
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    setConfirm({
+                                      type: 'SERVICE',
+                                      action: 'REJECT',
+                                      serviceId: s._id,
+                                      serviceName: s.serviceName,
+                                    })
+                                  }
+                                  className="rounded border border-red-200 bg-red-50 px-2 py-0.5 text-[11px] font-bold text-red-700 hover:bg-red-100"
+                                >
+                                  Reject
+                                </button>
+                              ) : null}
+                            </div>
+                          ) : null}
+                        </div>
+                        <p className="mt-1 text-xs text-[#455168]">{s.description}</p>
+                        {svcApproval === 'REJECTED' && s.rejectionReason ? (
+                          <p className="mt-1 text-[11px] font-semibold text-red-700">
+                            Rejection reason: {s.rejectionReason}
+                          </p>
                         ) : null}
-                        {s.isActive ? null : (
-                          <span className="ml-2 text-[10px] font-bold text-slate-500">INACTIVE</span>
-                        )}
-                      </p>
-                      <p className="mt-1 text-xs text-[#455168]">{s.description}</p>
-                      <p className="mt-1 text-xs font-semibold text-[#25334a]">
-                        {s.pricingType}
-                        {s.startingPrice != null ? ` · from ${s.currency || 'INR'} ${s.startingPrice}` : ''}
-                        {s.deliveryTimeframe ? ` · ${s.deliveryTimeframe}` : ''}
-                      </p>
-                    </div>
-                  ))}
+                        <p className="mt-1 text-xs font-semibold text-[#25334a]">
+                          {s.pricingType}
+                          {s.startingPrice != null ? ` · from ${s.currency || 'INR'} ${s.startingPrice}` : ''}
+                          {s.deliveryTimeframe ? ` · ${s.deliveryTimeframe}` : ''}
+                        </p>
+                      </div>
+                    )
+                  })}
                 </div>
               )}
             </Section>
@@ -292,47 +361,119 @@ export default function FreelancerDetailPage() {
               <Chips items={profile.skills || []} empty="No skills listed." />
             </Section>
 
-            <Section title={`5. Portfolio Images and Videos (${portfolio.length})`}>
+            <Section title={`5. Portfolio Projects, Images & Videos (${portfolio.length}/5)`}>
+              {account?.portfolioQuota ? (
+                <div className="mb-3 rounded-md border border-[#e2d2ae] bg-[#fff8e9] p-3 text-xs">
+                  <div className="flex flex-wrap items-center justify-between gap-2 font-bold text-[#092754]">
+                    <span>
+                      Storage Used: {account.portfolioQuota.usedMb ?? 0} MB /{' '}
+                      {account.portfolioQuota.storageLimitMb ?? 100} MB
+                    </span>
+                    <span>
+                      Projects: {account.portfolioQuota.projectCount ?? portfolio.length}/5 ·{' '}
+                      Images: {account.portfolioQuota.imageCount ?? 0} · Videos:{' '}
+                      {account.portfolioQuota.videoCount ?? 0}
+                    </span>
+                  </div>
+                  <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[#e9d9b4]">
+                    <div
+                      className={`h-full rounded-full ${
+                        account.portfolioQuota.isOverQuota ? 'bg-red-600' : 'bg-[#092754]'
+                      }`}
+                      style={{
+                        width: `${Math.min(100, account.portfolioQuota.usagePercent ?? 0)}%`,
+                      }}
+                    />
+                  </div>
+                </div>
+              ) : null}
+
               {portfolio.length === 0 ? (
                 <p className="text-sm text-[#455168]">No portfolio items.</p>
               ) : (
                 <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                   {portfolio.map((p) => {
-                    const isVideo = p.categoryTag === 'Video' || VIDEO_RE.test(p.externalUrl || '')
+                    const isPublished = p.status !== 'DRAFT' && p.isVisible !== false
+                    const imgs = Array.isArray(p.images) ? p.images : []
+                    const thumbSrc = resolvePortfolioMediaUrl(
+                      imgs[0]?.adminMediaUrl || imgs[0]?.url || p.thumbnailUrl,
+                      API_URL
+                    )
+                    const videoSrc = resolvePortfolioMediaUrl(
+                      p.video?.adminMediaUrl || p.video?.url,
+                      API_URL
+                    )
+                    const projectBytes =
+                      imgs.reduce((acc, im) => acc + (Number(im.sizeBytes) || 0), 0) +
+                      (Number(p.video?.sizeBytes) || 0)
+
                     return (
-                      <div key={p._id} className="overflow-hidden rounded-md border border-[#ede1c6] bg-white">
-                        {isVideo && /\.(mp4|webm|mov|m4v)(\?|$)/i.test(p.externalUrl || '') ? (
+                      <div key={p._id} className="flex flex-col overflow-hidden rounded-md border border-[#ede1c6] bg-white">
+                        {videoSrc ? (
                           <video
-                            src={p.externalUrl}
-                            poster={p.thumbnailUrl || undefined}
+                            src={videoSrc}
+                            poster={thumbSrc || undefined}
                             controls
-                            preload="none"
+                            preload="metadata"
                             className="aspect-video w-full bg-black object-cover"
                           />
-                        ) : p.thumbnailUrl || (!isVideo && p.externalUrl) ? (
+                        ) : thumbSrc ? (
                           <img
-                            src={p.thumbnailUrl || p.externalUrl}
+                            src={thumbSrc}
                             alt={p.title}
                             loading="lazy"
                             className="aspect-video w-full object-cover"
                           />
                         ) : null}
-                        <div className="p-3 text-xs">
-                          <p className="font-bold text-[#092754]">
-                            {p.title}{' '}
-                            <span className="font-semibold text-[#8c5e0f]">
-                              ({isVideo ? 'Video' : 'Image'})
+
+                        {imgs.length > 1 ? (
+                          <div className="flex gap-1 border-b border-[#ede1c6] bg-[#fffdf8] p-1.5">
+                            {imgs.map((im, idx) => (
+                              <img
+                                key={im._id || idx}
+                                src={resolvePortfolioMediaUrl(im.adminMediaUrl || im.url, API_URL)}
+                                alt={`${p.title} ${idx + 1}`}
+                                className="h-9 w-12 rounded border border-[#e2d2ae] object-cover"
+                              />
+                            ))}
+                          </div>
+                        ) : null}
+
+                        <div className="flex flex-1 flex-col p-3 text-xs">
+                          <div className="flex flex-wrap items-center justify-between gap-1">
+                            <span className="font-bold text-[#092754]">{p.title}</span>
+                            <span
+                              className={`rounded px-2 py-0.5 text-[10px] font-bold ${
+                                isPublished
+                                  ? 'bg-emerald-100 text-emerald-800'
+                                  : 'bg-amber-100 text-amber-900'
+                              }`}
+                            >
+                              {isPublished ? 'Published' : 'Draft'}
                             </span>
+                          </div>
+                          <p className="mt-0.5 text-[#455168]">
+                            {p.serviceName}
+                            {p.projectDuration ? ` · ${p.projectDuration}` : ''}
+                            {p.completionDate ? ` · ${p.completionDate}` : ''}
                           </p>
-                          <p className="text-[#455168]">{p.serviceName}</p>
-                          {p.externalUrl ? (
+                          <p className="mt-1 text-[11px] font-semibold text-[#8c5e0f]">
+                            {imgs.length} image(s) · {videoSrc ? '1 MP4 video' : '0 videos'}
+                            {projectBytes > 0 ? ` · ${formatBytesHuman(projectBytes)}` : ''}
+                          </p>
+                          {p.description ? (
+                            <p className="mt-1.5 line-clamp-2 text-[11px] text-[#455168]">
+                              {p.description}
+                            </p>
+                          ) : null}
+                          {isValidHttpUrl(p.externalUrl) ? (
                             <a
                               href={p.externalUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="mt-1 inline-block font-semibold text-[#092754] underline"
+                              className="mt-2 inline-block font-semibold text-[#092754] underline"
                             >
-                              Open link
+                              Open Live Demo
                             </a>
                           ) : null}
                         </div>
@@ -431,15 +572,29 @@ export default function FreelancerDetailPage() {
             aria-modal="true"
             className="w-full max-w-md space-y-3 rounded-md border border-[#e2d2ae] bg-[#fffdf8] p-3 shadow-2xl"
           >
-            <h3 className="text-lg font-extrabold text-[#092754]">Confirm {confirm.toLowerCase()}</h3>
-            <p className="text-sm text-[#25334a]">{confirmCopy[confirm]}</p>
-            {confirm !== 'APPROVE' && confirm !== 'REACTIVATE' ? (
+            <h3 className="text-lg font-extrabold text-[#092754]">
+              Confirm{' '}
+              {(typeof confirm === 'string' ? confirm : confirm.action).toLowerCase()}
+            </h3>
+            <p className="text-sm text-[#25334a]">
+              {typeof confirm === 'object' && confirm.type === 'SERVICE'
+                ? confirm.action === 'APPROVE'
+                  ? `Approve "${confirm.serviceName}" as an additional category for this freelancer? It will appear in public category discovery if active.`
+                  : `Reject "${confirm.serviceName}" for this freelancer? A reason is required and will be shown to them.`
+                : confirmCopy[confirm]}
+            </p>
+            {(typeof confirm === 'string' ? confirm : confirm.action) !== 'APPROVE' &&
+            (typeof confirm === 'string' ? confirm : confirm.action) !== 'REACTIVATE' ? (
               <textarea
                 value={reason}
                 onChange={(e) => setReason(e.target.value)}
                 rows={3}
                 maxLength={400}
-                placeholder={confirm === 'REJECT' ? 'Rejection reason (required)' : 'Note (optional)'}
+                placeholder={
+                  (typeof confirm === 'string' ? confirm : confirm.action) === 'REJECT'
+                    ? 'Rejection reason (required)'
+                    : 'Note (optional)'
+                }
                 className="w-full rounded-md border border-[#d5c5a3] bg-white px-3 py-2 text-sm"
               />
             ) : null}
