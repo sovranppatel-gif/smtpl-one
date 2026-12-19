@@ -18,8 +18,8 @@ function adminAccountsUrl(path = "") {
 function inferPortalRoleFromPath() {
   if (typeof window === "undefined") return "";
   const pathname = window.location?.pathname || "";
-  if (pathname.startsWith("/freelancer")) return "freelancer";
-  if (pathname.startsWith("/client")) return "client";
+  if (pathname === "/freelancer" || pathname.startsWith("/freelancer/")) return "freelancer";
+  if (pathname === "/client" || pathname.startsWith("/client/")) return "client";
   return "";
 }
 
@@ -187,6 +187,34 @@ export async function updateClientProfile(payload) {
   return portalFetch(profileUrl("/client"), {
     method: "PUT",
     body: JSON.stringify(payload),
+  });
+}
+
+export async function uploadPortalAvatar(file, role = "") {
+  const resolvedRole = role || inferPortalRoleFromPath();
+  const formData = new FormData();
+  formData.append("file", file);
+  const response = await fetch(profileUrl("/avatar"), {
+    method: "POST",
+    credentials: "include",
+    headers: {
+      "X-Requested-With": "XMLHttpRequest",
+      ...(resolvedRole ? { "X-Portal-Role": resolvedRole } : {}),
+    },
+    body: formData,
+  });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok || !data.success) {
+    throw new Error(data.message || "Unable to upload profile photo.");
+  }
+  return data;
+}
+
+export async function removePortalAvatar(role = "") {
+  const resolvedRole = role || inferPortalRoleFromPath();
+  return portalFetch(profileUrl("/avatar"), {
+    method: "DELETE",
+    portalRole: resolvedRole,
   });
 }
 

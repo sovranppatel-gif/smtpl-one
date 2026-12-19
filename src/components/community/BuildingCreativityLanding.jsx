@@ -1,7 +1,6 @@
-import { Link } from "react-router-dom";
-import logo from "../../assets/logo.png";
 import landingbg from "../../assets/images/landing-bg.jpg";
 import CommunityJoinForm from "./CommunityJoinForm.jsx";
+import GlobalNavbar from "../layout/GlobalNavbar.jsx";
 
 export default function BuildingCreativityLanding() {
   return (
@@ -11,24 +10,7 @@ export default function BuildingCreativityLanding() {
         <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(148,163,184,0.15)_1px,transparent_1px),linear-gradient(to_bottom,rgba(148,163,184,0.08)_1px,transparent_1px)] bg-[size:120px_120px]" />
       </div>
 
-      <header className="border-b border-[#48f0e7]/20 bg-[#091e27]/90 backdrop-blur-xl">
-        <div className="max-w-6xl xl:max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-          <Link to="/" className="flex items-center gap-2 sm:gap-3 group">
-            <div className="relative bg-gradient-to-br from-[#091e27] via-[#1e5a68] to-[#48f0e7] p-1.5 rounded-xl shadow-[0_10px_40px_rgba(72,240,231,0.35)]">
-              <img src={logo} alt="Scholars Mediatech" className="w-8 h-8 sm:w-9 sm:h-9 object-contain" />
-            </div>
-            <span className="text-[11px] sm:text-sm font-semibold uppercase tracking-[0.12em] text-white">
-              Scholars Mediatech
-            </span>
-          </Link>
-          <Link
-            to="/"
-            className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-300 hover:text-[#48f0e7] transition"
-          >
-            ← Home
-          </Link>
-        </div>
-      </header>
+      <GlobalNavbar homeLinkPrefix="/" />
 
       <main className="relative isolate z-10 max-w-6xl xl:max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-16">
         <div className="pointer-events-none absolute inset-0 sm:-inset-6 z-0 rounded-3xl overflow-hidden">

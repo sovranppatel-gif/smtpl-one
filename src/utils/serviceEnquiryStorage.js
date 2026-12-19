@@ -17,7 +17,8 @@ function adminHeaders() {
 export async function submitServiceEnquiry(payload) {
   const pathname =
     typeof window !== "undefined" ? window.location?.pathname || "" : "";
-  const portalRole = pathname.startsWith("/client") ? "client" : "";
+  const portalRole =
+    pathname === "/client" || pathname.startsWith("/client/") ? "client" : "";
   const response = await fetch(baseUrl(), {
     method: "POST",
     credentials: "include",

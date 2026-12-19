@@ -24,6 +24,7 @@ import {
 } from "lucide-react";
 import { PortalDashboardShell } from "./PortalLayout.jsx";
 import PushNotificationCard from "./PushNotificationCard.jsx";
+import ProfileAvatarField from "./ProfileAvatarField.jsx";
 import { usePortalAuth } from "../../context/portalAuth.jsx";
 import {
   SERVICES_CATALOG,
@@ -829,6 +830,17 @@ export function ClientProfilePage() {
                 <span>{notice}</span>
               </div>
             )}
+
+            <ProfileAvatarField
+              user={user}
+              role="client"
+              onUploaded={async () => {
+                setError("");
+                await refreshSession("client");
+                setNotice("Profile photo updated.");
+              }}
+              onError={(msg) => setError(msg)}
+            />
 
             <div className="grid gap-4 sm:grid-cols-2">
               <div>

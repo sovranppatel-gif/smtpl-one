@@ -29,6 +29,7 @@ import {
   markNotificationRead,
 } from "../../utils/portalAuthApi.js";
 import { usePushNotifications } from "../../hooks/usePushNotifications.js";
+import UserAvatar, { resolveUserDisplayName } from "./UserAvatar.jsx";
 
 export function PortalPublicShell({
   children,
@@ -549,13 +550,11 @@ export function PortalDashboardShell({
                   aria-expanded={profileMenuOpen}
                   aria-haspopup="menu"
                   onClick={() => setProfileMenuOpen((p) => !p)}
-                  className="inline-flex min-h-[40px] items-center gap-2 rounded-md border border-[#e2d2ae] bg-white px-3 py-1.5 text-xs font-bold text-[#092754] transition hover:bg-[#fff8e9]"
+                  className="inline-flex min-h-[40px] items-center gap-2 rounded-full border border-[#e2d2ae] bg-white pl-1.5 pr-3 py-1 text-xs font-bold text-[#092754] transition hover:bg-[#fff8e9]"
                 >
-                  <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#092754] text-[11px] font-extrabold text-[#f3cf6d]">
-                    {(user?.fullName || "U").slice(0, 1).toUpperCase()}
-                  </span>
+                  <UserAvatar user={user} size="xs" />
                   <span className="hidden max-w-[130px] truncate sm:inline">
-                    {user?.fullName || "Account"}
+                    {resolveUserDisplayName(user) || "Account"}
                   </span>
                   <ChevronDown
                     size={14}
@@ -567,15 +566,18 @@ export function PortalDashboardShell({
                 {profileMenuOpen && (
                   <div
                     role="menu"
-                    className="absolute right-0 top-[calc(100%+8px)] z-40 w-56 rounded-md border border-[#e2d2ae] bg-[#fffdf8] p-2 shadow-xl"
+                    className="absolute right-0 top-[calc(100%+8px)] z-40 w-64 rounded-xl border border-[#e2d2ae] bg-white p-2 shadow-xl"
                   >
-                    <div className="border-b border-[#ede1c6] px-3 py-2">
-                      <p className="truncate text-xs font-bold text-[#092754]">
-                        {user?.fullName}
-                      </p>
-                      <p className="truncate text-[11px] text-[#455168]">
-                        {user?.email}
-                      </p>
+                    <div className="flex items-center gap-2.5 border-b border-[#ede1c6] px-2.5 py-2">
+                      <UserAvatar user={user} size="md" />
+                      <div className="min-w-0 flex-1">
+                        <p className="truncate text-xs font-extrabold text-[#092754]">
+                          {resolveUserDisplayName(user) || user?.fullName}
+                        </p>
+                        <p className="truncate text-[11px] text-[#455168]">
+                          {user?.email}
+                        </p>
+                      </div>
                     </div>
                     <Link
                       to={profilePath}

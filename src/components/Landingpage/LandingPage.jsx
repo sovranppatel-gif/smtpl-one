@@ -31,6 +31,7 @@ import {
 import CommunityJoinForm from "../community/CommunityJoinForm.jsx";
 import { defaultLandingSettings, getLandingSettings } from "../../utils/siteSettings.js";
 import { API_URL } from "../../utils/api.js";
+import { normalizeBrandSpelling } from "../../config/brand.js";
 import { FALLBACK_HERO_LEFT } from "../../data/landingFallbacks.js";
 import { useAboutSection } from "../../hooks/useAboutSection.js";
 import { useExpertiseSection } from "../../hooks/useExpertiseSection.js";
@@ -195,7 +196,7 @@ function Header({ settings, visibility = {} }) {
           </div>
           <div className="flex min-w-0 flex-col">
             <span className="truncate text-[10px] sm:text-xs lg:text-base font-semibold uppercase tracking-[0.04em] sm:tracking-[0.08em] lg:tracking-[0.16em] leading-tight text-white">
-              {settings.companyName || "Scholars Mediatech"}
+              {normalizeBrandSpelling(settings.companyName) || "Scholars Mediatech"}
             </span>
             {taglineLines ? (
               <>
@@ -1039,7 +1040,7 @@ function FooterSection({ settings, visibility = {} }) {
               </div>
               <div>
                 <p className="text-sm font-semibold text-white uppercase tracking-[0.12em] sm:tracking-[0.18em]">
-                  {settings.companyName || "Scholars Mediatech"}
+                  {normalizeBrandSpelling(settings.companyName) || "Scholars Mediatech"}
                 </p>
                 <p className="hidden sm:block text-[11px] text-slate-400 tracking-[0.22em] uppercase">
                   {settings.tagline || "Building Your Creativity - Connect Your Community"}

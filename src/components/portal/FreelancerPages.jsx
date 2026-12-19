@@ -16,6 +16,7 @@ import {
   X,
 } from "lucide-react";
 import { PortalDashboardShell } from "./PortalLayout.jsx";
+import ProfileAvatarField from "./ProfileAvatarField.jsx";
 import { usePortalAuth } from "../../context/portalAuth.jsx";
 import { usePublicServicesCatalog } from "../../hooks/usePublicServicesCatalog.js";
 import {
@@ -668,6 +669,17 @@ export function FreelancerProfilePage() {
                   <span>{notice}</span>
                 </div>
               )}
+
+              <ProfileAvatarField
+                user={user}
+                role="freelancer"
+                onUploaded={async () => {
+                  setError("");
+                  await refreshSession("freelancer");
+                  setNotice("Profile photo updated.");
+                }}
+                onError={(msg) => setError(msg)}
+              />
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>

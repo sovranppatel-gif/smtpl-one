@@ -17,25 +17,62 @@ import {
 const PortalAuthCtx = createContext(null);
 const PortalActiveRoleCtx = createContext("");
 const PORTAL_SYNC_CHANNEL = "smt_portal_auth_sync_v1";
+const PORTAL_SYNC_STORAGE_KEY = "smt_portal_auth_sync_ping_v1";
+const ACTIVE_ROLE_STORAGE_KEY = "smt_active_portal_role_v1";
 
 function inferRoleFromPathname() {
   if (typeof window === "undefined") return "";
   const pathname = window.location?.pathname || "";
-  if (pathname.startsWith("/freelancer")) return "freelancer";
-  if (pathname.startsWith("/client")) return "client";
+  if (pathname === "/freelancer" || pathname.startsWith("/freelancer/")) return "freelancer";
+  if (pathname === "/client" || pathname.startsWith("/client/")) return "client";
   return "";
+}
+
+function readStoredActiveRole() {
+  if (typeof window === "undefined") return "";
+  try {
+    const val = sessionStorage.getItem(ACTIVE_ROLE_STORAGE_KEY) || "";
+    return val === "client" || val === "freelancer" ? val : "";
+  } catch {
+    return "";
+  }
+}
+
+function writeStoredActiveRole(role) {
+  if (typeof window === "undefined") return;
+  try {
+    if (role === "client" || role === "freelancer") {
+      sessionStorage.setItem(ACTIVE_ROLE_STORAGE_KEY, role);
+    } else {
+      sessionStorage.removeItem(ACTIVE_ROLE_STORAGE_KEY);
+    }
+  } catch {
+    // ignore storage errors
+  }
 }
 
 export function PortalAuthProvider({ children }) {
   const [sessions, setSessions] = useState({ freelancer: null, client: null });
+  const [preferredRole, setPreferredRoleState] = useState(() => readStoredActiveRole());
   const [loading, setLoading] = useState(true);
   const channelRef = useRef(null);
+
+  const setActivePortalRole = useCallback((role) => {
+    const normalized = role === "client" || role === "freelancer" ? role : "";
+    setPreferredRoleState(normalized);
+    writeStoredActiveRole(normalized);
+  }, []);
 
   const broadcastSync = useCallback(() => {
     try {
       channelRef.current?.postMessage({ type: "SESSIONS_CHANGED" });
     } catch {
       // ignore BroadcastChannel failures
+    }
+    try {
+      localStorage.setItem(PORTAL_SYNC_STORAGE_KEY, String(Date.now()));
+    } catch {
+      // ignore storage errors
     }
   }, []);
 
@@ -45,9 +82,14 @@ export function PortalAuthProvider({ children }) {
         try {
           const data = await getPortalMe(role);
           setSessions((prev) => ({ ...prev, [role]: data.user || null }));
+          if (data.user) {
+            setActivePortalRole(role);
+          }
+          broadcastSync();
           return data.user || null;
         } catch {
           setSessions((prev) => ({ ...prev, [role]: null }));
+          broadcastSync();
           return null;
         }
       }
@@ -57,7 +99,21 @@ export function PortalAuthProvider({ children }) {
         client: data?.sessions?.client || null,
       };
       setSessions(nextSessions);
-      return nextSessions.freelancer || nextSessions.client || null;
+      setPreferredRoleState((prev) => {
+        const current = inferRoleFromPathname() || prev || readStoredActiveRole();
+        if (current && nextSessions[current]) {
+          writeStoredActiveRole(current);
+          return current;
+        }
+        const fallback = nextSessions.client
+          ? "client"
+          : nextSessions.freelancer
+            ? "freelancer"
+            : "";
+        writeStoredActiveRole(fallback);
+        return fallback;
+      });
+      return nextSessions.client || nextSessions.freelancer || null;
     } catch {
       if (!role) {
         setSessions({ freelancer: null, client: null });
@@ -66,26 +122,36 @@ export function PortalAuthProvider({ children }) {
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [broadcastSync, setActivePortalRole]);
 
   useEffect(() => {
     refreshSession();
   }, [refreshSession]);
 
   useEffect(() => {
-    if (typeof window === "undefined" || typeof BroadcastChannel === "undefined") {
-      return undefined;
+    if (typeof window === "undefined") return undefined;
+    let channel = null;
+    if (typeof BroadcastChannel !== "undefined") {
+      channel = new BroadcastChannel(PORTAL_SYNC_CHANNEL);
+      channelRef.current = channel;
+      channel.onmessage = (event) => {
+        if (event?.data?.type === "SESSIONS_CHANGED") {
+          refreshSession();
+        }
+      };
     }
-    const channel = new BroadcastChannel(PORTAL_SYNC_CHANNEL);
-    channelRef.current = channel;
-    channel.onmessage = (event) => {
-      if (event?.data?.type === "SESSIONS_CHANGED") {
+    const handleStorage = (event) => {
+      if (event.key === PORTAL_SYNC_STORAGE_KEY) {
         refreshSession();
       }
     };
+    window.addEventListener("storage", handleStorage);
     return () => {
-      channel.close();
-      channelRef.current = null;
+      window.removeEventListener("storage", handleStorage);
+      if (channel) {
+        channel.close();
+        channelRef.current = null;
+      }
     };
   }, [refreshSession]);
 
@@ -100,10 +166,13 @@ export function PortalAuthProvider({ children }) {
         ...prev,
         [targetRole]: nextUser || null,
       }));
+      if (nextUser) {
+        setActivePortalRole(targetRole);
+      }
       setLoading(false);
       broadcastSync();
     },
-    [broadcastSync]
+    [broadcastSync, setActivePortalRole]
   );
 
   const logout = useCallback(
@@ -114,21 +183,31 @@ export function PortalAuthProvider({ children }) {
       } catch {
         // ignore network failures when clearing local state
       } finally {
-        if (targetRole === "freelancer" || targetRole === "client") {
-          setSessions((prev) => ({ ...prev, [targetRole]: null }));
-        } else {
-          setSessions({ freelancer: null, client: null });
-        }
+        setSessions((prev) => {
+          const next =
+            targetRole === "freelancer" || targetRole === "client"
+              ? { ...prev, [targetRole]: null }
+              : { freelancer: null, client: null };
+          const remaining = next.client
+            ? "client"
+            : next.freelancer
+              ? "freelancer"
+              : "";
+          setActivePortalRole(remaining);
+          return next;
+        });
         broadcastSync();
       }
     },
-    [broadcastSync]
+    [broadcastSync, setActivePortalRole]
   );
 
   return (
     <PortalAuthCtx.Provider
       value={{
         sessions,
+        preferredRole,
+        setActivePortalRole,
         loading,
         refreshSession,
         setAuthenticatedUser,
@@ -147,11 +226,18 @@ export function usePortalAuth(roleOverride = "") {
     throw new Error("usePortalAuth must be used inside PortalAuthProvider.");
   }
 
-  const activeRole =
-    roleOverride || activeRoleFromGuard || inferRoleFromPathname();
-  const user = activeRole
-    ? ctx.sessions[activeRole] || null
-    : ctx.sessions.freelancer || ctx.sessions.client || null;
+  const pathnameRole = inferRoleFromPathname();
+  const explicitRole = roleOverride || activeRoleFromGuard || pathnameRole;
+  const publicFallbackRole =
+    ctx.preferredRole && ctx.sessions[ctx.preferredRole]
+      ? ctx.preferredRole
+      : ctx.sessions.client
+        ? "client"
+        : ctx.sessions.freelancer
+          ? "freelancer"
+          : "";
+  const activeRole = explicitRole || publicFallbackRole;
+  const user = activeRole ? ctx.sessions[activeRole] || null : null;
 
   const roleRefresh = useCallback(
     (roleArg) => ctx.refreshSession(roleArg || activeRole),
@@ -173,6 +259,8 @@ export function usePortalAuth(roleOverride = "") {
     user,
     sessions: ctx.sessions,
     activeRole,
+    preferredRole: ctx.preferredRole,
+    setActivePortalRole: ctx.setActivePortalRole,
     loading: ctx.loading,
     refreshSession: roleRefresh,
     setAuthenticatedUser: roleSetAuthenticated,
@@ -181,8 +269,14 @@ export function usePortalAuth(roleOverride = "") {
 }
 
 export function RequirePortalRole({ allowedRole, loginPath, children }) {
-  const { sessions, loading } = usePortalAuth(allowedRole);
+  const { sessions, loading, setActivePortalRole } = usePortalAuth(allowedRole);
   const roleUser = sessions?.[allowedRole] || null;
+
+  useEffect(() => {
+    if (roleUser) {
+      setActivePortalRole(allowedRole);
+    }
+  }, [allowedRole, roleUser, setActivePortalRole]);
 
   if (loading) {
     return <LoadingScreen />;

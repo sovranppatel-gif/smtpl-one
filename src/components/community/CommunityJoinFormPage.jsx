@@ -1,8 +1,8 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import logo from "../../assets/logo.png";
 import landingbg from "../../assets/images/landing-bg.jpg";
 import CommunityJoinForm from "./CommunityJoinForm.jsx";
+import GlobalNavbar from "../layout/GlobalNavbar.jsx";
 
 /**
  * Standalone shareable form — premium Google Forms–style link.
@@ -54,25 +54,7 @@ export default function CommunityJoinFormPage() {
         <div className="cjf-glow absolute bottom-0 right-1/5 h-80 w-80 rounded-full bg-[#e9bc8b]/18 blur-[110px]" style={{ animationDelay: "-6s" }} />
       </div>
 
-      <header className="relative z-20">
-        <div className="mx-auto flex max-w-2xl items-center justify-between px-4 sm:px-6 pt-6 sm:pt-8">
-          <div className="flex items-center gap-3">
-            <div className="rounded-2xl bg-gradient-to-br from-[#0a2430] via-[#1a5c68] to-[#48f0e7] p-[2px] shadow-[0_12px_40px_rgba(72,240,231,0.28)]">
-              <div className="rounded-[14px] bg-[#06141a]/80 p-1.5 backdrop-blur-md">
-                <img src={logo} alt="Scholars Mediatech" className="h-9 w-9 object-contain sm:h-10 sm:w-10" />
-              </div>
-            </div>
-            <div className="leading-tight">
-              <p className="cjf-display text-lg sm:text-xl font-semibold tracking-wide text-white">
-                Scholars Mediatech
-              </p>
-              <p className="text-[10px] uppercase tracking-[0.28em] text-[#e9bc8b]/80 font-medium">
-                Private Limited
-              </p>
-            </div>
-          </div>
-        </div>
-      </header>
+      <GlobalNavbar homeLinkPrefix="/" />
 
       <main className="relative z-10 mx-auto max-w-2xl px-4 sm:px-6 pb-16 sm:pb-24 pt-10 sm:pt-14">
         <motion.div

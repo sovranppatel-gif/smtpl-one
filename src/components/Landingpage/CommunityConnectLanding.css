@@ -355,6 +355,28 @@ html {
   font-size: 13.5px;
 }
 
+.cc-mobile-controls {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 8px;
+}
+
+.cc-account-dropdown {
+  animation: ccMenuPop 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes ccMenuPop {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
 .cc-mobile-toggle {
   display: inline-flex;
   width: 44px;
@@ -1866,6 +1888,7 @@ html {
     display: flex;
   }
 
+  .cc-mobile-controls,
   .cc-mobile-toggle,
   .cc-mobile-drawer {
     display: none;

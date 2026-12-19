@@ -1,6 +1,6 @@
 import { API_URL } from "./api.js";
 import { getMasterAdminToken } from "./masterAdminAuth.js";
-import { BRAND_NAME, BRAND_TAGLINE } from "../config/brand.js";
+import { BRAND_NAME, BRAND_TAGLINE, normalizeBrandSpelling } from "../config/brand.js";
 
 export const defaultLandingSettings = {
   companyName: BRAND_NAME,
@@ -24,13 +24,20 @@ function buildUrl() {
   return `${API_URL}/api/site-settings/landing`;
 }
 
+function normalizeSettingsResponse(rawSettings = {}) {
+  const merged = { ...defaultLandingSettings, ...(rawSettings || {}) };
+  merged.companyName =
+    normalizeBrandSpelling(merged.companyName?.trim()) || defaultLandingSettings.companyName;
+  return merged;
+}
+
 export async function getLandingSettings() {
   const response = await fetch(buildUrl(), { method: "GET" });
   const data = await response.json().catch(() => ({}));
   if (!response.ok || !data.success) {
     throw new Error(data.message || "Unable to load landing settings");
   }
-  return { ...defaultLandingSettings, ...(data.settings || {}) };
+  return normalizeSettingsResponse(data.settings);
 }
 
 export async function updateLandingSettings(payload) {
@@ -48,5 +55,5 @@ export async function updateLandingSettings(payload) {
   if (!response.ok || !data.success) {
     throw new Error(data.message || "Unable to update landing settings");
   }
-  return { ...defaultLandingSettings, ...(data.settings || {}) };
+  return normalizeSettingsResponse(data.settings);
 }
