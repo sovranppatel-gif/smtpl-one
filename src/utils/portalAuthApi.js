@@ -169,23 +169,31 @@ export async function resetPortalPassword(payload) {
 }
 
 export async function getFreelancerProfile() {
-  return portalFetch(profileUrl("/freelancer"), { method: "GET" });
+  return portalFetch(profileUrl("/freelancer"), {
+    method: "GET",
+    portalRole: "freelancer",
+  });
 }
 
 export async function updateFreelancerProfile(payload) {
   return portalFetch(profileUrl("/freelancer"), {
     method: "PUT",
+    portalRole: "freelancer",
     body: JSON.stringify(payload),
   });
 }
 
 export async function getClientProfile() {
-  return portalFetch(profileUrl("/client"), { method: "GET" });
+  return portalFetch(profileUrl("/client"), {
+    method: "GET",
+    portalRole: "client",
+  });
 }
 
 export async function updateClientProfile(payload) {
   return portalFetch(profileUrl("/client"), {
     method: "PUT",
+    portalRole: "client",
     body: JSON.stringify(payload),
   });
 }
@@ -333,16 +341,23 @@ function freelancerUrl(path = "") {
 }
 
 export async function getFreelancerDashboard() {
-  return portalFetch(freelancerUrl("/dashboard"), { method: "GET" });
+  return portalFetch(freelancerUrl("/dashboard"), {
+    method: "GET",
+    portalRole: "freelancer",
+  });
 }
 
 export async function resubmitFreelancerApproval() {
-  return portalFetch(freelancerUrl("/resubmit-approval"), { method: "POST" });
+  return portalFetch(freelancerUrl("/resubmit-approval"), {
+    method: "POST",
+    portalRole: "freelancer",
+  });
 }
 
 export async function updateFreelancerAvailability(availability) {
   return portalFetch(freelancerUrl("/availability"), {
     method: "PATCH",
+    portalRole: "freelancer",
     body: JSON.stringify({ availability }),
   });
 }
@@ -360,12 +375,14 @@ export async function getFreelancerServices({
   if (isActive !== "") params.set("isActive", String(isActive));
   return portalFetch(freelancerUrl(`/services?${params.toString()}`), {
     method: "GET",
+    portalRole: "freelancer",
   });
 }
 
 export async function createFreelancerService(payload) {
   return portalFetch(freelancerUrl("/services"), {
     method: "POST",
+    portalRole: "freelancer",
     body: JSON.stringify(payload),
   });
 }
@@ -373,6 +390,7 @@ export async function createFreelancerService(payload) {
 export async function updateFreelancerService(id, payload) {
   return portalFetch(freelancerUrl(`/services/${encodeURIComponent(id)}`), {
     method: "PATCH",
+    portalRole: "freelancer",
     body: JSON.stringify(payload),
   });
 }
@@ -380,12 +398,14 @@ export async function updateFreelancerService(id, payload) {
 export async function setPrimaryFreelancerService(id) {
   return portalFetch(freelancerUrl(`/services/${encodeURIComponent(id)}/primary`), {
     method: "PATCH",
+    portalRole: "freelancer",
   });
 }
 
 export async function deleteFreelancerService(id) {
   return portalFetch(freelancerUrl(`/services/${encodeURIComponent(id)}`), {
     method: "DELETE",
+    portalRole: "freelancer",
   });
 }
 
@@ -552,7 +572,10 @@ function clientUrl(path = "") {
 }
 
 export async function getClientDashboard() {
-  return portalFetch(clientUrl("/dashboard"), { method: "GET" });
+  return portalFetch(clientUrl("/dashboard"), {
+    method: "GET",
+    portalRole: "client",
+  });
 }
 
 export async function getClientEnquiries({
@@ -570,12 +593,14 @@ export async function getClientEnquiries({
   if (serviceSlug) params.set("serviceSlug", serviceSlug);
   return portalFetch(clientUrl(`/enquiries?${params.toString()}`), {
     method: "GET",
+    portalRole: "client",
   });
 }
 
 export async function getClientEnquiryById(id) {
   return portalFetch(clientUrl(`/enquiries/${encodeURIComponent(id)}`), {
     method: "GET",
+    portalRole: "client",
   });
 }
 

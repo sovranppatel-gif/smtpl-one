@@ -28,11 +28,15 @@ export function getAvatarInitials(name = "") {
 export function resolveUserAvatarUrl(user) {
   const raw = String(user?.profile?.avatarUrl || user?.avatarUrl || "").trim();
   if (!raw) return "";
-  if (raw.startsWith("/uploads/")) {
-    return `${API_URL}${raw}`;
-  }
   if (/^https?:\/\//i.test(raw)) {
     return raw;
+  }
+  const base = String(API_URL || "").replace(/\/+$/, "");
+  if (raw.startsWith("/uploads/") || raw.startsWith("/api/")) {
+    return `${base}${raw}`;
+  }
+  if (raw.startsWith("uploads/")) {
+    return `${base}/${raw}`;
   }
   return "";
 }

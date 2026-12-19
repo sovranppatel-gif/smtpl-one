@@ -65,19 +65,19 @@ function FreelancerListingCard({ fl, variant = "primary" }) {
     <article
       data-listing-section={isPrimary ? "primary" : "additional"}
       data-public-id={fl.publicId}
-      className="flex flex-col justify-between rounded-2xl border border-[#e2d2ae] bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-[#c28b22] hover:shadow-md"
+      className="flex min-w-0 flex-col justify-between rounded-2xl border border-[#e2d2ae] bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-[#c28b22] hover:shadow-md sm:p-5"
     >
-      <div>
-        <div className="flex items-start justify-between gap-3">
-          <div className="flex min-w-0 items-center gap-3">
+      <div className="min-w-0">
+        <div className="flex flex-wrap items-start justify-between gap-2.5">
+          <div className="flex min-w-0 flex-1 items-center gap-3">
             <UserAvatar
               user={fl}
               size="lg"
-              className="!h-12 !w-12 text-white"
+              className="!h-11 !w-11 text-white sm:!h-12 sm:!w-12"
             />
-            <div className="min-w-0">
+            <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-1.5">
-                <h3 className="truncate text-base font-extrabold text-[#092754]">
+                <h3 className="break-words text-sm font-extrabold text-[#092754] sm:text-base">
                   {fl.displayName}
                 </h3>
                 {isPrimary ? (
@@ -95,7 +95,7 @@ function FreelancerListingCard({ fl, variant = "primary" }) {
                   </span>
                 ) : null}
               </div>
-              <p className="line-clamp-1 text-xs font-semibold text-[#8c5e0f]">
+              <p className="line-clamp-1 break-words text-xs font-semibold text-[#8c5e0f]">
                 {fl.headline}
               </p>
             </div>
@@ -105,34 +105,34 @@ function FreelancerListingCard({ fl, variant = "primary" }) {
           </span>
         </div>
 
-        <div className="mt-3 flex flex-wrap gap-2 text-[11px] font-semibold text-[#455168]">
+        <div className="mt-3 flex flex-wrap gap-1.5 text-[11px] font-semibold text-[#455168] sm:gap-2">
           {isPrimary ? (
-            <span className="rounded-full bg-[#fff8e9] px-2.5 py-0.5 text-[#092754] ring-1 ring-[#e2d2ae]">
+            <span className="max-w-full break-words rounded-full bg-[#fff8e9] px-2.5 py-0.5 text-[#092754] ring-1 ring-[#e2d2ae]">
               {fl.categoryName}
             </span>
           ) : (
             <>
-              <span className="rounded-full bg-[#092754]/5 px-2.5 py-0.5 text-[#092754] ring-1 ring-[#092754]/15">
+              <span className="max-w-full break-words rounded-full bg-[#092754]/5 px-2.5 py-0.5 text-[#092754] ring-1 ring-[#092754]/15">
                 Primary: {primaryLabel}
               </span>
-              <span className="rounded-full bg-[#fff8e9] px-2.5 py-0.5 text-[#8c5e0f] ring-1 ring-[#e2d2ae]">
+              <span className="max-w-full break-words rounded-full bg-[#fff8e9] px-2.5 py-0.5 text-[#8c5e0f] ring-1 ring-[#e2d2ae]">
                 Additional: {fl.categoryName}
               </span>
             </>
           )}
           <span className="inline-flex items-center gap-1 rounded-full bg-[#fffdf8] px-2.5 py-0.5 ring-1 ring-[#ede1c6]">
-            <Award size={12} className="text-[#8c5e0f]" />
+            <Award size={12} className="shrink-0 text-[#8c5e0f]" />
             {fl.experienceLevel}
           </span>
           {fl.city ? (
             <span className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-0.5 ring-1 ring-[#ede1c6]">
-              <MapPin size={11} className="text-[#8c5e0f]" />
+              <MapPin size={11} className="shrink-0 text-[#8c5e0f]" />
               {fl.city}
             </span>
           ) : null}
         </div>
 
-        <p className="mt-3 line-clamp-2 text-xs leading-relaxed text-[#25334a]">
+        <p className="mt-3 line-clamp-2 break-words text-xs leading-relaxed text-[#25334a]">
           {fl.shortBio}
         </p>
 
@@ -141,7 +141,7 @@ function FreelancerListingCard({ fl, variant = "primary" }) {
             {fl.subcategories.slice(0, 3).map((sub) => (
               <span
                 key={sub.id}
-                className="rounded-md bg-[#fff8e9] px-2 py-0.5 text-[10px] font-bold text-[#8c5e0f]"
+                className="max-w-full break-words rounded-md bg-[#fff8e9] px-2 py-0.5 text-[10px] font-bold text-[#8c5e0f]"
               >
                 {sub.name}
               </span>
@@ -154,7 +154,7 @@ function FreelancerListingCard({ fl, variant = "primary" }) {
             {shownSkills.map((skill) => (
               <span
                 key={skill}
-                className="rounded-full border border-[#d5c5a3] bg-[#fffdf8] px-2.5 py-0.5 text-[11px] font-semibold text-[#092754]"
+                className="max-w-full break-words rounded-full border border-[#d5c5a3] bg-[#fffdf8] px-2.5 py-0.5 text-[11px] font-semibold text-[#092754]"
               >
                 {skill}
               </span>
@@ -187,7 +187,7 @@ function FreelancerListingCard({ fl, variant = "primary" }) {
 
         <Link
           to={`/freelancers/${encodeURIComponent(fl.publicId)}`}
-          className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl bg-[#092754] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#10376e]"
+          className="inline-flex min-h-[38px] w-full items-center justify-center gap-1.5 rounded-xl bg-[#092754] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#10376e] min-[360px]:w-auto"
         >
           View Profile <ArrowRight size={13} />
         </Link>
@@ -199,17 +199,17 @@ function FreelancerListingCard({ fl, variant = "primary" }) {
 function SectionPagination({ pagination, onPageChange }) {
   if (!pagination || pagination.totalPages <= 1) return null;
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#e2d2ae] bg-white px-4 py-3 text-xs text-[#455168]">
+    <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#e2d2ae] bg-white px-3.5 py-3 text-xs text-[#455168] sm:px-4">
       <span>
         Page <strong>{pagination.page}</strong> of{" "}
         <strong>{pagination.totalPages}</strong> ({pagination.total} freelancers)
       </span>
-      <div className="flex gap-2">
+      <div className="flex w-full justify-end gap-2 min-[400px]:w-auto">
         <button
           type="button"
           disabled={pagination.page <= 1}
           onClick={() => onPageChange(Math.max(1, pagination.page - 1))}
-          className="inline-flex items-center gap-1 rounded-lg border border-[#e2d2ae] bg-[#fff8e9] px-3 py-1.5 font-bold text-[#092754] disabled:opacity-40"
+          className="inline-flex min-h-[36px] flex-1 items-center justify-center gap-1 rounded-lg border border-[#e2d2ae] bg-[#fff8e9] px-3 py-1.5 font-bold text-[#092754] disabled:opacity-40 min-[400px]:flex-initial"
         >
           <ChevronLeft size={14} /> Previous
         </button>
@@ -219,7 +219,7 @@ function SectionPagination({ pagination, onPageChange }) {
           onClick={() =>
             onPageChange(Math.min(pagination.totalPages, pagination.page + 1))
           }
-          className="inline-flex items-center gap-1 rounded-lg border border-[#e2d2ae] bg-[#fff8e9] px-3 py-1.5 font-bold text-[#092754] disabled:opacity-40"
+          className="inline-flex min-h-[36px] flex-1 items-center justify-center gap-1 rounded-lg border border-[#e2d2ae] bg-[#fff8e9] px-3 py-1.5 font-bold text-[#092754] disabled:opacity-40 min-[400px]:flex-initial"
         >
           Next <ChevronRight size={14} />
         </button>
@@ -531,7 +531,7 @@ export default function ServiceFreelancersPage() {
         homeLinkPrefix="/"
       />
 
-      <main className="cc-container px-4 py-5 sm:px-7 lg:px-[42px] lg:py-7">
+      <main className="cc-container px-3 py-4 sm:px-6 lg:px-8 lg:py-7 xl:px-[42px]">
         {/* Breadcrumb */}
         <nav
           aria-label="Breadcrumb"
@@ -580,39 +580,39 @@ export default function ServiceFreelancersPage() {
         ) : (
           <>
             {/* Category Hero (Matches Landing Light Navy + Gold + Cream Style) */}
-            <section className="rounded-2xl border border-[#e2d2ae] bg-gradient-to-br from-[#fffaf0] via-[#fffdf8] to-[#f7ecd6] p-5 text-[#092754] shadow-sm sm:p-7">
-              <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
-                <div className="flex items-start gap-3 sm:gap-4">
-                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-[#d8be89] bg-[#fff8e9] p-2 shadow-sm sm:h-20 sm:w-20 sm:p-2.5">
+            <section className="rounded-2xl border border-[#e2d2ae] bg-gradient-to-br from-[#fffaf0] via-[#fffdf8] to-[#f7ecd6] p-4 text-[#092754] shadow-sm sm:p-6 lg:p-7">
+              <div className="flex flex-col gap-4 sm:gap-5 lg:flex-row lg:items-center lg:justify-between">
+                <div className="flex min-w-0 items-start gap-3 sm:gap-4">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[#d8be89] bg-[#fff8e9] p-2 shadow-sm sm:h-16 sm:w-16 sm:p-2.5 lg:h-20 lg:w-20">
                     <img
                       src={categoryIconSrc}
                       alt={category?.name || slug}
                       className="h-full w-full object-contain"
                     />
                   </div>
-                  <div className="min-w-0">
-                    <span className="inline-flex max-w-full items-center gap-1 whitespace-nowrap rounded-full border border-[#e2d2ae] bg-[#fff8e9] px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.04em] text-[#8c5e0f] sm:px-3 sm:text-[11px] sm:tracking-[0.08em]">
+                  <div className="min-w-0 flex-1">
+                    <span className="inline-flex max-w-full items-center gap-1 rounded-full border border-[#e2d2ae] bg-[#fff8e9] px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.04em] text-[#8c5e0f] sm:px-3 sm:text-[11px] sm:tracking-[0.08em]">
                       <Sparkles size={11} className="shrink-0" /> Managed Freelancer Category
                     </span>
                     <h1
-                      className="mt-2 text-xl font-extrabold leading-tight tracking-tight text-[#092754] sm:text-3xl"
+                      className="mt-2 break-words text-xl font-extrabold leading-tight tracking-tight text-[#092754] sm:text-2xl lg:text-3xl"
                       style={{ fontFamily: 'Georgia, "Times New Roman", serif' }}
                     >
                       Find {category?.name || slug} Freelancers
                     </h1>
-                    <p className="mt-1.5 max-w-3xl text-sm leading-relaxed text-[#455168]">
+                    <p className="mt-1.5 max-w-3xl text-xs leading-relaxed text-[#455168] sm:text-sm">
                       {category?.shortDescription ||
                         "Browse verified freelancers screened under Scholars Mediatech managed service standards."}
                     </p>
                   </div>
                 </div>
 
-                <div className="grid shrink-0 grid-cols-2 items-stretch gap-2.5 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
-                  <div className="rounded-xl border border-[#e2d2ae] bg-white px-3 py-2 text-left shadow-xs sm:px-4 sm:py-2.5">
+                <div className="grid shrink-0 grid-cols-1 items-stretch gap-2.5 min-[400px]:grid-cols-2 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
+                  <div className="rounded-xl border border-[#e2d2ae] bg-white px-3.5 py-2 text-left shadow-xs sm:px-4 sm:py-2.5">
                     <p className="text-[10px] font-bold uppercase tracking-[0.08em] text-[#8c5e0f]">
                       Eligible Talent
                     </p>
-                    <p className="text-lg font-extrabold text-[#092754]">
+                    <p className="text-base font-extrabold text-[#092754] sm:text-lg">
                       {loading ? "…" : pagination.total}{" "}
                       {pagination.total === 1 ? "Freelancer" : "Freelancers"}
                     </p>
@@ -620,9 +620,9 @@ export default function ServiceFreelancersPage() {
                   <button
                     type="button"
                     onClick={() => setQuoteModalOpen(true)}
-                    className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border border-[#b57d18] bg-gradient-to-r from-[#f6d56b] to-[#c28b22] px-3 py-2.5 text-[13px] font-extrabold text-[#092754] shadow-sm transition hover:-translate-y-0.5 hover:shadow-md sm:px-5 sm:text-sm"
+                    className="inline-flex min-h-[46px] items-center justify-center gap-2 whitespace-nowrap rounded-full border border-[#b57d18] bg-gradient-to-r from-[#f6d56b] to-[#c28b22] px-4 py-2.5 text-[13px] font-extrabold text-[#092754] shadow-sm transition hover:-translate-y-0.5 hover:shadow-md sm:px-5 sm:text-sm"
                   >
-                    Get Custom Quote <ArrowRight size={15} />
+                    Get Custom Quote <ArrowRight size={15} className="shrink-0" />
                   </button>
                 </div>
               </div>
@@ -736,12 +736,12 @@ export default function ServiceFreelancersPage() {
             </section>
 
             {/* Search, Sort & Mobile Filter Trigger */}
-            <section className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#e2d2ae] bg-white p-3.5 shadow-sm">
+            <section className="mt-5 flex flex-col gap-3 rounded-2xl border border-[#e2d2ae] bg-white p-3 shadow-sm sm:p-3.5 md:flex-row md:flex-wrap md:items-center md:justify-between">
               <form
                 onSubmit={handleApplyFilters}
-                className="flex min-w-[240px] flex-1 items-center gap-2"
+                className="flex w-full min-w-0 flex-1 items-center gap-2"
               >
-                <div className="relative flex-1">
+                <div className="relative min-w-0 flex-1">
                   <Search
                     size={16}
                     className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#8c5e0f]"
@@ -752,29 +752,30 @@ export default function ServiceFreelancersPage() {
                     onChange={(e) =>
                       setDraft((p) => ({ ...p, search: e.target.value }))
                     }
-                    placeholder="Search by freelancer name, title, skill, or bio…"
-                    className="h-10 w-full rounded-xl border border-[#e2d2ae] bg-[#fffdf8] pl-9 pr-3 text-sm text-[#092754] outline-none focus:border-[#092754]"
+                    placeholder="Search name, title, skill, or bio…"
+                    className="h-10 w-full min-w-0 rounded-xl border border-[#e2d2ae] bg-[#fffdf8] pl-9 pr-3 text-sm text-[#092754] outline-none focus:border-[#092754]"
                   />
                 </div>
                 <button
                   type="submit"
-                  className="h-10 rounded-xl bg-[#092754] px-4 text-xs font-bold text-white hover:bg-[#10376e]"
+                  className="h-10 shrink-0 rounded-xl bg-[#092754] px-3.5 text-xs font-bold text-white hover:bg-[#10376e] sm:px-4"
                 >
                   Search
                 </button>
               </form>
 
-              <div className="flex flex-wrap items-center gap-2">
+              <div className="flex w-full flex-wrap items-center justify-between gap-2 md:w-auto md:justify-end">
                 <button
                   type="button"
                   onClick={() => setMobileFiltersOpen((o) => !o)}
+                  aria-expanded={mobileFiltersOpen}
                   className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-[#e2d2ae] bg-[#fff8e9] px-3 text-xs font-bold text-[#092754] lg:hidden"
                 >
                   <Filter size={14} /> Filters
                 </button>
 
-                <label className="flex items-center gap-2 text-xs font-bold text-[#092754]">
-                  <span>Sort:</span>
+                <label className="flex min-w-0 flex-1 items-center gap-2 text-xs font-bold text-[#092754] sm:flex-initial">
+                  <span className="shrink-0">Sort:</span>
                   <select
                     value={applied.sort}
                     onChange={(e) =>
@@ -786,7 +787,7 @@ export default function ServiceFreelancersPage() {
                         additionalPage: 1,
                       })
                     }
-                    className="h-10 rounded-xl border border-[#e2d2ae] bg-[#fffdf8] px-3 text-xs font-semibold text-[#092754]"
+                    className="h-10 w-full min-w-0 rounded-xl border border-[#e2d2ae] bg-[#fffdf8] px-2.5 text-xs font-semibold text-[#092754] sm:w-auto sm:px-3"
                   >
                     <option value="recommended">Recommended</option>
                     <option value="price_asc">Price: Low to High</option>
@@ -796,32 +797,42 @@ export default function ServiceFreelancersPage() {
                   </select>
                 </label>
 
-                <span className="rounded-full bg-[#fff8e9] px-3 py-1.5 text-xs font-bold text-[#8c5e0f] ring-1 ring-[#e2d2ae]">
+                <span className="shrink-0 rounded-full bg-[#fff8e9] px-3 py-1.5 text-xs font-bold text-[#8c5e0f] ring-1 ring-[#e2d2ae]">
                   {pagination.total} Result{pagination.total === 1 ? "" : "s"}
                 </span>
               </div>
             </section>
 
             {/* Main Grid: Sidebar Filters + Results */}
-            <div className="mt-5 grid gap-5 lg:grid-cols-[270px_minmax(0,1fr)]">
+            <div className="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-[260px_minmax(0,1fr)] xl:grid-cols-[275px_minmax(0,1fr)]">
               <aside
                 className={`${
                   mobileFiltersOpen ? "block" : "hidden lg:block"
-                } h-fit space-y-4 rounded-2xl border border-[#e2d2ae] bg-white p-4 shadow-sm`}
+                } h-fit min-w-0 space-y-4 rounded-2xl border border-[#e2d2ae] bg-white p-4 shadow-sm lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto`}
               >
-                <div className="flex items-center justify-between border-b border-[#ede1c6] pb-2.5">
+                <div className="flex items-center justify-between gap-2 border-b border-[#ede1c6] pb-2.5">
                   <h2 className="flex items-center gap-1.5 text-sm font-extrabold text-[#092754]">
                     <Filter size={15} className="text-[#8c5e0f]" /> Refine Freelancers
                   </h2>
-                  {hasActiveFilters ? (
+                  <div className="flex items-center gap-2">
+                    {hasActiveFilters ? (
+                      <button
+                        type="button"
+                        onClick={handleClearFilters}
+                        className="text-xs font-bold text-[#8c5e0f] hover:underline"
+                      >
+                        Clear all
+                      </button>
+                    ) : null}
                     <button
                       type="button"
-                      onClick={handleClearFilters}
-                      className="text-xs font-bold text-[#8c5e0f] hover:underline"
+                      onClick={() => setMobileFiltersOpen(false)}
+                      aria-label="Close filters"
+                      className="rounded-lg border border-[#e2d2ae] bg-[#fff8e9] p-1 text-[#092754] lg:hidden"
                     >
-                      Clear all
+                      <X size={14} />
                     </button>
-                  ) : null}
+                  </div>
                 </div>
 
                 <form onSubmit={handleApplyFilters} className="space-y-4 text-xs">
@@ -981,9 +992,9 @@ export default function ServiceFreelancersPage() {
               </aside>
 
               {/* Results Column */}
-              <div className="space-y-4">
+              <div className="min-w-0 space-y-4">
                 {loading ? (
-                  <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+                  <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
                     {Array.from({ length: 6 }).map((_, idx) => (
                       <div
                         key={idx}
@@ -1053,18 +1064,18 @@ export default function ServiceFreelancersPage() {
                 ) : (
                   <div className="space-y-8">
                     {/* SECTION 1 — PRIMARY FREELANCERS */}
-                    <section aria-labelledby="primary-freelancers-heading" className="space-y-4">
-                      <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#e2d2ae] bg-white px-4 py-3.5 shadow-xs">
-                        <div>
+                    <section aria-labelledby="primary-freelancers-heading" className="min-w-0 space-y-4">
+                      <div className="flex flex-wrap items-center justify-between gap-2.5 rounded-2xl border border-[#e2d2ae] bg-white px-3.5 py-3 shadow-xs sm:px-4 sm:py-3.5">
+                        <div className="min-w-0 flex-1">
                           <div className="flex flex-wrap items-center gap-2">
                             <h2
                               id="primary-freelancers-heading"
-                              className="text-lg font-extrabold text-[#092754]"
+                              className="break-words text-base font-extrabold text-[#092754] sm:text-lg"
                               style={{ fontFamily: 'Georgia, "Times New Roman", serif' }}
                             >
                               Primary {category?.name || slug} Freelancers
                             </h2>
-                            <span className="inline-flex items-center gap-1 rounded-full bg-[#c28b22] px-2.5 py-0.5 text-[10px] font-bold text-white">
+                            <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#c28b22] px-2.5 py-0.5 text-[10px] font-bold text-white">
                               <Star size={10} className="fill-current" /> Primary
                             </span>
                           </div>
@@ -1073,21 +1084,21 @@ export default function ServiceFreelancersPage() {
                             <strong>{category?.name || slug}</strong>.
                           </p>
                         </div>
-                        <span className="rounded-full bg-[#fff8e9] px-3 py-1 text-xs font-bold text-[#8c5e0f] ring-1 ring-[#e2d2ae]">
+                        <span className="shrink-0 rounded-full bg-[#fff8e9] px-3 py-1 text-xs font-bold text-[#8c5e0f] ring-1 ring-[#e2d2ae]">
                           {primaryPagination.total}{" "}
                           {primaryPagination.total === 1 ? "Freelancer" : "Freelancers"}
                         </span>
                       </div>
 
                       {primaryFreelancers.length === 0 ? (
-                        <div className="rounded-2xl border border-dashed border-[#e2d2ae] bg-white/80 p-6 text-center text-xs text-[#455168]">
+                        <div className="rounded-2xl border border-dashed border-[#e2d2ae] bg-white/80 p-5 text-center text-xs text-[#455168] sm:p-6">
                           {hasActiveFilters
                             ? `No primary ${category?.name || slug} freelancers match the selected filters.`
                             : `No freelancers currently list ${category?.name || slug} as their approved primary category. See approved freelancers from other categories below.`}
                         </div>
                       ) : (
                         <>
-                          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+                          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
                             {primaryFreelancers.map((fl) => (
                               <FreelancerListingCard
                                 key={fl.publicId}
@@ -1110,18 +1121,18 @@ export default function ServiceFreelancersPage() {
                     </section>
 
                     {/* SECTION 2 — OTHER CATEGORY (ADDITIONAL) FREELANCERS */}
-                    <section aria-labelledby="additional-freelancers-heading" className="space-y-4">
-                      <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#e2d2ae] bg-white px-4 py-3.5 shadow-xs">
-                        <div>
+                    <section aria-labelledby="additional-freelancers-heading" className="min-w-0 space-y-4">
+                      <div className="flex flex-wrap items-center justify-between gap-2.5 rounded-2xl border border-[#e2d2ae] bg-white px-3.5 py-3 shadow-xs sm:px-4 sm:py-3.5">
+                        <div className="min-w-0 flex-1">
                           <div className="flex flex-wrap items-center gap-2">
                             <h2
                               id="additional-freelancers-heading"
-                              className="text-lg font-extrabold text-[#092754]"
+                              className="break-words text-base font-extrabold text-[#092754] sm:text-lg"
                               style={{ fontFamily: 'Georgia, "Times New Roman", serif' }}
                             >
                               Other Category Freelancers
                             </h2>
-                            <span className="inline-flex items-center rounded-full border border-[#092754]/20 bg-[#092754]/10 px-2.5 py-0.5 text-[10px] font-bold text-[#092754]">
+                            <span className="inline-flex shrink-0 items-center rounded-full border border-[#092754]/20 bg-[#092754]/10 px-2.5 py-0.5 text-[10px] font-bold text-[#092754]">
                               Additional
                             </span>
                           </div>
@@ -1130,21 +1141,21 @@ export default function ServiceFreelancersPage() {
                             <strong>{category?.name || slug}</strong> skill association.
                           </p>
                         </div>
-                        <span className="rounded-full bg-[#fff8e9] px-3 py-1 text-xs font-bold text-[#092754] ring-1 ring-[#e2d2ae]">
+                        <span className="shrink-0 rounded-full bg-[#fff8e9] px-3 py-1 text-xs font-bold text-[#092754] ring-1 ring-[#e2d2ae]">
                           {additionalPagination.total}{" "}
                           {additionalPagination.total === 1 ? "Freelancer" : "Freelancers"}
                         </span>
                       </div>
 
                       {additionalFreelancers.length === 0 ? (
-                        <div className="rounded-2xl border border-dashed border-[#e2d2ae] bg-white/80 p-6 text-center text-xs text-[#455168]">
+                        <div className="rounded-2xl border border-dashed border-[#e2d2ae] bg-white/80 p-5 text-center text-xs text-[#455168] sm:p-6">
                           {hasActiveFilters
                             ? `No freelancers from other primary categories match the selected filters for ${category?.name || slug}.`
                             : `No approved freelancers from other primary categories are listed under ${category?.name || slug} yet.`}
                         </div>
                       ) : (
                         <>
-                          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+                          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
                             {additionalFreelancers.map((fl) => (
                               <FreelancerListingCard
                                 key={fl.publicId}

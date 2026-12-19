@@ -9,6 +9,7 @@ import {
 } from '../../../utils/portalAuthApi.js'
 import { APPROVAL_BADGE, APPROVAL_LABEL, formatDateTime } from './freelancerApprovalUi.js'
 import { API_URL } from '../../../utils/api.js'
+import UserAvatar from '../../portal/UserAvatar.jsx'
 import { formatBytesHuman, isValidHttpUrl, resolvePortfolioMediaUrl } from '../../../utils/portfolioMedia.js'
 
 const VIDEO_RE = /\.(mp4|webm|mov|m4v)(\?|$)|youtube\.com|youtu\.be|vimeo\.com/i
@@ -175,14 +176,16 @@ export default function FreelancerDetailPage() {
         {account ? (
           <>
             <div className="flex flex-wrap items-start justify-between gap-4 rounded-md border border-[#e2d2ae] bg-[#fffdf8] p-3 sm:p-3">
-              <div className="min-w-0">
-                <div className="flex flex-wrap items-center gap-2">
-                  <h1
-                    className="text-2xl font-extrabold text-[#092754]"
-                    style={{ fontFamily: 'Georgia, "Times New Roman", serif' }}
-                  >
-                    {account.name || profile.displayName}
-                  </h1>
+              <div className="flex min-w-0 items-center gap-3">
+                <UserAvatar user={{ ...account, profile }} size="xl" />
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h1
+                      className="text-2xl font-extrabold text-[#092754]"
+                      style={{ fontFamily: 'Georgia, "Times New Roman", serif' }}
+                    >
+                      {account.name || profile.displayName}
+                    </h1>
                   <span
                     className={`rounded-md border px-2.5 py-0.5 text-[11px] font-bold ${
                       APPROVAL_BADGE[approval] || APPROVAL_BADGE.PENDING_APPROVAL
@@ -199,7 +202,8 @@ export default function FreelancerDetailPage() {
                     </span>
                   ) : null}
                 </div>
-                <p className="mt-1 text-sm text-[#455168]">{profile.headline || account.email}</p>
+                  <p className="mt-1 text-sm text-[#455168]">{profile.headline || account.email}</p>
+                </div>
               </div>
               <div className="flex flex-wrap gap-2">
                 {approval !== 'APPROVED' ? (

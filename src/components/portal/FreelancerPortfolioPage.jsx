@@ -99,6 +99,7 @@ export default function FreelancerPortfolioPage() {
   const [deletingId, setDeletingId] = useState("");
   const [confirmDeleteId, setConfirmDeleteId] = useState("");
   const [error, setError] = useState("");
+  const [errorStatus, setErrorStatus] = useState(0);
   const [flashSuccess, setFlashSuccess] = useState(location.state?.flashSuccess || "");
 
   // Live Profile Preview state
@@ -116,6 +117,7 @@ export default function FreelancerPortfolioPage() {
   const loadPortfolio = useCallback(async () => {
     setLoading(true);
     setError("");
+    setErrorStatus(0);
     try {
       const hasFilters = Boolean(debouncedQ || serviceFilter || statusFilter || sortBy !== "newest");
       const [filteredRes, allRes] = await Promise.all([
@@ -138,6 +140,7 @@ export default function FreelancerPortfolioPage() {
         setQuota(filteredRes.quota);
       }
     } catch (err) {
+      setErrorStatus(err?.status || 500);
       setError(err?.message || "Unable to load portfolio projects.");
     } finally {
       setLoading(false);
@@ -428,6 +431,36 @@ export default function FreelancerPortfolioPage() {
                 className="h-60 animate-pulse rounded-md border border-[#e2d2ae] bg-[#fffdf8]"
               />
             ))}
+          </div>
+        ) : error ? (
+          <div
+            role="alert"
+            className="rounded-md border border-red-200 bg-white p-8 text-center"
+          >
+            <AlertCircle size={32} className="mx-auto text-red-600" />
+            <p className="mt-3 text-base font-bold text-[#092754]">
+              {errorStatus === 401 || errorStatus === 403
+                ? "Freelancer Session Verification Required"
+                : "Unable to Load Portfolio Projects"}
+            </p>
+            <p className="mt-1 text-xs text-[#455168]">{error}</p>
+            <div className="mt-4 flex flex-wrap justify-center gap-2">
+              <button
+                type="button"
+                onClick={loadPortfolio}
+                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-md border border-[#e2d2ae] bg-[#fff8e9] px-4 text-xs font-bold text-[#092754]"
+              >
+                Retry
+              </button>
+              {errorStatus === 401 || errorStatus === 403 ? (
+                <Link
+                  to="/freelancer/login"
+                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-md bg-[#092754] px-4 text-xs font-bold text-white"
+                >
+                  Sign In Again
+                </Link>
+              ) : null}
+            </div>
           </div>
         ) : rows.length === 0 ? (
           <div className="rounded-md border border-[#e2d2ae] bg-[#fffdf8] p-10 text-center">

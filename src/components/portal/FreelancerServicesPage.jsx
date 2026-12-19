@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
+import { Link } from "react-router-dom";
 import {
   AlertCircle,
   Award,
@@ -7,7 +8,9 @@ import {
   Loader2,
   Pencil,
   Plus,
+  RefreshCw,
   Search,
+  ShieldAlert,
   Star,
   Tag,
   Trash2,
@@ -64,6 +67,7 @@ export default function FreelancerServicesPage() {
   const [rows, setRows] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [errorStatus, setErrorStatus] = useState(0);
   const [bannerMessage, setBannerMessage] = useState("");
   const [q, setQ] = useState("");
   const [activeFilter, setActiveFilter] = useState("");
@@ -86,6 +90,7 @@ export default function FreelancerServicesPage() {
   const loadServices = useCallback(async () => {
     setLoading(true);
     setError("");
+    setErrorStatus(0);
     try {
       const data = await getFreelancerServices({
         q,
@@ -94,6 +99,7 @@ export default function FreelancerServicesPage() {
       });
       setRows(Array.isArray(data.rows) ? data.rows : []);
     } catch (err) {
+      setErrorStatus(err?.status || 500);
       setError(err?.message || "Unable to load your offered services.");
     } finally {
       setLoading(false);
@@ -402,17 +408,48 @@ export default function FreelancerServicesPage() {
           </div>
         ) : null}
 
-        {error && (
-          <div className="flex items-center gap-2 rounded-md border border-red-200 bg-red-50 p-3 text-xs font-semibold text-red-700">
-            <AlertCircle size={16} />
-            <span>{error}</span>
-          </div>
-        )}
-
         {loading ? (
           <p className="rounded-md border border-[#e2d2ae] bg-[#fffdf8] p-5 text-center text-sm text-[#455168]">
             Loading services…
           </p>
+        ) : error ? (
+          <div
+            role="alert"
+            className="rounded-md border border-red-200 bg-white p-8 text-center shadow-sm"
+          >
+            {errorStatus === 401 || errorStatus === 403 ? (
+              <ShieldAlert size={32} className="mx-auto text-red-600" />
+            ) : (
+              <AlertCircle size={32} className="mx-auto text-red-600" />
+            )}
+            <p className="mt-3 text-base font-bold text-[#092754]">
+              {errorStatus === 401 || errorStatus === 403
+                ? "Freelancer Session Verification Required"
+                : "Unable to Load Offered Services"}
+            </p>
+            <p className="mx-auto mt-1 max-w-md text-xs text-[#455168]">
+              {errorStatus === 401 || errorStatus === 403
+                ? `${error} Please sign in again to refresh your Freelancer session cookie.`
+                : error}
+            </p>
+            <div className="mt-4 flex flex-wrap justify-center gap-2">
+              <button
+                type="button"
+                onClick={loadServices}
+                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-md border border-[#e2d2ae] bg-[#fff8e9] px-4 text-xs font-bold text-[#092754]"
+              >
+                <RefreshCw size={14} /> Retry
+              </button>
+              {errorStatus === 401 || errorStatus === 403 ? (
+                <Link
+                  to="/freelancer/login"
+                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-md bg-[#092754] px-4 text-xs font-bold text-white"
+                >
+                  Sign In Again
+                </Link>
+              ) : null}
+            </div>
+          </div>
         ) : rows.length === 0 ? (
           <div className="rounded-md border border-[#e2d2ae] bg-[#fffdf8] p-10 text-center">
             <Briefcase size={30} className="mx-auto text-[#8c5e0f]" />

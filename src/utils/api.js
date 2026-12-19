@@ -33,7 +33,23 @@ const getApiUrl = () => {
   }
 
   // 1️⃣ Highest priority: .env variable (production or explicit dev URL)
+  // Exception: when both frontend and backend are hosted on separate *.vercel.app hosts,
+  // browsers treat cookies as cross-site because .vercel.app is on the Public Suffix List.
+  // Routing via same-origin Vercel rewrites (/api/* and /uploads/* in vercel.json) keeps
+  // HttpOnly portal session cookies strictly first-party across Chrome, Safari, Edge & Firefox.
   if (envApiUrl) {
+    try {
+      const parsedEnv = new URL(envApiUrl);
+      const crossVercelSplit =
+        hostname.endsWith(".vercel.app") &&
+        parsedEnv.hostname.endsWith(".vercel.app") &&
+        parsedEnv.hostname !== hostname;
+      if (crossVercelSplit) {
+        return "";
+      }
+    } catch {
+      // fall through to configured URL
+    }
     console.log("Using VITE_API_BASE_URL from .env:", envApiUrl);
     return envApiUrl;
   }
@@ -51,6 +67,11 @@ const getApiUrl = () => {
     const apiUrl = `${protocol}//${hostname}:${apiPort}`;
     console.log("LAN IP detected, using backend URL:", apiUrl);
     return apiUrl;
+  }
+
+  // Vercel preview/production without VITE_API_BASE_URL: use same-origin /api rewrite
+  if (hostname.endsWith(".vercel.app")) {
+    return "";
   }
 
   // Production / Hostinger deployment
